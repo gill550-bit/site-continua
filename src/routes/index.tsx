@@ -1,24 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowUpRight, Building2, BriefcaseBusiness, MapPin, CircleCheck, Infinity as InfinityIcon } from 'lucide-react';
+import { content, pageHead } from '@/content';
+import { Button } from '@/components/ui/button';
+import { HomeWhatsapp } from '@/components/site-shell';
+import condominiumImage from '@/assets/condominio.jpg';
+export const Route = createFileRoute('/')({ head: () => pageHead('/'), component: Index });
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <>
+    <section className="home-hero"><img className="hero-image" src={condominiumImage} alt={content.home.photoAlt} width={1536} height={1024} fetchPriority="high"/><div className="hero-overlay"/><div className="hero-inner"><p className="eyebrow">{content.slogan}</p><h1>{content.home.headingLines.map((line, index) => <span key={line} className={index > 1 ? 'heading-highlight' : 'heading-line'}>{line}{index < 3 && <><br/><span className="sr-only"> </span></>}</span>)}</h1><div className="hero-actions"><Button asChild variant="hero" size="cta"><Link to="/check-up">{content.home.primary}<ArrowUpRight/></Link></Button><HomeWhatsapp/></div><p className="microcopy"><CircleCheck size={14}/>{content.home.micro}</p><div className="hero-location"><MapPin size={14}/>{content.region}</div></div><div className="hero-photo-caption">{content.home.photoLabel}</div></section>
+    <section className="audience"><p className="section-eyebrow">{content.home.audienceLabel}</p><div className="audience-heading"><h2>{content.home.audienceTitle}</h2><InfinityIcon className="audience-marker" aria-hidden="true"/></div><div className="audience-grid"><Link className="audience-card" to="/condominios"><Building2 size={31}/><div><h3>{content.pages['/condominios'].title}</h3><p>{content.home.condoText}</p></div><ArrowUpRight size={21}/></Link><Link className="audience-card" to="/empresas"><BriefcaseBusiness size={30}/><div><h3>{content.pages['/empresas'].title}</h3><p>{content.home.businessText}</p></div><ArrowUpRight size={21}/></Link></div></section>
+  </>;
 }
