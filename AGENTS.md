@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep all site copy, public links, contact placeholders and commercial configuration in `src/content.ts` so later content updates have one source of truth.
+- Use TanStack file routes with shared site chrome and a reusable provisional-page view so each requested URL has independent metadata and consistent navigation.
+- Keep unavailable contact actions disabled behind a clear placeholder notice; do not create live contact URLs until valid details are configured.
