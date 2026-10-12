@@ -37,31 +37,126 @@ export function PainelMock() {
   );
 }
 
-/** Relatório de Saúde do Imóvel: modelo ilustrativo. O status usa texto + ícone + cor (nunca só cor). */
+/** Relatório de Check-up: modelo ilustrativo. Status = texto + ícone + cor (nunca só cor). */
 export function RelatorioMock() {
   const r = content.checkup.relatorioExemplo;
   return (
-    <figure className="mock" aria-label={r.titulo}>
+    <figure className="mock report" aria-label={r.titulo}>
       <div className="mock-bar">
         <strong>{r.titulo}</strong>
         <Seal />
       </div>
-      <p className="mock-sub">{r.imovel}</p>
-      <ul className="sys-list">
-        {r.sistemas.map((s) => (
-          <li key={s.nome}>
-            <span>{s.nome}</span>
-            <span className={`pill pill-${s.tom}`}>{s.status}</span>
+      <p className="mock-sub">{r.sub}</p>
+      <dl className="report-meta">
+        {r.meta.map((m) => (
+          <div key={m.label}>
+            <dt>{m.label}</dt>
+            <dd>{m.valor}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <h3 className="mock-h">{r.resumoTitle}</h3>
+      <ul className="kpi-grid">
+        {r.contagens.map((c) => (
+          <li key={c.nome} className="kpi">
+            <span className="kpi-value">{c.n}</span>
+            <span className={`pill pill-${c.tom}`}>{c.nome}</span>
+            <span className="kpi-foot">{c.nota}</span>
           </li>
         ))}
       </ul>
+      <p className="report-text">{r.resumoTexto}</p>
+
+      <h3 className="mock-h">{r.sistemasTitle}</h3>
+      <div className="report-table">
+        <table className="rtable">
+          <thead>
+            <tr>
+              {r.colunasSistema.map((c) => (
+                <th key={c} scope="col">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {r.sistemas.map((s) => (
+              <tr key={s.nome}>
+                <td data-label={r.colunasSistema[0]}>{s.nome}</td>
+                <td data-label={r.colunasSistema[1]}>{s.pontos}</td>
+                <td data-label={r.colunasSistema[2]}>
+                  <span className={`pill pill-${s.tom}`}>{s.status}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mock-note">{r.legendaClasses}</p>
+
+      <h3 className="mock-h">{r.anomaliasTitle}</h3>
+      <div className="report-table">
+        <table className="rtable">
+          <thead>
+            <tr>
+              {r.colunasAnomalia.map((c) => (
+                <th key={c} scope="col">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {r.anomalias.map((a) => (
+              <tr key={a.n}>
+                <td data-label={r.colunasAnomalia[0]}>{a.n}</td>
+                <td data-label={r.colunasAnomalia[1]}>{a.achado}</td>
+                <td data-label={r.colunasAnomalia[2]}>{a.ref}</td>
+                <td data-label={r.colunasAnomalia[3]}>{a.prior}</td>
+                <td data-label={r.colunasAnomalia[4]}>{a.prazo}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mock-note">{r.legendaPrioridades}</p>
+
       <h3 className="mock-h">{r.planoTitulo}</h3>
-      <ul className="plan-list">
-        {r.plano.map((a) => (
-          <li key={a.prazo}>
-            <span className="plan-when">{a.prazo}</span>
-            <span>{a.item}</span>
-          </li>
+      <div className="report-table">
+        <table className="rtable">
+          <thead>
+            <tr>
+              {r.colunasPlano.map((c) => (
+                <th key={c} scope="col">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {r.plano.map((a) => (
+              <tr key={a.prazo}>
+                <td data-label={r.colunasPlano[0]}>{a.prazo}</td>
+                <td data-label={r.colunasPlano[1]}>{a.item}</td>
+                <td data-label={r.colunasPlano[2]}>{a.tipo}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="report-box">
+        <h3 className="mock-h">{r.indicacaoTitle}</h3>
+        <p className="report-text">{r.indicacao}</p>
+      </div>
+      <div className="report-box">
+        <h3 className="mock-h">{r.limitacoesTitle}</h3>
+        <p className="report-text">{r.limitacoes}</p>
+      </div>
+      <ul className="report-sign">
+        {r.assinaturas.map((a) => (
+          <li key={a}>{a}</li>
         ))}
       </ul>
     </figure>

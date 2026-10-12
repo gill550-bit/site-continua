@@ -616,21 +616,134 @@ export const content = {
     relatorioLead:
       "Entregue em até 5 dias após o check-up, com fotos, classificação por sistema, prioridades e plano de ação.",
     relatorioExemplo: {
-      titulo: "Relatório de Saúde do Imóvel · modelo",
-      imovel: "Imóvel de exemplo",
-      sistemas: [
-        { nome: "Elétrica", status: "Atenção", tom: "atencao" },
-        { nome: "Hidráulica e sanitários", status: "Regular", tom: "regular" },
-        { nome: "Civil e acabamentos", status: "Prioritário", tom: "prioritario" },
-        { nome: "Portas, janelas e ferragens", status: "Regular", tom: "regular" },
-        { nome: "Fachada e áreas externas", status: "Atenção", tom: "atencao" },
+      titulo: "Relatório de Check-up do Imóvel",
+      sub: "Inspeção visual, não invasiva, com prioridades e plano de ação. Dados fictícios para demonstração.",
+      meta: [
+        { label: "Imóvel", valor: "Condomínio Exemplo" },
+        { label: "Tipo", valor: "Residencial, 12 andares" },
+        { label: "Data da visita", valor: "__/__/____" },
+        { label: "Responsável", valor: "Técnico especializado CONTÍNUA" },
       ],
+      resumoTitle: "Resumo executivo",
+      contagens: [
+        { n: "14", nome: "Regular", nota: "Sem ação imediata", tom: "regular" },
+        { n: "6", nome: "Atenção", nota: "Planejar em até 90 dias", tom: "atencao" },
+        { n: "2", nome: "Prioritário", nota: "Agir em até 30 dias", tom: "prioritario" },
+      ],
+      resumoTexto:
+        "O imóvel está em condição geral estável. Dois itens exigem ação imediata, um elétrico e um hidráulico, e seis pedem planejamento. Nenhum deles é urgência de risco iminente.",
+      sistemasTitle: "Situação por sistema",
+      colunasSistema: ["Sistema", "Principais pontos verificados", "Classe"],
+      sistemas: [
+        {
+          nome: "Elétrico",
+          pontos: "Quadros, disjuntores, DR, aterramento, iluminação de emergência",
+          status: "Prioritário",
+          tom: "prioritario",
+        },
+        {
+          nome: "Hidráulico",
+          pontos: "Reservatórios, bombas, registros, vazamentos aparentes",
+          status: "Prioritário",
+          tom: "prioritario",
+        },
+        {
+          nome: "Civil",
+          pontos: "Fachada, cobertura, impermeabilização, esquadrias",
+          status: "Atenção",
+          tom: "atencao",
+        },
+        {
+          nome: "Incêndio e segurança",
+          pontos: "Extintores, sinalização, rotas de saída, AVCB",
+          status: "Regular",
+          tom: "regular",
+        },
+        {
+          nome: "Climatização e elevadores",
+          pontos: "Plano de manutenção, laudos e contratos em dia",
+          status: "Regular",
+          tom: "regular",
+        },
+        {
+          nome: "Documentação",
+          pontos: "Manual do imóvel, plano de manutenção e laudos",
+          status: "Atenção",
+          tom: "atencao",
+        },
+      ],
+      legendaClasses:
+        "Como lemos as classes. Regular: condição adequada. Atenção: degradação em curso, planejar. Prioritário: pode causar dano, parada ou risco, agir logo.",
+      anomaliasTitle: "Anomalias priorizadas",
+      colunasAnomalia: ["#", "Local e achado", "Referência", "Prioridade", "Prazo"],
+      anomalias: [
+        {
+          n: "1",
+          achado: "Quadro do subsolo: fiação exposta e identificação dos circuitos ausente",
+          ref: "NBR 5410 · NR-10",
+          prior: "P2",
+          prazo: "até 7 dias",
+        },
+        {
+          n: "2",
+          achado: "Casa de bombas: vazamento na válvula de recalque",
+          ref: "NBR 5626",
+          prior: "P2",
+          prazo: "até 30 dias",
+        },
+        {
+          n: "3",
+          achado: "Cobertura: impermeabilização com fissuras e ralos parcialmente obstruídos",
+          ref: "NBR 5674",
+          prior: "P3",
+          prazo: "30 a 90 dias",
+        },
+        {
+          n: "4",
+          achado: "Fachada: trincas pontuais em reboco, sem desplacamento",
+          ref: "NBR 5674 · NBR 16747",
+          prior: "P3",
+          prazo: "30 a 90 dias",
+        },
+        {
+          n: "5",
+          achado: "Plano de manutenção desatualizado",
+          ref: "NBR 5674",
+          prior: "P4",
+          prazo: "programar",
+        },
+      ],
+      legendaPrioridades:
+        "P1 crítico, P2 alto, P3 normal, P4 programável. Prazos são regra da CONTÍNUA, não da norma.",
       planoTitulo: "Plano de ação",
+      colunasPlano: ["Horizonte", "O que fazer", "Tipo"],
       plano: [
-        { prazo: "0 a 7 dias", item: "Tratar a infiltração do forro do corredor." },
-        { prazo: "8 a 30 dias", item: "Reorganizar o quadro elétrico do térreo." },
-        { prazo: "30 a 90 dias", item: "Repintura da fachada lateral." },
-        { prazo: "Acompanhar", item: "Vedação das janelas do 2º andar." },
+        {
+          prazo: "0 a 7 dias",
+          item: "Organizar e identificar o quadro do subsolo e corrigir a fiação exposta",
+          tipo: "Manutenção",
+        },
+        {
+          prazo: "8 a 30 dias",
+          item: "Trocar a válvula de recalque e revisar a casa de bombas",
+          tipo: "Reparo",
+        },
+        {
+          prazo: "30 a 90 dias",
+          item: "Tratar a impermeabilização e as trincas, avaliar com especialista se necessário",
+          tipo: "Reparo e especialista",
+        },
+      ],
+      indicacaoTitle: "Indicação de plano CONTÍNUA",
+      indicacao:
+        "Com 8 itens abertos e rotina de manutenção a organizar, a indicação deste exemplo é o plano Essencial. Valores constam na proposta. O check-up mensal feito por técnico especializado não consome as horas do plano.",
+      limitacoesTitle: "Limitações",
+      limitacoes:
+        "Este relatório resulta de check-up visual, não invasivo e por amostragem. Não é laudo técnico nem inspeção predial formal, e reflete as condições da data da visita. Itens que exigem profissional habilitado estão indicados.",
+      assinaturas: [
+        "Técnico especializado CONTÍNUA",
+        "Engenharia CONTÍNUA · CREA-MG nº ____",
+        "Recebimento do cliente",
       ],
     },
     painelTitle: "Painel de Impacto, a prova mensal",

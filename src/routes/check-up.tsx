@@ -42,12 +42,8 @@ function Page() {
         </ul>
       </Section>
       <Section>
-        <div className="split">
-          <div>
-            <SectionHead title={c.relatorioTitle} text={c.relatorioLead} />
-          </div>
-          <RelatorioMock />
-        </div>
+        <SectionHead title={c.relatorioTitle} text={c.relatorioLead} />
+        <RelatorioMock />
       </Section>
       <Section tone="alt">
         <SectionHead title={c.painelTitle} text={c.painelLead} />
