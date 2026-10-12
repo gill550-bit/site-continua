@@ -83,8 +83,8 @@ export const content = {
 
   // ── Home ───────────────────────────────────────────────────────────────────
   home: {
-    headingLines: ["Manutenção predial", "por assinatura para", "condomínios e", "empresas em BH"],
-    title: "Manutenção predial por assinatura para condomínios e empresas em BH",
+    headingLines: ["Manutenção predial", "por assinatura para", "condomínios e", "empresas"],
+    title: "Manutenção predial por assinatura para condomínios e empresas",
     description:
       "Manutenção predial por assinatura mensal em Belo Horizonte e região. Peça o check-up do seu imóvel à CONTÍNUA.",
     subtitle:
