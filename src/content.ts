@@ -89,7 +89,7 @@ export const content = {
       "Manutenção predial por assinatura mensal em Belo Horizonte e região. Peça o check-up do seu imóvel à CONTÍNUA.",
     subtitle:
       "Check-up mensal feito pelos sócios, chamados por um canal único e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
-    primary: "Pedir o check-up do meu imóvel",
+    primary: "Agendar visita técnica",
     secondary: "Falar no WhatsApp",
     micro: "Você vê o diagnóstico antes de decidir.",
     audienceLabel: "PARA O SEU IMÓVEL",
@@ -679,7 +679,7 @@ export const content = {
     },
     rotulo:
       "Estimativa ilustrativa, baseada nos números que você informou. Não é proposta comercial.",
-    cta: "Pedir check-up",
+    cta: "Agendar visita técnica",
     whatsapp: "Receber esta simulação no WhatsApp",
     erro: "Preencha ao menos o gasto, as horas e o valor da sua hora.",
   },
@@ -769,7 +769,7 @@ export const content = {
   faqPagina: {
     h1: "Perguntas frequentes.",
     listaTitle: "Perguntas e respostas",
-    lead: "Respostas curtas para as dúvidas mais comuns antes de pedir o check-up.",
+    lead: "Respostas curtas para as dúvidas mais comuns antes de agendar a visita técnica.",
   },
   faq: [
     {
@@ -824,7 +824,7 @@ export const content = {
       mensagem: "Mensagem (opcional)",
       consentimento:
         "Concordo com o uso dos meus dados para contato sobre o check-up, conforme a Política de Privacidade.",
-      enviar: "Pedir o check-up",
+      enviar: "Agendar visita técnica",
       enviando: "Enviando…",
       obrigatorio: "Campo obrigatório",
       erros: {
@@ -902,7 +902,7 @@ export const content = {
 
   // ── Interface ─────────────────────────────────────────────────────────────
   ui: {
-    checkup: "Pedir check-up",
+    checkup: "Agendar visita técnica",
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
     nav: "Navegação principal",

@@ -210,7 +210,7 @@ export function StepList({
   );
 }
 
-/** Fecha todas as páginas: o único convite é pedir o check-up. */
+/** Fecha todas as páginas: o único convite é agendar a visita técnica. */
 export function CtaFinal() {
   const { ctaFinal } = content;
   return (

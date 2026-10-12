@@ -71,7 +71,7 @@ export function ContactForm() {
     );
   }
 
-  const fallback = `Olá! Tentei pedir o check-up pelo site da CONTÍNUA. Nome: ${v.nome}. Local: ${v.local}.`;
+  const fallback = `Olá! Tentei agendar uma visita técnica pelo site da CONTÍNUA. Nome: ${v.nome}. Local: ${v.local}.`;
   const erro = (c: Campo) =>
     erros[c] ? { "aria-invalid": true as const, "aria-describedby": `erro-${c}` } : {};
   const msgErro = (c: Campo) =>
