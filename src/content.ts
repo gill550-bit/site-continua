@@ -1,58 +1,1034 @@
-export const WHATSAPP_NUMERO = '[WHATSAPP_NUMERO]';
-export const EMAIL_CONTATO = '[EMAIL_CONTATO]';
-export const MOSTRAR_PRECOS = false;
+// ─────────────────────────────────────────────────────────────────────────────
+// CONTÍNUA — única fonte de textos, contatos, links e chaves de configuração.
+// Edite aqui; os componentes não precisam ser tocados.
+// Regras do briefing: ver "O que NÃO prometer" (nada de prazo de solução, preço
+// definitivo, garantia, laudo, ART/RRT, atendimento 24 h, "mais barato"…).
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── Configuração ─────────────────────────────────────────────────────────────
+export const WHATSAPP_NUMERO = "[WHATSAPP_NUMERO]"; // ex.: 5531999999999
+export const EMAIL_CONTATO = "[EMAIL_CONTATO]";
+export const DOMINIO = "[DOMINIO]"; // ex.: https://www.continua.com.br (liga canonical/og:url)
+export const CNPJ = ""; // só aparece no rodapé se preenchido
+export const WEBHOOK_LEADS = ""; // URL do CRM (POST JSON). Vazio = formulário não envia
+export const GA4_ID = ""; // vazio = sem rastreamento e sem banner de cookies
+export const META_PIXEL_ID = "";
+export const MOSTRAR_PRECOS = false; // true = "a partir de R$ …" nos planos
+export const MOSTRAR_ANCORA_PRECO = false; // true = tabela "Quanto custa comprar separado"
+export const MOSTRAR_VALORES = false; // valores da empresa: manter desligado por enquanto
+
+export type IconKey =
+  | "siren"
+  | "files"
+  | "hourglass"
+  | "door"
+  | "wallet"
+  | "shield"
+  | "clock"
+  | "zap"
+  | "droplets"
+  | "hammer"
+  | "doorOpen"
+  | "building"
+  | "lifebuoy"
+  | "cpu"
+  | "search";
+
+// ── Planos ───────────────────────────────────────────────────────────────────
+export const plans = [
+  { key: "start", name: "Start", franquia: "8 h", rollover: "até 2 h", mensal: 1350, anual: 16200 },
+  {
+    key: "essencial",
+    name: "Essencial",
+    franquia: "16 h",
+    rollover: "até 4 h",
+    mensal: 2450,
+    anual: 29400,
+  },
+  {
+    key: "operacao",
+    name: "Operação",
+    franquia: "32 h",
+    rollover: "até 8 h",
+    mensal: 4370,
+    anual: 52440,
+  },
+  {
+    key: "gestao",
+    name: "Gestão",
+    franquia: "Personalizada",
+    rollover: null,
+    mensal: null,
+    anual: null,
+  },
+] as const;
+export type Plan = (typeof plans)[number];
+
+// Referência de mercado (só aparece com MOSTRAR_ANCORA_PRECO = true). Revisar fontes antes de ligar.
+export const anchorRows = [
+  { item: "Hora de eletricista ou encanador", faixa: "R$ 70 a R$ 130" },
+  { item: "Visita técnica", faixa: "R$ 100 a R$ 250" },
+  { item: "Adicional de urgência", faixa: "+50% a +100%" },
+  { item: "Hora de engenheiro", faixa: "R$ 280 a R$ 350" },
+  { item: "Soma mensal estimada*", faixa: "R$ 1.380 a R$ 3.100" },
+] as const;
 
 export const content = {
-  brand: 'CONTÍNUA',
-  slogan: 'Hoje funciona. Amanhã também.',
-  region: 'Belo Horizonte e região · MG',
-  regionLabel: 'ONDE ATENDEMOS',
-  service: 'Manutenção predial por assinatura',
+  brand: "CONTÍNUA",
+  slogan: "Hoje funciona. Amanhã também.",
+  region: "Belo Horizonte e região · MG",
+  regionLabel: "ONDE ATENDEMOS",
+  service: "Manutenção predial por assinatura",
+  ctaTo: "/contato",
+
+  // ── Home ───────────────────────────────────────────────────────────────────
   home: {
-    headingLines: ['Manutenção predial', 'por assinatura para', 'condomínios e', 'empresas em BH'],
-    title: 'Manutenção predial por assinatura para condomínios e empresas em BH',
-    description: 'Manutenção predial por assinatura mensal em Belo Horizonte e região. Peça o check-up do seu imóvel à CONTÍNUA.',
-    primary: 'Pedir o check-up do meu imóvel',
-    secondary: 'Falar no WhatsApp',
-    micro: 'Você vê o diagnóstico antes de decidir.',
-    audienceLabel: 'PARA O SEU IMÓVEL',
-    audienceTitle: 'Cada imóvel tem uma rotina.\nO cuidado precisa acompanhar.',
-    photoAlt: 'Imagem ilustrativa de edifícios residenciais com jardins em Belo Horizonte',
-    photoLabel: 'Cuidado contínuo. Do prédio à rotina.',
-    photoRegion: 'BELO HORIZONTE E REGIÃO',
-    condoText: 'Para síndicos e administradoras de condomínios.',
-    businessText: 'Para pequenas e médias empresas.',
-    explore: 'Conhecer',
+    headingLines: ["Manutenção predial", "por assinatura para", "condomínios e", "empresas em BH"],
+    title: "Manutenção predial por assinatura para condomínios e empresas em BH",
+    description:
+      "Manutenção predial por assinatura mensal em Belo Horizonte e região. Peça o check-up do seu imóvel à CONTÍNUA.",
+    subtitle:
+      "Check-up mensal feito pelos sócios, chamados por um canal único e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
+    primary: "Pedir o check-up do meu imóvel",
+    secondary: "Falar no WhatsApp",
+    micro: "Você vê o diagnóstico antes de decidir.",
+    audienceLabel: "PARA O SEU IMÓVEL",
+    audienceTitle: "Cada imóvel tem uma rotina.\nO cuidado precisa acompanhar.",
+    photoAlt: "Imagem ilustrativa de edifícios residenciais com jardins em Belo Horizonte",
+    photoLabel: "Cuidado contínuo. Do prédio à rotina.",
+    photoRegion: "BELO HORIZONTE E REGIÃO",
+    condoText: "Para síndicos e administradoras de condomínios.",
+    businessText: "Para pequenas e médias empresas.",
+    explore: "Conhecer",
+    credibility: [
+      "Check-up feito pelos próprios sócios",
+      "Elétrica + engenharia civil",
+      "Relatório em até 5 dias",
+      "Belo Horizonte e região",
+    ],
+    problem: {
+      eyebrow: "O PROBLEMA",
+      title: "Manutenção só quando quebra sai caro.",
+      cards: [
+        {
+          icon: "siren",
+          title: "Urgência tem preço de urgência",
+          text: "Quando a manutenção só acontece depois da falha, o serviço é feito às pressas e custa mais.",
+        },
+        {
+          icon: "files",
+          title: "Um prestador para cada serviço",
+          text: "Cada um faz do seu jeito, ninguém guarda o histórico e o gestor não sabe avaliar os orçamentos.",
+        },
+        {
+          icon: "hourglass",
+          title: "Custos que não aparecem",
+          text: "Horas do gestor, operação parada, retrabalho e o problema que volta depois de “resolvido”.",
+        },
+        {
+          icon: "door",
+          title: "Gente entrando sem registro",
+          text: "Prestadores variados circulam pelo imóvel sem identificação nem controle de acesso.",
+        },
+      ],
+      ladderTitle: "Do sinal pequeno à emergência",
+      ladder: [
+        {
+          label: "Hoje",
+          text: "Um sinal pequeno: uma mancha, um disjuntor que desarma, uma torneira que pinga.",
+        },
+        {
+          label: "Amanhã",
+          text: "O problema cresce: infiltração, fiação aquecida, vazamento escondido.",
+        },
+        { label: "Depois", text: "A emergência: parada, serviço urgente e risco para as pessoas." },
+      ],
+    },
+    compromissos: {
+      eyebrow: "NOSSOS 3 COMPROMISSOS",
+      title: "O que muda para você, na prática.",
+      items: [
+        {
+          title: "Nenhum gasto sem aprovação",
+          text: "Obras e adequações só começam com orçamento aprovado por você.",
+        },
+        {
+          title: "Problema que volta é investigado até a causa",
+          text: "Não tratamos só o sintoma: procuramos a origem para o problema não voltar.",
+        },
+        {
+          title: "Prova mensal",
+          text: "Todo mês você recebe os números do seu imóvel, no Painel de Impacto.",
+        },
+      ],
+      link: "Ver todos os compromissos",
+    },
+    frentes: {
+      eyebrow: "AS 3 FRENTES DE IMPACTO",
+      title: "Dinheiro, risco e tempo sob controle.",
+      items: [
+        {
+          key: "dinheiro",
+          tab: "Dinheiro",
+          title: "Gasto previsível, menos urgência cara",
+          points: [
+            "Mensalidade fixa, sem susto no fim do mês.",
+            "Prevenção para evitar a emergência cara.",
+            "Fim do orçamento que ninguém sabe avaliar.",
+            "Imóvel com histórico documentado.",
+          ],
+        },
+        {
+          key: "risco",
+          tab: "Risco e controle",
+          title: "Menos surpresa, mais controle",
+          points: [
+            "Check-up mensal dos sistemas do imóvel.",
+            "Quem entra no imóvel é identificado e registrado.",
+            "Relatório com fotos e prioridades.",
+            "Condições aparentes de segurança observadas em cada visita.",
+          ],
+        },
+        {
+          key: "tempo",
+          tab: "Tempo e operação",
+          title: "Gestor livre, imóvel funcionando",
+          points: [
+            "Um canal único para abrir chamados.",
+            "Fim da caça a prestador e das cobranças.",
+            "Menos paradas por falha evitável.",
+          ],
+        },
+      ],
+    },
+    steps: {
+      eyebrow: "COMO FUNCIONA",
+      title: "Em 3 passos, com o diagnóstico antes da decisão.",
+      items: [
+        {
+          title: "Check-up inicial",
+          text: "Os sócios visitam o imóvel e avaliam cada sistema com você.",
+        },
+        {
+          title: "Relatório de Saúde do Imóvel",
+          text: "Em até 5 dias, com fotos, prioridades e plano de ação.",
+        },
+        {
+          title: "Você escolhe o plano",
+          text: "Com o diagnóstico em mãos, no tamanho certo do seu imóvel.",
+        },
+      ],
+      link: "Ver como funciona",
+    },
+    painel: {
+      eyebrow: "PAINEL DE IMPACTO",
+      title: "Você não precisa acreditar. Você vê todo mês.",
+      text: "Junto com o relatório mensal, o Painel mostra o que mudou no imóvel, e não só o que foi feito.",
+      link: "Conhecer o check-up e o relatório",
+    },
+    planos: {
+      eyebrow: "PLANOS",
+      title: "O plano certo é indicado depois do check-up.",
+      text: "No tamanho do seu imóvel, com a franquia de horas que ele realmente precisa.",
+      link: "Ver os planos",
+    },
+    faqTitle: "Perguntas frequentes",
+    faqLink: "Ver todas as perguntas",
   },
-  ui: { checkup: 'Pedir check-up', menuOpen: 'Abrir menu', menuClose: 'Fechar menu', nav: 'Navegação principal', footerNav: 'Links do rodapé', home: 'Início', back: 'Voltar ao início', contactTitle: 'Falar com a CONTÍNUA', contactPending: 'O contato será disponibilizado em breve.', close: 'Fechar', contactNumber: 'WhatsApp', contactEmail: 'E-mail', footerLinks: 'EXPLORE', copyright: 'CONTÍNUA · Hoje funciona. Amanhã também.', whatsapp: 'Falar no WhatsApp' },
-  nav: [
-    { label: 'Condomínios', to: '/condominios' }, { label: 'Empresas', to: '/empresas' },
-    { label: 'Como funciona', to: '/como-funciona' }, { label: 'Planos', to: '/planos' }, { label: 'Quem somos', to: '/quem-somos' },
-  ] as const,
+
+  // ── Painel de Impacto (exemplo ilustrativo, dados fictícios) ──────────────
+  seal: "Exemplo ilustrativo – dados fictícios",
+  painelExemplo: {
+    titulo: "Painel de Impacto · mês de exemplo",
+    comparacao: "vs. mês anterior",
+    indicadores: [
+      { label: "Chamados resolvidos", valor: "14", delta: "eram 11", status: "Melhorou" },
+      {
+        label: "Tempo médio de fechamento",
+        valor: "3,2 dias",
+        delta: "eram 3,6 dias",
+        status: "Melhorou",
+      },
+      {
+        label: "Itens de Prioritário para Regular",
+        valor: "5",
+        delta: "eram 2",
+        status: "Melhorou",
+      },
+      { label: "Recorrências tratadas na causa", valor: "2", delta: "eram 2", status: "Estável" },
+      { label: "Preventivas executadas", valor: "9", delta: "eram 9", status: "Estável" },
+      { label: "Pendências com mais de 30 dias", valor: "1", delta: "eram 0", status: "Piorou" },
+    ],
+    legenda: "Status de cada ponto: Nova, Estável, Melhorou, Piorou, Resolvida.",
+  },
+
+  // ── Páginas (título/descrição/metadados) ──────────────────────────────────
   pages: {
-    '/condominios': { title: 'Condomínios', description: 'Manutenção predial por assinatura para síndicos e administradoras de condomínios em Belo Horizonte e região.', text: '[Conteúdo sobre manutenção para condomínios em breve.]' },
-    '/empresas': { title: 'Empresas', description: 'Manutenção predial por assinatura para pequenas e médias empresas em Belo Horizonte e região.', text: '[Conteúdo sobre manutenção para empresas em breve.]' },
-    '/como-funciona': { title: 'Como funciona', description: 'Conheça a manutenção predial por assinatura mensal da CONTÍNUA.', text: '[Etapas do atendimento e da assinatura em breve.]' },
-    '/check-up': { title: 'Check-up do imóvel', description: 'Peça o check-up do seu imóvel em Belo Horizonte e região. Você vê o diagnóstico antes de decidir.', text: '[Informações e solicitação do check-up em breve.]' },
-    '/planos': { title: 'Planos', description: 'Conheça os planos de manutenção predial por assinatura da CONTÍNUA.', text: '[Informações sobre os planos em breve.]' },
-    '/compromissos': { title: 'Compromissos', description: 'Conheça os compromissos da CONTÍNUA com o cuidado contínuo do seu imóvel.', text: '[Nossos compromissos em breve.]' },
-    '/quem-somos': { title: 'Quem somos', description: 'Conheça a CONTÍNUA, empresa de manutenção predial por assinatura em Belo Horizonte e região.', text: '[A história e a equipe da CONTÍNUA em breve.]' },
-    '/perguntas-frequentes': { title: 'Perguntas frequentes', description: 'Dúvidas sobre manutenção predial por assinatura e o check-up da CONTÍNUA.', text: '[Perguntas e respostas em breve.]' },
-    '/contato': { title: 'Contato', description: 'Fale com a CONTÍNUA sobre manutenção predial em Belo Horizonte e região.', text: '[Informações de contato em breve.]' },
-    '/privacidade': { title: 'Privacidade', description: 'Informações sobre privacidade e tratamento de dados no site da CONTÍNUA.', text: '[Política de privacidade em breve.]' },
+    "/condominios": {
+      title: "Condomínios",
+      description:
+        "Manutenção para condomínios em BH, com prestação de contas todo mês. Check-up, relatório e Painel de Impacto para síndicos e administradoras.",
+      text: "",
+    },
+    "/empresas": {
+      title: "Empresas",
+      description:
+        "Manutenção predial para empresas que não podem parar: clínicas, academias, escolas e escritórios em Belo Horizonte e região.",
+      text: "",
+    },
+    "/como-funciona": {
+      title: "Como funciona",
+      description:
+        "Do check-up inicial à rotina mensal: veja como funciona a manutenção predial por assinatura da CONTÍNUA e como abrir um chamado.",
+      text: "",
+    },
+    "/check-up": {
+      title: "Check-up do imóvel",
+      description:
+        "O check-up avalia cada sistema do imóvel e gera o Relatório de Saúde em até 5 dias. Você vê o diagnóstico antes de decidir.",
+      text: "",
+    },
+    "/planos": {
+      title: "Planos",
+      description:
+        "Start, Essencial, Operação e Gestão: planos de manutenção predial por assinatura, indicados depois do check-up.",
+      text: "",
+    },
+    "/compromissos": {
+      title: "Compromissos",
+      description:
+        "Nenhum gasto sem aprovação, causa do problema investigada e prova mensal: os compromissos da CONTÍNUA.",
+      text: "",
+    },
+    "/quem-somos": {
+      title: "Quem somos",
+      description:
+        "Conheça os sócios da CONTÍNUA: elétrica e engenharia civil cuidando do seu imóvel em Belo Horizonte e região.",
+      text: "",
+    },
+    "/perguntas-frequentes": {
+      title: "Perguntas frequentes",
+      description:
+        "Dúvidas sobre o check-up, as horas do plano, materiais, prazos de atendimento e como abrir um chamado.",
+      text: "",
+    },
+    "/contato": {
+      title: "Contato",
+      description:
+        "Peça o check-up do seu imóvel. Os sócios visitam, avaliam cada sistema e entregam o Relatório de Saúde em até 5 dias.",
+      text: "",
+    },
+    "/privacidade": {
+      title: "Privacidade",
+      description: "Como a CONTÍNUA trata os dados pessoais e as fotos do imóvel, conforme a LGPD.",
+      text: "",
+    },
   },
+
+  // ── Condomínios ───────────────────────────────────────────────────────────
+  condominios: {
+    h1: "Manutenção para condomínios em BH, com prestação de contas todo mês.",
+    blocosTitle: "Como a CONTÍNUA ajuda o seu condomínio",
+    lead: "Para síndicos, conselhos e administradoras que querem previsibilidade, registro de tudo e menos cobrança dos moradores.",
+    dores: {
+      title: "O que pesa para quem cuida do prédio",
+      items: [
+        "Gasto sem previsibilidade e orçamento que estoura na assembleia.",
+        "Prestador que some ou que cada hora é um diferente.",
+        "Cobrança de moradores por problemas que ninguém registrou.",
+        "Memória do prédio que vai embora quando o síndico muda.",
+      ],
+    },
+    blocos: [
+      {
+        icon: "files",
+        title: "A memória do prédio fica no prédio",
+        text: "O Passaporte do Imóvel guarda o histórico de instalações, check-ups, chamados e intervenções. Quando o síndico muda, o histórico continua.",
+      },
+      {
+        icon: "door",
+        title: "Controle de quem entra",
+        text: "Equipe identificada e registro de acesso a cada visita ao condomínio.",
+      },
+      {
+        icon: "wallet",
+        title: "Prestação de contas ao conselho",
+        text: "Relatório e Painel de Impacto mensais, prontos para levar ao conselho e à assembleia.",
+      },
+      {
+        icon: "clock",
+        title: "Previsibilidade no orçamento",
+        text: "Mensalidade conhecida em vez de surpresa. O que é obra ou adequação vem em orçamento separado, só com a sua aprovação.",
+      },
+    ],
+    adm: {
+      eyebrow: "PARA ADMINISTRADORAS",
+      title: "O mesmo padrão em todos os prédios da carteira.",
+      text: "Check-up, relatório e Painel de Impacto no mesmo formato para cada condomínio. Você ganha uma prova mensal para mostrar ao síndico e menos prestadores para coordenar.",
+    },
+  },
+
+  // ── Empresas ──────────────────────────────────────────────────────────────
+  empresas: {
+    h1: "Manutenção predial para empresas que não podem parar.",
+    blocosTitle: "Como a CONTÍNUA ajuda a sua empresa",
+    lead: "Para donos e gerentes de pequenas e médias empresas com estrutura física.",
+    blocos: [
+      {
+        icon: "hourglass",
+        title: "Operação parada por falha evitável",
+        text: "Uma falha pequena, deixada de lado, vira dia de trabalho perdido. O check-up mensal procura o sinal antes da parada.",
+      },
+      {
+        icon: "clock",
+        title: "Menos tempo seu com prestador",
+        text: "Você não precisa procurar, comparar e cobrar. Um canal único recebe o chamado e acompanha até o fim.",
+      },
+      {
+        icon: "search",
+        title: "Prevenção com engenharia",
+        text: "Os sócios, com elétrica e engenharia civil, olham a causa do problema e não só o sintoma.",
+      },
+      {
+        icon: "files",
+        title: "Tudo documentado",
+        text: "Fotos antes e depois, tempo registrado e histórico do imóvel no Passaporte.",
+      },
+    ],
+    segmentosTitle: "Para quem é",
+    segmentos: [
+      {
+        title: "Clínicas",
+        text: "Sala parada é atendimento perdido. Instalações elétricas e hidráulicas precisam funcionar todos os dias.",
+      },
+      {
+        title: "Academias",
+        text: "Chuveiros, ar-condicionado, iluminação e piso são o que o aluno vê. Falha pequena vira reclamação.",
+      },
+      {
+        title: "Escolas",
+        text: "Muitas pessoas circulando, muito uso e pouco tempo da gestão para cuidar de manutenção.",
+      },
+      {
+        title: "Escritórios",
+        text: "Ambiente em ordem e equipe trabalhando, sem depender de “conhecer alguém” quando algo quebra.",
+      },
+    ],
+  },
+
+  // ── Como funciona ─────────────────────────────────────────────────────────
+  comoFunciona: {
+    h1: "Como funciona: do check-up à rotina mensal.",
+    lead: "Você vê o diagnóstico antes de decidir. Só depois escolhe o plano.",
+    entradaTitle: "Jornada de entrada",
+    entrada: [
+      {
+        title: "Check-up inicial",
+        text: "Os sócios visitam o imóvel e avaliam cada sistema com você.",
+      },
+      {
+        title: "Relatório de Saúde do Imóvel",
+        text: "Em até 5 dias, com fotos, classificação por sistema, prioridades e plano de ação.",
+      },
+      {
+        title: "Plano indicado",
+        text: "A franquia de horas no tamanho do seu imóvel. Você decide com o diagnóstico em mãos.",
+      },
+      {
+        title: "Implantação",
+        text: "Cadastro do imóvel, QR Code, treinamento de quem vai abrir chamados e inclusão na rotina.",
+      },
+    ],
+    rotinaTitle: "Rotina mensal",
+    rotina: [
+      { title: "Check-up mensal", text: "Feito pelos sócios. Não consome as horas da franquia." },
+      { title: "Atendimento de chamados", text: "Pelo canal oficial, com prioridade de P1 a P4." },
+      {
+        title: "Execução",
+        text: "Equipe técnica identificada, com foto antes e depois, descrição do serviço e tempo registrado.",
+      },
+      {
+        title: "Relatório mensal e Painel de Impacto",
+        text: "A evolução do imóvel em números, com comparação com o mês anterior.",
+      },
+      {
+        title: "Revisão do plano",
+        text: "Conversa com base nos números: manter, ajustar ou mudar a franquia.",
+      },
+    ],
+    passaporte: {
+      title: "Passaporte do Imóvel",
+      text: "Histórico vivo do imóvel. Cada atendimento acrescenta informação.",
+      itens: [
+        "Identificação do imóvel",
+        "Instalações: quadros, registros, reservatórios, bombas, ar-condicionado, portões",
+        "Acabamentos",
+        "Check-ups e chamados",
+        "Intervenções, fotos e materiais",
+        "Fornecedores e documentos dos equipamentos",
+      ],
+    },
+    chamadoTitle: "Como abrir um chamado",
+    chamadoLead:
+      "Cada imóvel recebe um QR Code que abre o WhatsApp oficial da CONTÍNUA com uma mensagem pronta e o código do imóvel.",
+    qrAlt: "[QR CODE DO IMÓVEL]",
+    chamado: [
+      "Escaneie o QR Code e envie a mensagem pronta no WhatsApp.",
+      "Aceite o consentimento de dados (LGPD).",
+      "Responda à triagem de segurança: há risco agora?",
+      "Escolha a categoria e descreva o problema, por texto ou áudio.",
+      "Envie fotos ou vídeo e informe o local exato.",
+      "Receba o número do chamado, a prioridade e o prazo de primeiro retorno.",
+    ],
+    prioridadesTitle: "Prioridades dos chamados",
+    prioridadesCols: ["Nível", "Quando", "Exemplos"],
+    qrLabel: "Espaço reservado para o QR Code do imóvel",
+    prioridades: [
+      {
+        nivel: "P1",
+        nome: "Crítico",
+        quando: "Risco relevante, dano progressivo ou interrupção essencial.",
+        ex: "Cheiro de gás, curto-circuito, vazamento grande.",
+      },
+      {
+        nivel: "P2",
+        nome: "Alto",
+        quando: "Impacto importante, sem ser P1.",
+        ex: "Vazamento ativo, porta de acesso que não tranca.",
+      },
+      {
+        nivel: "P3",
+        nome: "Normal",
+        quando: "Reparo necessário que pode ser programado.",
+        ex: "Torneira pingando, luminária queimada.",
+      },
+      {
+        nivel: "P4",
+        nome: "Programável",
+        quando: "Estética, melhoria, preventiva ou item que pode ser agrupado.",
+        ex: "Pintura localizada, pequenos ajustes.",
+      },
+    ],
+    prioridadesNota:
+      "Os prazos são de início do atendimento e variam por prioridade e plano. A solução pode depender de peça, especialista, acesso ou autorização.",
+    foraEscopo: {
+      title: "Serviços fora do escopo do plano",
+      text: "Quando a demanda passa do escopo do plano, ela vira um orçamento separado, com escopo, preço e prazo próprios. Nada é feito sem a sua aprovação.",
+    },
+  },
+
+  // ── Aviso de segurança e aviso de laudo ───────────────────────────────────
+  safety:
+    "Em risco imediato (gás, fumaça, choque elétrico, risco estrutural), ligue 193 (Bombeiros) ou 192 (SAMU).",
+  laudoAviso: "O check-up é uma inspeção visual não invasiva e não substitui laudo técnico.",
+
+  // ── Check-up ──────────────────────────────────────────────────────────────
+  checkup: {
+    h1: "Check-up e Relatório de Saúde do Imóvel.",
+    lead: "Um olhar técnico sobre cada sistema do imóvel, com o resultado entregue em até 5 dias. Você vê o diagnóstico antes de decidir.",
+    avaliaTitle: "O que o check-up avalia",
+    avalia: [
+      {
+        icon: "zap",
+        title: "Elétrica",
+        text: "Quadros, disjuntores, fiação aparente, tomadas, iluminação.",
+      },
+      {
+        icon: "droplets",
+        title: "Hidráulica e sanitários",
+        text: "Vazamentos, registros, reservatórios, bombas, louças e metais.",
+      },
+      {
+        icon: "hammer",
+        title: "Civil e acabamentos",
+        text: "Pisos, paredes, forros, infiltrações, trincas aparentes, pintura.",
+      },
+      {
+        icon: "doorOpen",
+        title: "Portas, janelas e ferragens",
+        text: "Fechaduras, dobradiças, vedação, funcionamento.",
+      },
+      {
+        icon: "building",
+        title: "Fachada e áreas externas",
+        text: "Revestimentos, calçadas, coberturas, portões.",
+      },
+      {
+        icon: "lifebuoy",
+        title: "Condições aparentes de segurança",
+        text: "Riscos visíveis para as pessoas e para o patrimônio.",
+      },
+      { icon: "cpu", title: "Sistemas especiais", text: "Ar-condicionado e demais equipamentos." },
+      {
+        icon: "search",
+        title: "Necessidade de especialista",
+        text: "Quando o caso pede laudo ou profissional específico, o relatório indica.",
+      },
+    ],
+    classificacaoTitle: "Como cada ponto é classificado",
+    classificacao: [
+      { nome: "Regular", texto: "Em ordem. Segue no acompanhamento de rotina.", tom: "regular" },
+      { nome: "Atenção", texto: "Precisa de ação planejada antes de piorar.", tom: "atencao" },
+      {
+        nome: "Prioritário",
+        texto: "Pede ação logo, por risco ou dano em andamento.",
+        tom: "prioritario",
+      },
+    ],
+    relatorioTitle: "Relatório de Saúde do Imóvel",
+    relatorioLead:
+      "Entregue em até 5 dias após o check-up, com fotos, classificação por sistema, prioridades e plano de ação.",
+    relatorioExemplo: {
+      titulo: "Relatório de Saúde do Imóvel · modelo",
+      imovel: "Imóvel de exemplo",
+      sistemas: [
+        { nome: "Elétrica", status: "Atenção", tom: "atencao" },
+        { nome: "Hidráulica e sanitários", status: "Regular", tom: "regular" },
+        { nome: "Civil e acabamentos", status: "Prioritário", tom: "prioritario" },
+        { nome: "Portas, janelas e ferragens", status: "Regular", tom: "regular" },
+        { nome: "Fachada e áreas externas", status: "Atenção", tom: "atencao" },
+      ],
+      planoTitulo: "Plano de ação",
+      plano: [
+        { prazo: "0 a 7 dias", item: "Tratar a infiltração do forro do corredor." },
+        { prazo: "8 a 30 dias", item: "Reorganizar o quadro elétrico do térreo." },
+        { prazo: "30 a 90 dias", item: "Repintura da fachada lateral." },
+        { prazo: "Acompanhar", item: "Vedação das janelas do 2º andar." },
+      ],
+    },
+    painelTitle: "Painel de Impacto, a prova mensal",
+    painelLead:
+      "Vem junto com o relatório mensal e mostra o que mudou no imóvel. Cada ponto recebe um status: Nova, Estável, Melhorou, Piorou ou Resolvida.",
+  },
+
+  // ── Planos ────────────────────────────────────────────────────────────────
+  planosPagina: {
+    h1: "Planos de manutenção predial por assinatura.",
+    cardsTitle: "Os quatro planos",
+    lead: "O plano certo é indicado depois do check-up, no tamanho do seu imóvel.",
+    sobProposta: "Sob proposta após o check-up",
+    aPartirDe: "a partir de",
+    porMes: "/mês",
+    franquiaLabel: "Franquia por mês",
+    rolloverLabel: "Horas que passam para o mês seguinte",
+    inclusoTitle: "Incluso em todos os planos",
+    incluso: [
+      "Check-up mensal pelos sócios, sem consumir horas",
+      "Franquia de horas de manutenção",
+      "Atendimento por canal único, com prioridade de P1 a P4",
+      "Relatório mensal com Painel de Impacto",
+      "Passaporte do Imóvel",
+    ],
+    rolloverNota: "Até 25% da franquia não usada passa para o mês seguinte.",
+    fora: {
+      title: "O que não está na mensalidade",
+      itens: [
+        {
+          title: "Materiais",
+          text: "São do cliente. A CONTÍNUA fornece só miscelâneas, como fita isolante, bucha, parafuso e terminal.",
+        },
+        { title: "Obras e adequações", text: "Só com orçamento aprovado por você." },
+        {
+          title: "Regularização Inicial",
+          text: "Problemas antigos encontrados no check-up são orçados à parte, para não consumir a franquia.",
+        },
+        { title: "Horas além da franquia", text: "Combinadas antes, sempre com a sua aprovação." },
+      ],
+    },
+    ancora: {
+      title: "Quanto custa comprar separado",
+      nota: "Faixas de referência de mercado em BH, sujeitas a variação.",
+      premissa: "*Premissa: 10 chamados por mês, 2 urgências e 1 a 2 horas de engenheiro.",
+      mensagem: "Mesmo dinheiro, outro nível.",
+      texto:
+        "Comprar avulso resolve o chamado. A assinatura acrescenta prevenção, organização, engenharia e prova mensal.",
+    },
+  },
+
+  // ── Calculadora ───────────────────────────────────────────────────────────
+  calculadora: {
+    title: "Qual é o impacto no seu imóvel?",
+    lead: "Informe os seus números. O cálculo acontece no seu navegador e nada é enviado.",
+    campos: {
+      gasto: {
+        label: "Gasto com reparos e urgências nos últimos 12 meses (R$)",
+        placeholder: "ex.: 18000",
+      },
+      horas: { label: "Horas por mês com prestadores e orçamentos", placeholder: "ex.: 10" },
+      valorHora: { label: "Valor da sua hora (R$)", placeholder: "ex.: 80" },
+      paradas: { label: "Vezes no ano em que algo ficou parado (opcional)", placeholder: "ex.: 3" },
+      custoParada: {
+        label: "Custo estimado de cada parada (R$, opcional)",
+        placeholder: "ex.: 1500",
+      },
+    },
+    calcular: "Calcular",
+    resultadoTitle: "Custo anual estimado da manutenção reativa",
+    linhas: {
+      gasto: "Reparos e urgências",
+      tempo: "Seu tempo (horas × valor da hora × 12)",
+      paradas: "Paradas (vezes × custo)",
+      total: "Total estimado por ano",
+    },
+    semPrecos: "Leve esses números para o check-up e compare com a proposta.",
+    comPrecos: {
+      maior:
+        "O plano {plano} custa {valor} por ano, com valor previsível todo mês. Hoje a sua estimativa é de {reativo} por ano, sem previsibilidade.",
+      menor:
+        "O plano {plano} custa {valor} por ano, acima da sua estimativa de hoje ({reativo}). O que você ganha é previsibilidade, prevenção e registro de tudo no imóvel.",
+    },
+    rotulo:
+      "Estimativa ilustrativa, baseada nos números que você informou. Não é proposta comercial.",
+    cta: "Pedir check-up",
+    whatsapp: "Receber esta simulação no WhatsApp",
+    erro: "Preencha ao menos o gasto, as horas e o valor da sua hora.",
+  },
+
+  // ── Compromissos ──────────────────────────────────────────────────────────
+  compromissosPagina: {
+    h1: "Nossos compromissos.",
+    listaTitle: "Os seis compromissos",
+    lead: "Regras simples, que valem para todo cliente, em qualquer plano.",
+    itens: [
+      {
+        icon: "wallet",
+        title: "Nenhum gasto sem aprovação",
+        text: "Obras, adequações e horas além da franquia só acontecem depois do seu “sim”, com escopo e preço combinados.",
+      },
+      {
+        icon: "search",
+        title: "Causa, não sintoma",
+        text: "Quando um problema volta, investigamos até a causa, em vez de repetir o mesmo reparo.",
+      },
+      {
+        icon: "files",
+        title: "Prova mensal",
+        text: "Todo mês, relatório e Painel de Impacto mostram o que mudou no imóvel, inclusive o que piorou.",
+      },
+      {
+        icon: "door",
+        title: "Quem entra no seu imóvel",
+        text: "Equipe identificada e registro de cada acesso ao imóvel.",
+      },
+      {
+        icon: "lifebuoy",
+        title: "Escopo claro",
+        text: "Você sabe o que está e o que não está no plano antes de contratar.",
+      },
+      {
+        icon: "shield",
+        title: "Seus dados",
+        text: "Tratamos dados e fotos do imóvel conforme a LGPD, só para prestar o serviço. Veja a Política de Privacidade.",
+      },
+    ],
+    privacidadeLink: "Ler a Política de Privacidade",
+  },
+
+  // ── Quem somos ────────────────────────────────────────────────────────────
+  quemSomos: {
+    h1: "Quem somos.",
+    lead: "Dois sócios, com elétrica e engenharia civil, que fazem o check-up do seu imóvel pessoalmente.",
+    socios: [
+      {
+        nome: "Gilliard Soares",
+        formacao: "Eletricista",
+        papel: "Responsável pela parte elétrica e pelo check-up.",
+      },
+      {
+        nome: "[NOME DO SÓCIO]",
+        formacao: "Engenheiro civil",
+        papel: "Responsável pela parte civil e pela análise de causa.",
+      },
+    ],
+    sociosTitle: "Os sócios",
+    fotoPlaceholder: "[FOTO REAL]",
+    megawatt:
+      "Gilliard traz a experiência de anos à frente da Megawatt Elétrica, em obras e manutenção elétrica de médio e grande porte.",
+    missaoTitle: "Missão",
+    missao:
+      "Manter o imóvel do cliente funcionando, com prevenção, organização e prova mensal de resultado, para que ele gaste menos tempo e dinheiro com surpresas.",
+    visaoTitle: "Visão",
+    visao:
+      "Ser a referência em manutenção predial por assinatura em Minas Gerais, reconhecida por mostrar com números o impacto que entrega a cada cliente.",
+    regiaoTitle: "Onde atendemos",
+    regiao: "Belo Horizonte e região metropolitana, em Minas Gerais.",
+    // Inativo no site enquanto MOSTRAR_VALORES = false. Também serve de guia de tom.
+    valores: [
+      { nome: "Transparência", texto: "Nada sem a sua aprovação." },
+      { nome: "Causa", texto: "Tratamos a origem, não o sintoma." },
+      { nome: "Prova", texto: "Todo mês, em números." },
+      { nome: "Prevenção", texto: "Agir antes de quebrar." },
+      { nome: "Segurança", texto: "Pessoas em primeiro lugar." },
+      { nome: "Continuidade", texto: "Hoje funciona. Amanhã também." },
+    ],
+    valoresTitle: "Valores",
+    regiaoLabel: "Região atendida",
+  },
+
+  // ── FAQ ───────────────────────────────────────────────────────────────────
+  faqPagina: {
+    h1: "Perguntas frequentes.",
+    listaTitle: "Perguntas e respostas",
+    lead: "Respostas curtas para as dúvidas mais comuns antes de pedir o check-up.",
+  },
+  faq: [
+    {
+      q: "Posso ver o diagnóstico antes de contratar?",
+      a: "Sim. Você recebe o Relatório de Saúde do Imóvel e só depois decide.",
+    },
+    {
+      q: "O check-up é um laudo?",
+      a: "Não. É uma inspeção visual não invasiva. Quando o caso pede laudo ou especialista, isso aparece no relatório.",
+    },
+    {
+      q: "Quem paga o material?",
+      a: "O cliente. A CONTÍNUA fornece só miscelâneas, como fita isolante, bucha, parafuso e terminal.",
+    },
+    {
+      q: "O que acontece se as horas do mês acabarem?",
+      a: "Combinamos com você: horas adicionais, programar o serviço para o próximo ciclo ou um orçamento separado. Sempre com a sua aprovação.",
+    },
+    { q: "E as horas que sobram?", a: "Até 25% da franquia passa para o mês seguinte." },
+    {
+      q: "E os problemas antigos do imóvel?",
+      a: "Entram na Regularização Inicial, orçada à parte, para não consumir a franquia.",
+    },
+    {
+      q: "Qual é o prazo de atendimento?",
+      a: "É o prazo para iniciar o atendimento, que varia por prioridade e plano. A solução pode depender de peça, especialista, acesso ou autorização.",
+    },
+    {
+      q: "Como abro um chamado?",
+      a: "Pelo QR Code do imóvel, que abre o WhatsApp oficial com uma mensagem pronta. Em risco imediato, ligue 193 ou 192.",
+    },
+    { q: "Quem entra no meu imóvel?", a: "Equipe identificada, com registro de cada acesso." },
+    { q: "Como funciona o cancelamento?", a: "As condições ficam definidas no contrato." },
+  ],
+
+  // ── Contato / formulário ──────────────────────────────────────────────────
+  contato: {
+    h1: "Peça o check-up do seu imóvel.",
+    lead: "Os sócios visitam o imóvel, avaliam cada sistema com você e entregam o Relatório de Saúde em até 5 dias. Você decide depois.",
+    form: {
+      nome: "Nome",
+      whatsapp: "WhatsApp",
+      voceE: "Você é",
+      opcoes: [
+        { value: "sindico", label: "Síndico ou conselho" },
+        { value: "administradora", label: "Administradora de condomínios" },
+        { value: "empresa", label: "Empresa" },
+        { value: "outro", label: "Outro" },
+      ],
+      local: "Bairro e cidade",
+      email: "E-mail (opcional)",
+      mensagem: "Mensagem (opcional)",
+      consentimento:
+        "Concordo com o uso dos meus dados para contato sobre o check-up, conforme a Política de Privacidade.",
+      enviar: "Pedir o check-up",
+      enviando: "Enviando…",
+      obrigatorio: "Campo obrigatório",
+      erros: {
+        nome: "Informe seu nome.",
+        whatsapp: "Informe um WhatsApp com DDD, ex.: (31) 99999-9999.",
+        voceE: "Escolha uma opção.",
+        local: "Informe o bairro e a cidade.",
+        email: "Informe um e-mail válido.",
+        consentimento: "Para continuar, marque o consentimento.",
+      },
+    },
+    indisponivel: "O envio do formulário será ativado em breve. Por enquanto, nada foi enviado.",
+    falha:
+      "Não foi possível enviar agora. Seus dados não foram perdidos: tente de novo em instantes ou fale com a gente pelo WhatsApp.",
+    sucesso: {
+      title: "Recebemos o seu pedido.",
+      agoraTitle: "O que acontece agora",
+      passos: [
+        "Entramos em contato para agendar o check-up.",
+        "Os sócios fazem o check-up do imóvel com você.",
+        "Você recebe o Relatório de Saúde em até 5 dias.",
+      ],
+    },
+    laterais: { whatsapp: "WhatsApp", email: "E-mail", regiao: "Região atendida" },
+  },
+
+  // ── Privacidade (texto-base LGPD) ─────────────────────────────────────────
+  // [REVISAR COM JURÍDICO] antes de publicar.
+  privacidade: {
+    h1: "Política de Privacidade.",
+    lead: "Como a CONTÍNUA trata dados pessoais, em linha com a Lei Geral de Proteção de Dados (LGPD).",
+    secoes: [
+      {
+        title: "Quais dados coletamos",
+        text: "Nome, WhatsApp, e-mail, tipo de imóvel e localização aproximada, informados no formulário ou no WhatsApp. Durante o atendimento, também fotos, vídeos e descrições do imóvel enviados por você ou feitos pela equipe. Se ativarmos ferramentas de análise, dados de navegação, somente com o seu consentimento.",
+      },
+      {
+        title: "Para que usamos",
+        text: "Para responder ao seu pedido, agendar e realizar o check-up, abrir e acompanhar chamados, emitir relatórios e propostas e cumprir obrigações legais.",
+      },
+      {
+        title: "Base legal",
+        text: "Consentimento (formulário e cookies de análise), execução de contrato ou de procedimentos preliminares a ele (check-up e atendimento) e cumprimento de obrigação legal.",
+      },
+      {
+        title: "Compartilhamento",
+        text: "Não vendemos dados. Podemos compartilhá-los com fornecedores que nos ajudam a prestar o serviço (como sistemas de atendimento e armazenamento), sob o dever de proteção, e com autoridades, quando a lei exigir.",
+      },
+      {
+        title: "Por quanto tempo guardamos",
+        text: "Pelo tempo necessário para a finalidade do tratamento ou para cumprir obrigações legais.",
+      },
+      {
+        title: "Seus direitos",
+        text: "Você pode pedir confirmação do tratamento, acesso, correção, anonimização, portabilidade, eliminação e informações sobre compartilhamento, e revogar o consentimento a qualquer momento.",
+      },
+      {
+        title: "Cookies",
+        text: "Cookies essenciais mantêm o site funcionando. Cookies de análise só são carregados se você aceitar, e você pode recusar.",
+      },
+      {
+        title: "Fale com o encarregado",
+        text: "Para exercer seus direitos ou tirar dúvidas, escreva para",
+      },
+    ],
+    encarregado: "[EMAIL DO ENCARREGADO]",
+    atualizacao: "Texto-base, sujeito a revisão jurídica antes da publicação.",
+  },
+
+  // ── CTA final (todas as páginas) ──────────────────────────────────────────
+  ctaFinal: {
+    title: "Veja o diagnóstico do seu imóvel antes de decidir.",
+    text: "Os sócios visitam, avaliam cada sistema com você e entregam o relatório em até 5 dias.",
+  },
+
+  // ── Interface ─────────────────────────────────────────────────────────────
+  ui: {
+    checkup: "Pedir check-up",
+    menuOpen: "Abrir menu",
+    menuClose: "Fechar menu",
+    nav: "Navegação principal",
+    footerNav: "Links do rodapé",
+    home: "Início",
+    back: "Voltar ao início",
+    contactTitle: "Falar com a CONTÍNUA",
+    contactPending: "O contato será disponibilizado em breve.",
+    close: "Fechar",
+    contactNumber: "WhatsApp",
+    contactEmail: "E-mail",
+    footerLinks: "EXPLORE",
+    copyright: "CONTÍNUA · Hoje funciona. Amanhã também.",
+    whatsapp: "Falar no WhatsApp",
+    skip: "Pular para o conteúdo",
+    cookies: {
+      texto: "Usamos cookies de análise para melhorar o site, só com o seu consentimento.",
+      aceitar: "Aceitar",
+      recusar: "Recusar",
+      politica: "Política de Privacidade",
+    },
+    notFoundTitle: "Página não encontrada",
+    notFoundText: "O endereço não existe ou mudou de lugar.",
+    notFoundLink: "Voltar ao início",
+    errorTitle: "Esta página não carregou",
+    errorText: "Algo deu errado do nosso lado. Tente de novo ou volte ao início.",
+    errorRetry: "Tentar de novo",
+  },
+  nav: [
+    { label: "Condomínios", to: "/condominios" },
+    { label: "Empresas", to: "/empresas" },
+    { label: "Como funciona", to: "/como-funciona" },
+    { label: "Planos", to: "/planos" },
+    { label: "Quem somos", to: "/quem-somos" },
+  ] as const,
   footerLinks: [
-    { label: 'Como funciona', to: '/como-funciona' }, { label: 'Planos', to: '/planos' }, { label: 'Compromissos', to: '/compromissos' }, { label: 'Quem somos', to: '/quem-somos' }, { label: 'Perguntas frequentes', to: '/perguntas-frequentes' }, { label: 'Contato', to: '/contato' }, { label: 'Privacidade', to: '/privacidade' },
+    { label: "Condomínios", to: "/condominios" },
+    { label: "Empresas", to: "/empresas" },
+    { label: "Como funciona", to: "/como-funciona" },
+    { label: "Check-up", to: "/check-up" },
+    { label: "Planos", to: "/planos" },
+    { label: "Compromissos", to: "/compromissos" },
+    { label: "Quem somos", to: "/quem-somos" },
+    { label: "Perguntas frequentes", to: "/perguntas-frequentes" },
+    { label: "Contato", to: "/contato" },
+    { label: "Privacidade", to: "/privacidade" },
   ] as const,
 };
+
 export type PagePath = keyof typeof content.pages;
-export function getWhatsappUrl(number = WHATSAPP_NUMERO): string | null {
-  if (number.includes('[')) return null;
-  const digits = number.replace(/\D/g, '');
-  return /^\d{10,15}$/.test(digits) ? `https://wa.me/${digits}` : null;
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+export const isPlaceholder = (value: string) => !value || value.includes("[");
+
+/** Link do WhatsApp, ou null enquanto o número for placeholder (ação desativada). */
+export function getWhatsappUrl(number = WHATSAPP_NUMERO, message?: string): string | null {
+  if (number.includes("[")) return null;
+  const digits = number.replace(/\D/g, "");
+  if (!/^\d{10,15}$/.test(digits)) return null;
+  return message
+    ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
+    : `https://wa.me/${digits}`;
 }
-export function pageHead(path: PagePath | '/') {
-  const page = path === '/' ? content.home : content.pages[path];
-  const title = path === '/' ? `${content.brand} — ${content.service} em BH` : `${page.title} — ${content.brand}`;
-  return { meta: [{ title }, { name: 'description', content: page.description }, { property: 'og:title', content: title }, { property: 'og:description', content: page.description }, { property: 'og:type', content: 'website' }, { property: 'og:url', content: path }, { name: 'twitter:card', content: 'summary_large_image' }], links: [{ rel: 'canonical', href: path }] };
+
+export function whatsappMessage(pageTitle?: string) {
+  return pageTitle
+    ? `Olá! Vim pelo site da CONTÍNUA (página ${pageTitle}) e quero saber mais.`
+    : "Olá! Vim pelo site da CONTÍNUA e quero saber mais.";
+}
+
+export const formatBRL = (value: number) =>
+  value.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+
+const siteUrl = (path: string) =>
+  isPlaceholder(DOMINIO) ? null : `${DOMINIO.replace(/\/$/, "")}${path === "/" ? "" : path}`;
+
+export function pageHead(path: PagePath | "/", jsonLd: readonly object[] = []) {
+  const page = path === "/" ? content.home : content.pages[path];
+  const title =
+    path === "/"
+      ? `${content.brand} — ${content.service} em BH`
+      : `${page.title} — ${content.brand}`;
+  const url = siteUrl(path);
+  return {
+    scripts: jsonLd.map((data) => ({
+      type: "application/ld+json",
+      children: JSON.stringify(data),
+    })),
+    meta: [
+      { title },
+      { name: "description", content: page.description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: page.description },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      ...(url ? [{ property: "og:url", content: url }] : []),
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: url ? [{ rel: "canonical", href: url }] : [],
+  };
+}
+
+export function organizationJsonLd() {
+  const url = siteUrl("/");
+  return {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "LocalBusiness"],
+    name: content.brand,
+    slogan: content.slogan,
+    description: content.home.description,
+    ...(url ? { url } : {}),
+    areaServed: [
+      { "@type": "City", name: "Belo Horizonte" },
+      { "@type": "AdministrativeArea", name: "Região Metropolitana de Belo Horizonte" },
+    ],
+  };
+}
+
+export function faqJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: content.faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
 }

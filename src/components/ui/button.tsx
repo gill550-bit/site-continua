@@ -10,7 +10,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         hero: "bg-primary text-primary-foreground hover:bg-primary/90",
-        heroOutline: "border border-hero-border bg-transparent text-hero-foreground hover:bg-hero-foreground/10",
+        heroOutline:
+          "border border-hero-border bg-transparent text-hero-foreground hover:bg-hero-foreground/10",
+        outlineLight: "border border-[#7C8D86] bg-transparent text-foreground hover:bg-secondary",
         whatsapp: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-float",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
@@ -21,7 +23,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        cta: "min-h-12 px-6 py-3 text-sm rounded-lg",
+        cta: "min-h-12 px-6 py-3 text-[15px] font-bold rounded-lg",
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",

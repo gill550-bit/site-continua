@@ -1,0 +1,62 @@
+import { z } from "zod";
+import { content, WEBHOOK_LEADS } from "@/content";
+import { getUtm } from "@/lib/tracking";
+
+const e = content.contato.form.erros;
+
+export const leadSchema = z.object({
+  nome: z.string().trim().min(2, e.nome),
+  whatsapp: z.string().refine((v) => /^\d{10,11}$/.test(v.replace(/\D/g, "")), e.whatsapp),
+  voceE: z.enum(["sindico", "administradora", "empresa", "outro"], {
+    errorMap: () => ({ message: e.voceE }),
+  }),
+  local: z.string().trim().min(3, e.local),
+  email: z.string().trim().email(e.email).or(z.literal("")),
+  mensagem: z.string().trim().max(1000).optional().default(""),
+  consentimento: z.literal(true, { errorMap: () => ({ message: e.consentimento }) }),
+  // honeypot: humanos não veem nem preenchem
+  website: z.string().max(0).optional().default(""),
+});
+export type LeadValues = z.input<typeof leadSchema>;
+
+/** Máscara (31) 99999-9999 */
+export function maskWhatsapp(raw: string): string {
+  const d = raw.replace(/\D/g, "").slice(0, 11);
+  if (d.length <= 2) return d ? `(${d}` : "";
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+}
+
+export type SubmitResult = "enviado" | "indisponivel" | "erro";
+
+export function buildPayload(values: z.output<typeof leadSchema>, origem: string) {
+  const { website: _website, consentimento, ...resto } = values;
+  return {
+    ...resto,
+    consentimentoLgpd: consentimento,
+    origem,
+    utm: getUtm(),
+    enviadoEm: new Date().toISOString(),
+  };
+}
+
+export async function submitLead(
+  values: z.output<typeof leadSchema>,
+  origem: string,
+  webhook: string = WEBHOOK_LEADS,
+  doFetch: typeof fetch = fetch,
+): Promise<SubmitResult> {
+  if (values.website) return "enviado"; // robô: finge sucesso, não envia
+  if (!webhook) return "indisponivel"; // nunca declarar sucesso sem destino configurado
+  try {
+    const res = await doFetch(webhook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(buildPayload(values, origem)),
+    });
+    return res.ok ? "enviado" : "erro";
+  } catch {
+    return "erro";
+  }
+}

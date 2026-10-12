@@ -3,3 +3,9 @@
 - [x] Navegação, páginas provisórias e metadados próprios.
 - [x] Home, rodapé e WhatsApp com contato provisório.
 - [x] Verificar navegação e apresentação em computador e celular.
+# MVP completo (briefing)
+- [x] 11 páginas: Home, Condomínios, Empresas, Como funciona, Check-up, Planos (+ calculadora), Compromissos, Quem somos, FAQ, Contato, Privacidade.
+- [x] Formulário com validação, honeypot e sem falso sucesso sem webhook; calculadora local.
+- [x] SEO (metadados, JSON-LD, robots/sitemap dinâmicos), cookie banner, fontes self-hosted, hero WebP responsivo.
+- [x] Testes (vitest), axe 0 violações, Lighthouse A11y/SEO 100.
+- [ ] Pendentes: WhatsApp, e-mail, domínio, CNPJ, webhook de leads, sócio engenheiro (nome/fotos), revisão jurídica da privacidade, og:image, política de preços (flags).
