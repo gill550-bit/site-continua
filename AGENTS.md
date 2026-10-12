@@ -12,3 +12,4 @@
 - Keep all site copy, public links, contact placeholders and commercial configuration in `src/content.ts` so later content updates have one source of truth.
 - Use TanStack file routes with shared site chrome (`site-shell`) and shared section components (`sections.tsx`) so each URL has independent metadata (`pageHead`) and consistent navigation.
 - Keep unavailable contact actions disabled behind a clear placeholder notice; do not create live contact URLs until valid details are configured.
+- Do not add `.env` files or read `import.meta.env` / `process.env` for site configuration: keep public config in `src/content.ts` and any real secret in Lovable's secret store, because the app deploys as an edge function and a committed env file would ship its contents.
