@@ -661,13 +661,13 @@ export const content = {
         },
         {
           nome: "Climatização e elevadores",
-          pontos: "Plano de manutenção, laudos e contratos em dia",
+          pontos: "Plano de manutenção, check-ups e contratos em dia",
           status: "Regular",
           tom: "regular",
         },
         {
           nome: "Documentação",
-          pontos: "Manual do imóvel, plano de manutenção e laudos",
+          pontos: "Manual do imóvel, plano de manutenção e check-ups",
           status: "Atenção",
           tom: "atencao",
         },
