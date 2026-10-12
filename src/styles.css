@@ -86,19 +86,22 @@
 .skip-link:focus { top: 12px; }
 
 /* ── Header ────────────────────────────────────────────────────────────────── */
-.site-header { height: 94px; position: fixed; inset: 0 0 auto; z-index: 40; background: var(--background); border-bottom: 1px solid var(--border); }
+.site-header { height: 88px; position: fixed; inset: 0 0 auto; z-index: 40; background: rgba(255,255,255,.88); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid rgba(11,61,51,.10); box-shadow: 0 6px 24px -14px rgba(11,61,51,.35); }
+.site-header::after { content: ""; position: absolute; inset: auto 0 -1px 0; height: 2px; background: linear-gradient(90deg, transparent, var(--primary) 20%, var(--primary) 80%, transparent); opacity: .55; }
 .header-inner { max-width: 1320px; margin: auto; height: 100%; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; flex-shrink: 0; }
 .brand img { height: 48px; width: auto; display: block; }
-.desktop-nav { display: flex; gap: 28px; align-items: center; }
-.desktop-nav a { font-size: 14px; color: var(--muted-foreground); transition: color 150ms; white-space: nowrap; padding: 6px 0; }
-.desktop-nav a:hover, .desktop-nav .is-active { color: var(--brand-text); }
-.desktop-nav .is-active { font-weight: 700; }
+.desktop-nav { display: flex; gap: 6px; align-items: center; }
+.desktop-nav a { position: relative; font-size: 15.5px; font-weight: 600; letter-spacing: -.005em; color: var(--foreground); transition: color 150ms, background-color 150ms; white-space: nowrap; padding: 10px 14px; border-radius: 10px; }
+.desktop-nav a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--primary); transform: scaleX(0); transform-origin: left; transition: transform 200ms ease; }
+.desktop-nav a:hover { color: var(--brand-text); background: rgba(76,175,123,.10); }
+.desktop-nav a:hover::after, .desktop-nav .is-active::after { transform: scaleX(1); }
+.desktop-nav .is-active { color: var(--brand-text); font-weight: 700; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .header-actions > a { min-height: 44px; padding: 10px 20px; }
 .menu-toggle { display: none; min-width: 44px; min-height: 44px; }
 .mobile-nav { display: none; }
-main { padding-top: 94px; outline: none; }
+main { padding-top: 88px; outline: none; }
 
 /* ── Home: hero ────────────────────────────────────────────────────────────── */
 .home-hero { position: relative; min-height: 654px; overflow: hidden; color: var(--hero-foreground); background: var(--brand-deep); }
@@ -399,8 +402,8 @@ textarea.control { min-height: 110px; resize: vertical; }
 @media (max-width: 850px) {
   .desktop-nav { display: none; }
   .menu-toggle { display: inline-flex; }
-  .site-header { height: 78px; }
-  main { padding-top: 78px; }
+  .site-header { height: 76px; }
+  main { padding-top: 76px; }
   .mobile-nav { display: block; position: absolute; inset: 78px 0 auto; background: var(--background); padding: 12px 24px 24px; border-bottom: 1px solid var(--border); box-shadow: 0 18px 30px rgba(7, 43, 36, 0.12); max-height: calc(100vh - 78px); overflow-y: auto; }
   .mobile-nav a { display: flex; justify-content: space-between; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--border); font-size: 16px; min-height: 48px; }
   .mobile-nav .mobile-nav-wa { margin-top: 16px; border: 0; }
@@ -494,3 +497,7 @@ textarea.control { min-height: 110px; resize: vertical; }
 .legal-contact { margin-top: 28px; }
 .partner-photo-img { border: 0; padding: 0; background: none; object-fit: cover; }
 .prose-block { max-width: 70ch; } .prose-block p { margin: 0 0 18px; font-size: 18px; line-height: 1.7; color: var(--foreground); }
+.mobile-nav-cta { padding: 14px 0 4px; }
+.mobile-nav-cta a { width: 100%; justify-content: center; }
+@media (min-width: 481px) { .mobile-nav-cta { display: none; } }
+@media (max-width: 480px) { .header-cta { display: none !important; } }

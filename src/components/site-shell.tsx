@@ -67,7 +67,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="header-actions">
-            <Button asChild size="cta">
+            <Button asChild size="cta" className="header-cta">
               <Link to={content.ctaTo}>
                 {content.ui.checkup}
                 <ArrowUpRight />
@@ -94,6 +94,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <ArrowUpRight size={16} />
               </Link>
             ))}
+            <div className="mobile-nav-cta">
+              <Button asChild size="cta" onClick={closeMenu}>
+                <Link to={content.ctaTo}>
+                  {content.ui.checkup}
+                  <ArrowUpRight />
+                </Link>
+              </Button>
+            </div>
             <div className="mobile-nav-wa">
               <WhatsappButton variant="outlineLight" />
             </div>
