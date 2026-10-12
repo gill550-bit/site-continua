@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Building2, BriefcaseBusiness, MapPin, CircleCheck } from "lucide-react";
-import simbolo from "@/assets/simbolo.png.asset.json";
+import simbolo from "@/assets/simbolo.png";
 import { content, organizationJsonLd, pageHead } from "@/content";
 import { HomeWhatsapp } from "@/components/whatsapp";
 import {
@@ -91,7 +91,7 @@ function Index() {
         <p className="section-eyebrow">{h.audienceLabel}</p>
         <div className="audience-heading">
           <h2>{h.audienceTitle}</h2>
-          <img src={simbolo.url} alt="" className="audience-marker" />
+          <img src={simbolo} alt="" className="audience-marker" />
         </div>
         <div className="audience-grid">
           <Link className="audience-card" to="/condominios">

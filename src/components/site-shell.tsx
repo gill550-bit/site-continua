@@ -15,15 +15,15 @@ import { ContactContext } from "@/components/contact-context";
 import { SafetyNotice } from "@/components/sections";
 import { WhatsappButton } from "@/components/whatsapp";
 import { CookieBanner } from "@/components/cookie-banner";
-import logoHorizontal from "@/assets/logo-horizontal.png.asset.json";
-import logoHorizontalBranco from "@/assets/logo-horizontal-branco.png.asset.json";
+import logoHorizontal from "@/assets/logo-horizontal.png";
+import logoHorizontalBranco from "@/assets/logo-horizontal-branco.png";
 
 /** Logo para fundo claro (padrão) ou para fundo escuro (`branco`). */
 export function Brand({ branco = false }: { branco?: boolean }) {
   return (
     <Link to="/" className="brand" aria-label={content.brand}>
       <img
-        src={branco ? logoHorizontalBranco.url : logoHorizontal.url}
+        src={branco ? logoHorizontalBranco : logoHorizontal}
         alt={content.brand}
         width={1640}
         height={300}

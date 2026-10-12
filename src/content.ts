@@ -999,6 +999,12 @@ export function pageHead(path: PagePath | "/", jsonLd: readonly object[] = []) {
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
       ...(url ? [{ property: "og:url", content: url }] : []),
+      ...(url
+        ? [
+            { property: "og:image", content: `${DOMINIO.replace(/\/$/, "")}/og-image.png` },
+            { name: "twitter:image", content: `${DOMINIO.replace(/\/$/, "")}/og-image.png` },
+          ]
+        : []),
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: url ? [{ rel: "canonical", href: url }] : [],
