@@ -64,9 +64,8 @@
 }
 .site-header { height: 94px; position: fixed; inset: 0 0 auto; z-index: 40; background: var(--background); border-bottom: 1px solid var(--border); }
 .header-inner { max-width: 1320px; margin: auto; height: 100%; padding: 0 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--brand-dark); flex-shrink: 0; }
-.brand svg { width: 43px; height: 43px; stroke-width: 2.2; }
-.brand span { font-family: var(--font-display); font-weight: 700; font-size: 29px; }
+.brand { display: inline-flex; align-items: center; flex-shrink: 0; }
+.brand img { height: 38px; width: auto; display: block; }
 .desktop-nav { display: flex; gap: 28px; align-items: center; }
 .desktop-nav a { font-size: 13px; color: var(--muted-foreground); transition: color 150ms; white-space: nowrap; }
 .desktop-nav a:hover, .desktop-nav .is-active { color: var(--brand-text); }
@@ -90,7 +89,7 @@ main { padding-top: 94px; }
 .section-eyebrow { font-size: 10px; font-weight: 700; color: var(--brand-text); margin: 0 0 14px; }
 .audience-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .audience h2 { margin: 0; font-size: 27px; line-height: 1.4; white-space: pre-line; }
-.audience-marker { color: var(--brand-text); width: 53px; height: 53px; stroke-width: 1.2; }
+.audience-marker { width: 84px; height: auto; }
 .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 32px; }
 .audience-card { background: var(--secondary); border: 1px solid var(--border); border-radius: 16px; padding: 27px; display: grid; grid-template-columns: 48px 1fr 24px; align-items: center; gap: 18px; color: var(--foreground); transition: border-color 180ms, transform 180ms; }
 .audience-card:hover { border-color: var(--brand-text); transform: translateY(-3px); }
@@ -99,8 +98,7 @@ main { padding-top: 94px; }
 .audience-card p { margin: 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.5; }
 .site-footer { background: var(--footer); color: var(--hero-muted); }
 .footer-inner { max-width: 1320px; padding: 58px 56px 48px; margin: auto; display: grid; grid-template-columns: 1.2fr 1.1fr 1fr; gap: 48px; }
-.site-footer .brand { color: var(--hero-foreground); }
-.site-footer .brand svg { color: var(--brand-light); }
+.site-footer .brand img { height: 33px; }
 .footer-brand p { font-size: 15px; margin: 18px 0 8px; }
 .footer-brand > span { font-size: 12px; }
 .site-footer h2 { font-family: var(--font-sans); font-size: 10px; color: var(--brand-light); margin: 7px 0 21px; font-weight: 700; }
