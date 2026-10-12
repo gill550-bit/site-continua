@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CheckUpRouteImport } from './routes/check-up'
+import { Route as ComoFuncionaRouteImport } from './routes/como-funciona'
+import { Route as CompromissosRouteImport } from './routes/compromissos'
+import { Route as CondominiosRouteImport } from './routes/condominios'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as EmpresasRouteImport } from './routes/empresas'
+import { Route as PerguntasFrequentesRouteImport } from './routes/perguntas-frequentes'
+import { Route as PlanosRouteImport } from './routes/planos'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckUpRoute = CheckUpRouteImport.update({
+  id: '/check-up',
+  path: '/check-up',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComoFuncionaRoute = ComoFuncionaRouteImport.update({
+  id: '/como-funciona',
+  path: '/como-funciona',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompromissosRoute = CompromissosRouteImport.update({
+  id: '/compromissos',
+  path: '/compromissos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CondominiosRoute = CondominiosRouteImport.update({
+  id: '/condominios',
+  path: '/condominios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmpresasRoute = EmpresasRouteImport.update({
+  id: '/empresas',
+  path: '/empresas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerguntasFrequentesRoute = PerguntasFrequentesRouteImport.update({
+  id: '/perguntas-frequentes',
+  path: '/perguntas-frequentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanosRoute = PlanosRouteImport.update({
+  id: '/planos',
+  path: '/planos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuemSomosRoute = QuemSomosRouteImport.update({
+  id: '/quem-somos',
+  path: '/quem-somos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/check-up': typeof CheckUpRoute
+  '/como-funciona': typeof ComoFuncionaRoute
+  '/compromissos': typeof CompromissosRoute
+  '/condominios': typeof CondominiosRoute
+  '/contato': typeof ContatoRoute
+  '/empresas': typeof EmpresasRoute
+  '/perguntas-frequentes': typeof PerguntasFrequentesRoute
+  '/planos': typeof PlanosRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/quem-somos': typeof QuemSomosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/check-up': typeof CheckUpRoute
+  '/como-funciona': typeof ComoFuncionaRoute
+  '/compromissos': typeof CompromissosRoute
+  '/condominios': typeof CondominiosRoute
+  '/contato': typeof ContatoRoute
+  '/empresas': typeof EmpresasRoute
+  '/perguntas-frequentes': typeof PerguntasFrequentesRoute
+  '/planos': typeof PlanosRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/quem-somos': typeof QuemSomosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/check-up': typeof CheckUpRoute
+  '/como-funciona': typeof ComoFuncionaRoute
+  '/compromissos': typeof CompromissosRoute
+  '/condominios': typeof CondominiosRoute
+  '/contato': typeof ContatoRoute
+  '/empresas': typeof EmpresasRoute
+  '/perguntas-frequentes': typeof PerguntasFrequentesRoute
+  '/planos': typeof PlanosRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/quem-somos': typeof QuemSomosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/check-up'
+    | '/como-funciona'
+    | '/compromissos'
+    | '/condominios'
+    | '/contato'
+    | '/empresas'
+    | '/perguntas-frequentes'
+    | '/planos'
+    | '/privacidade'
+    | '/quem-somos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/check-up'
+    | '/como-funciona'
+    | '/compromissos'
+    | '/condominios'
+    | '/contato'
+    | '/empresas'
+    | '/perguntas-frequentes'
+    | '/planos'
+    | '/privacidade'
+    | '/quem-somos'
+  id:
+    | '__root__'
+    | '/'
+    | '/check-up'
+    | '/como-funciona'
+    | '/compromissos'
+    | '/condominios'
+    | '/contato'
+    | '/empresas'
+    | '/perguntas-frequentes'
+    | '/planos'
+    | '/privacidade'
+    | '/quem-somos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CheckUpRoute: typeof CheckUpRoute
+  ComoFuncionaRoute: typeof ComoFuncionaRoute
+  CompromissosRoute: typeof CompromissosRoute
+  CondominiosRoute: typeof CondominiosRoute
+  ContatoRoute: typeof ContatoRoute
+  EmpresasRoute: typeof EmpresasRoute
+  PerguntasFrequentesRoute: typeof PerguntasFrequentesRoute
+  PlanosRoute: typeof PlanosRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  QuemSomosRoute: typeof QuemSomosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/check-up': {
+      id: '/check-up'
+      path: '/check-up'
+      fullPath: '/check-up'
+      preLoaderRoute: typeof CheckUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/como-funciona': {
+      id: '/como-funciona'
+      path: '/como-funciona'
+      fullPath: '/como-funciona'
+      preLoaderRoute: typeof ComoFuncionaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compromissos': {
+      id: '/compromissos'
+      path: '/compromissos'
+      fullPath: '/compromissos'
+      preLoaderRoute: typeof CompromissosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/condominios': {
+      id: '/condominios'
+      path: '/condominios'
+      fullPath: '/condominios'
+      preLoaderRoute: typeof CondominiosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/empresas': {
+      id: '/empresas'
+      path: '/empresas'
+      fullPath: '/empresas'
+      preLoaderRoute: typeof EmpresasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perguntas-frequentes': {
+      id: '/perguntas-frequentes'
+      path: '/perguntas-frequentes'
+      fullPath: '/perguntas-frequentes'
+      preLoaderRoute: typeof PerguntasFrequentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planos': {
+      id: '/planos'
+      path: '/planos'
+      fullPath: '/planos'
+      preLoaderRoute: typeof PlanosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quem-somos': {
+      id: '/quem-somos'
+      path: '/quem-somos'
+      fullPath: '/quem-somos'
+      preLoaderRoute: typeof QuemSomosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CheckUpRoute: CheckUpRoute,
+  ComoFuncionaRoute: ComoFuncionaRoute,
+  CompromissosRoute: CompromissosRoute,
+  CondominiosRoute: CondominiosRoute,
+  ContatoRoute: ContatoRoute,
+  EmpresasRoute: EmpresasRoute,
+  PerguntasFrequentesRoute: PerguntasFrequentesRoute,
+  PlanosRoute: PlanosRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  QuemSomosRoute: QuemSomosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
