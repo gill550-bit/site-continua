@@ -727,16 +727,16 @@ export const content = {
   // ── Quem somos ────────────────────────────────────────────────────────────
   quemSomos: {
     h1: "Quem somos.",
-    lead: "Dois sócios, com elétrica e engenharia civil, que fazem o check-up do seu imóvel pessoalmente.",
+    lead: "Dois sócios que fazem o check-up do seu imóvel pessoalmente.",
     socios: [
       {
         nome: "Gilliard Soares",
-        formacao: "Eletricista",
+        formacao: "Diretor de Novos Negócios",
         papel: "Responsável pela parte elétrica e pelo check-up.",
       },
       {
-        nome: "[NOME DO SÓCIO]",
-        formacao: "Engenheiro civil",
+        nome: "Gustavo Laube",
+        formacao: "Diretor de Operações",
         papel: "Responsável pela parte civil e pela análise de causa.",
       },
     ],
