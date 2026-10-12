@@ -14,7 +14,14 @@ function Page() {
     <>
       <PageHeader h1={q.h1} lead={q.lead} />
       <Section>
-        <SectionHead title={q.sociosTitle} />
+        <div className="prose-block">
+          {q.historia.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
+        </div>
+      </Section>
+      <Section tone="alt">
+        <SectionHead title={q.atrasTitle} text={q.atras} />
         <ul className="card-grid cols-2">
           {q.socios.map((s) => (
             <li key={s.nome} className="note-card partner">
@@ -35,12 +42,14 @@ function Page() {
               <div>
                 <h3>{s.nome}</h3>
                 <p className="role">{s.formacao}</p>
-                <p>{s.papel}</p>
               </div>
             </li>
           ))}
         </ul>
         <p className="prose-note">{q.megawatt}</p>
+        <p className="prose-note">
+          <strong>{q.compromisso}</strong>
+        </p>
       </Section>
       <Section tone="alt">
         <div className="card-grid cols-2">

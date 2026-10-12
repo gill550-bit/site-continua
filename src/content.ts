@@ -88,7 +88,7 @@ export const content = {
     description:
       "Manutenção predial por assinatura mensal em Belo Horizonte e região. Peça o check-up do seu imóvel à CONTÍNUA.",
     subtitle:
-      "Check-up mensal feito pelos sócios, chamados por um canal único e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
+      "Check-up mensal feito por técnico especializado, chamados por um canal único e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
     primary: "Agendar visita técnica",
     secondary: "Falar no WhatsApp",
     micro: "Você vê o diagnóstico antes de decidir.",
@@ -101,7 +101,7 @@ export const content = {
     businessText: "Para pequenas e médias empresas.",
     explore: "Conhecer",
     credibility: [
-      "Check-up feito pelos próprios sócios",
+      "Check-up feito por técnico especializado",
       "Elétrica + engenharia civil",
       "Relatório em até 5 dias",
       "Belo Horizonte e região",
@@ -207,7 +207,7 @@ export const content = {
       items: [
         {
           title: "Check-up inicial",
-          text: "Os sócios visitam o imóvel e avaliam cada sistema com você.",
+          text: "Um técnico especializado visita o imóvel e avalia cada sistema com você.",
         },
         {
           title: "Relatório de Saúde do Imóvel",
@@ -303,7 +303,7 @@ export const content = {
     "/quem-somos": {
       title: "Quem somos",
       description:
-        "Conheça os sócios da CONTÍNUA: elétrica e engenharia civil cuidando do seu imóvel em Belo Horizonte e região.",
+        "Conheça a CONTÍNUA e quem está por trás: cuidamos do seu imóvel para que ele não vire problema, em Belo Horizonte e região.",
       text: "",
     },
     "/perguntas-frequentes": {
@@ -315,7 +315,7 @@ export const content = {
     "/contato": {
       title: "Contato",
       description:
-        "Peça o check-up do seu imóvel. Os sócios visitam, avaliam cada sistema e entregam o Relatório de Saúde em até 5 dias.",
+        "Peça o check-up do seu imóvel. Um técnico especializado visita, avalia cada sistema e entrega o Relatório de Saúde em até 5 dias.",
       text: "",
     },
     "/privacidade": {
@@ -387,7 +387,7 @@ export const content = {
       {
         icon: "search",
         title: "Prevenção com engenharia",
-        text: "Os sócios, com elétrica e engenharia civil, olham a causa do problema e não só o sintoma.",
+        text: "Nossa equipe técnica olha a causa do problema e não só o sintoma.",
       },
       {
         icon: "files",
@@ -424,7 +424,7 @@ export const content = {
     entrada: [
       {
         title: "Check-up inicial",
-        text: "Os sócios visitam o imóvel e avaliam cada sistema com você.",
+        text: "Um técnico especializado visita o imóvel e avalia cada sistema com você.",
       },
       {
         title: "Relatório de Saúde do Imóvel",
@@ -441,7 +441,10 @@ export const content = {
     ],
     rotinaTitle: "Rotina mensal",
     rotina: [
-      { title: "Check-up mensal", text: "Feito pelos sócios. Não consome as horas da franquia." },
+      {
+        title: "Check-up mensal",
+        text: "Feito por técnico especializado. Não consome as horas da franquia.",
+      },
       { title: "Atendimento de chamados", text: "Pelo canal oficial, com prioridade de P1 a P4." },
       {
         title: "Execução",
@@ -613,7 +616,7 @@ export const content = {
     rolloverLabel: "Horas que passam para o mês seguinte",
     inclusoTitle: "Incluso em todos os planos",
     incluso: [
-      "Check-up mensal pelos sócios, sem consumir horas",
+      "Check-up mensal por técnico especializado, sem consumir horas",
       "Franquia de horas de manutenção",
       "Atendimento por canal único, com prioridade de P1 a P4",
       "Relatório mensal com Painel de Impacto",
@@ -726,19 +729,20 @@ export const content = {
 
   // ── Quem somos ────────────────────────────────────────────────────────────
   quemSomos: {
-    h1: "Quem somos.",
-    lead: "Dois sócios que fazem o check-up do seu imóvel pessoalmente.",
+    h1: "Somos a CONTÍNUA.",
+    lead: "Cuidamos do seu imóvel para que ele não vire problema.",
+    historia: [
+      "Manutenção predial costuma funcionar assim: algo quebra, alguém procura um prestador, o preço é de urgência e ninguém sabe o que foi feito antes. Todo mês, o gestor paga por isso com dinheiro, tempo e dor de cabeça.",
+      "A CONTÍNUA nasceu para mudar essa lógica. O seu imóvel passa a ter um check-up periódico, um canal único para chamados, atendimento por ordem de prioridade e um histórico documentado de tudo o que foi feito. E todo mês você recebe os números do que mudou no seu imóvel.",
+    ],
+    atrasTitle: "Quem está por trás",
+    atras:
+      "A CONTÍNUA é conduzida por dois sócios que vêm da obra e da engenharia: um da área elétrica e outro da engenharia civil. Contamos com equipe técnica qualificada para realizar o check-up e as manutenções, olhamos para a causa do problema e respondemos pelo resultado.",
+    compromisso:
+      "Nosso compromisso é que o seu imóvel funcione hoje e continue funcionando amanhã.",
     socios: [
-      {
-        nome: "Gilliard Soares",
-        formacao: "Diretor de Novos Negócios",
-        papel: "Responsável pela parte elétrica e pelo check-up.",
-      },
-      {
-        nome: "Gustavo Laube",
-        formacao: "Diretor de Operações",
-        papel: "Responsável pela parte civil e pela análise de causa.",
-      },
+      { nome: "Gilliard Soares", formacao: "Diretor de Novos Negócios" },
+      { nome: "Gustavo Laube", formacao: "Diretor de Operações" },
     ],
     sociosTitle: "Os sócios",
     fotoPlaceholder: "[FOTO REAL]",
@@ -808,7 +812,7 @@ export const content = {
   // ── Contato / formulário ──────────────────────────────────────────────────
   contato: {
     h1: "Peça o check-up do seu imóvel.",
-    lead: "Os sócios visitam o imóvel, avaliam cada sistema com você e entregam o Relatório de Saúde em até 5 dias. Você decide depois.",
+    lead: "Um técnico especializado visita o imóvel, avalia cada sistema com você e entrega o Relatório de Saúde em até 5 dias. Você decide depois.",
     form: {
       nome: "Nome",
       whatsapp: "WhatsApp",
@@ -844,7 +848,7 @@ export const content = {
       agoraTitle: "O que acontece agora",
       passos: [
         "Entramos em contato para agendar o check-up.",
-        "Os sócios fazem o check-up do imóvel com você.",
+        "Um técnico especializado faz o check-up do imóvel com você.",
         "Você recebe o Relatório de Saúde em até 5 dias.",
       ],
     },
@@ -897,7 +901,7 @@ export const content = {
   // ── CTA final (todas as páginas) ──────────────────────────────────────────
   ctaFinal: {
     title: "Veja o diagnóstico do seu imóvel antes de decidir.",
-    text: "Os sócios visitam, avaliam cada sistema com você e entregam o relatório em até 5 dias.",
+    text: "Um técnico especializado visita, avalia cada sistema com você e entrega o relatório em até 5 dias.",
   },
 
   // ── Interface ─────────────────────────────────────────────────────────────
