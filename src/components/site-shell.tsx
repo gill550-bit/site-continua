@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, Menu, X, MapPin, Infinity as InfinityIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -17,17 +17,16 @@ export function WhatsappButton({ floating = false, onClick }: { floating?: boole
   if (url) return <Button asChild variant={floating ? 'whatsapp' : 'heroOutline'} size={floating ? 'icon' : 'cta'} className={classes}><a href={url} target="_blank" rel="noopener noreferrer" aria-label={content.ui.whatsapp}><WhatsappIcon />{!floating && content.home.secondary}</a></Button>;
   return <Button variant={floating ? 'whatsapp' : 'heroOutline'} size={floating ? 'icon' : 'cta'} className={classes} onClick={onClick} aria-label={content.ui.whatsapp}><WhatsappIcon />{!floating && content.home.secondary}</Button>;
 }
-let openContact: (() => void) | undefined;
-export function HomeWhatsapp() { return <WhatsappButton onClick={() => openContact?.()} />; }
+const ContactContext = createContext<() => void>(() => {});
+export function HomeWhatsapp() { const openContact = useContext(ContactContext); return <WhatsappButton onClick={openContact} />; }
 export function SiteShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const [contact, setContact] = useState(false);
-  openContact = () => setContact(true);
-  return <>
+  return <ContactContext.Provider value={() => setContact(true)}>
     <header className="site-header"><div className="header-inner"><Brand /><nav className="desktop-nav" aria-label={content.ui.nav}>{content.nav.map(item => <Link key={item.to} to={item.to} activeProps={{ className: 'is-active' }}>{item.label}</Link>)}</nav><div className="header-actions"><Button asChild size="cta"><Link to="/check-up">{content.ui.checkup}<ArrowUpRight /></Link></Button><Button variant="ghost" size="icon" className="menu-toggle" aria-label={menu ? content.ui.menuClose : content.ui.menuOpen} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</Button></div></div>{menu && <nav className="mobile-nav" aria-label={content.ui.nav}>{content.nav.map(item => <Link key={item.to} to={item.to} onClick={() => setMenu(false)}>{item.label}<ArrowUpRight size={16}/></Link>)}</nav>}</header>
     <main>{children}</main>
     <footer className="site-footer"><div className="footer-inner"><div className="footer-brand"><Brand /><p>{content.slogan}</p><span>{content.service}</span></div><div className="footer-links"><h2>{content.ui.footerLinks}</h2><nav aria-label={content.ui.footerNav}>{content.footerLinks.map(item => <Link key={item.to} to={item.to}>{item.label}</Link>)}</nav></div><div className="footer-region"><h2>{content.regionLabel}</h2><p><MapPin size={18}/>{content.region}</p><Button asChild variant="heroOutline" size="cta"><Link to="/check-up">{content.ui.checkup}<ArrowUpRight/></Link></Button></div></div><div className="footer-bottom"><span>{content.ui.copyright}</span><Link to="/privacidade">{content.pages['/privacidade'].title}</Link></div></footer>
     <WhatsappButton floating onClick={() => setContact(true)} />
     <Dialog open={contact} onOpenChange={setContact}><DialogContent><DialogTitle>{content.ui.contactTitle}</DialogTitle><DialogDescription>{content.ui.contactPending}</DialogDescription><dl className="contact-details"><dt>{content.ui.contactNumber}</dt><dd>{WHATSAPP_NUMERO}</dd><dt>{content.ui.contactEmail}</dt><dd>{EMAIL_CONTATO}</dd></dl></DialogContent></Dialog>
-  </>;
+  </ContactContext.Provider>;
 }

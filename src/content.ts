@@ -9,6 +9,7 @@ export const content = {
   regionLabel: 'ONDE ATENDEMOS',
   service: 'Manutenção predial por assinatura',
   home: {
+    headingLines: ['Manutenção predial', 'por assinatura para', 'condomínios e', 'empresas em BH'],
     title: 'Manutenção predial por assinatura para condomínios e empresas em BH',
     description: 'Manutenção predial por assinatura mensal em Belo Horizonte e região. Peça o check-up do seu imóvel à CONTÍNUA.',
     primary: 'Pedir o check-up do meu imóvel',

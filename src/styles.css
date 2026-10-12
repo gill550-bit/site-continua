@@ -81,7 +81,7 @@ main { padding-top: 94px; }
 .eyebrow { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; margin: 0 0 27px; color: var(--brand-light); }
 .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .home-hero h1 { font-size: 46px; line-height: 1.2; max-width: 670px; margin: 0; font-weight: 600; }
-.home-hero h1 span { color: var(--brand-light); }
+.home-hero h1 .heading-highlight { color: var(--brand-light); }
 .hero-actions { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
 .microcopy { display: flex; align-items: center; gap: 8px; color: var(--hero-muted); font-size: 13px; margin-top: 20px; }
 .hero-location { margin-top: 57px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--hero-muted); }
