@@ -89,7 +89,7 @@
 .site-header { height: 94px; position: fixed; inset: 0 0 auto; z-index: 40; background: var(--background); border-bottom: 1px solid var(--border); }
 .header-inner { max-width: 1320px; margin: auto; height: 100%; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; flex-shrink: 0; }
-.brand img { height: 38px; width: auto; display: block; }
+.brand img { height: 48px; width: auto; display: block; }
 .desktop-nav { display: flex; gap: 28px; align-items: center; }
 .desktop-nav a { font-size: 14px; color: var(--muted-foreground); transition: color 150ms; white-space: nowrap; padding: 6px 0; }
 .desktop-nav a:hover, .desktop-nav .is-active { color: var(--brand-text); }
@@ -345,7 +345,7 @@ textarea.control { min-height: 110px; resize: vertical; }
 /* ── Rodapé ────────────────────────────────────────────────────────────────── */
 .site-footer { background: var(--footer); color: var(--hero-muted); }
 .footer-inner { max-width: 1320px; padding: 58px var(--gutter) 40px; margin: auto; display: grid; grid-template-columns: 1.2fr 1.1fr 1fr; gap: 48px; }
-.site-footer .brand img { height: 33px; }
+.site-footer .brand img { height: 44px; }
 .footer-brand p { font-size: 16px; margin: 18px 0 8px; color: #fff; font-weight: 500; }
 .footer-brand > span { font-size: 13px; }
 .site-footer h2 { font-family: var(--font-sans); font-size: 11px; color: var(--brand-light); margin: 7px 0 21px; font-weight: 700; letter-spacing: 0.08em !important; }
@@ -380,7 +380,7 @@ textarea.control { min-height: 110px; resize: vertical; }
 @media (max-width: 1100px) {
   :root { --gutter: 40px; }
   .desktop-nav { gap: 18px; }
-  .brand img { height: 32px; }
+  .brand img { height: 40px; }
   .home-hero h1 { font-size: 42px; max-width: 620px; }
   .footer-inner { gap: 30px; }
   .card-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
@@ -428,7 +428,7 @@ textarea.control { min-height: 110px; resize: vertical; }
 @media (max-width: 600px) {
   :root { --gutter: 24px; }
   .header-inner { padding: 0 20px; gap: 12px; }
-  .brand img { height: 26px; }
+  .brand img { height: 34px; }
   .header-actions { gap: 6px; }
   .header-actions > a { font-size: 12px; padding: 9px 12px; min-height: 44px; }
   .header-actions > a svg { width: 13px; }
