@@ -98,11 +98,11 @@ export const content = {
     photoLabel: "Cuidado contínuo. Do prédio à rotina.",
     photoRegion: "BELO HORIZONTE E REGIÃO",
     condoText: "Para síndicos e administradoras de condomínios.",
-    businessText: "Para pequenas e médias empresas.",
+    businessText: "Para empresas de todos os portes.",
     explore: "Conhecer",
     credibility: [
       "Check-up feito por técnico especializado",
-      "Elétrica + engenharia civil",
+      "Engenharia por trás de cada intervenção",
       "Relatório em até 5 dias",
       "Belo Horizonte e região",
     ],
@@ -372,7 +372,7 @@ export const content = {
   empresas: {
     h1: "Manutenção predial para empresas que não podem parar.",
     blocosTitle: "Como a CONTÍNUA ajuda a sua empresa",
-    lead: "Para donos e gerentes de pequenas e médias empresas com estrutura física.",
+    lead: "Para donos e gestores de empresas de todos os portes, com uma ou várias unidades.",
     blocos: [
       {
         icon: "hourglass",
@@ -396,22 +396,56 @@ export const content = {
       },
     ],
     segmentosTitle: "Para quem é",
+    segmentosLead:
+      "Atendemos empresas de vários segmentos e portes. Alguns exemplos — se o seu não está na lista, fale com a gente.",
     segmentos: [
       {
-        title: "Clínicas",
-        text: "Sala parada é atendimento perdido. Instalações elétricas e hidráulicas precisam funcionar todos os dias.",
+        title: "Clínicas e consultórios",
+        text: "Sala parada é atendimento perdido. Elétrica e hidráulica precisam funcionar todos os dias.",
+      },
+      {
+        title: "Escolas e creches",
+        text: "Muitas pessoas circulando, muito uso e pouco tempo da gestão para cuidar de manutenção.",
+      },
+      {
+        title: "Redes de supermercados",
+        text: "Muitas lojas, muitos equipamentos. Um padrão único de cuidado e um histórico por unidade.",
+      },
+      {
+        title: "Farmácias e drogarias",
+        text: "Iluminação, climatização e instalações em ordem para atender bem e conservar o que é sensível.",
       },
       {
         title: "Academias",
         text: "Chuveiros, ar-condicionado, iluminação e piso são o que o aluno vê. Falha pequena vira reclamação.",
       },
       {
-        title: "Escolas",
-        text: "Muitas pessoas circulando, muito uso e pouco tempo da gestão para cuidar de manutenção.",
+        title: "Escritórios e coworkings",
+        text: "Ambiente em ordem e equipe trabalhando, sem depender de “conhecer alguém” quando algo quebra.",
       },
       {
-        title: "Escritórios",
-        text: "Ambiente em ordem e equipe trabalhando, sem depender de “conhecer alguém” quando algo quebra.",
+        title: "Restaurantes e padarias",
+        text: "Cozinha e salão funcionando no horário do movimento, com instalações cuidadas antes de falhar.",
+      },
+      {
+        title: "Lojas e centros comerciais",
+        text: "Vitrine, iluminação e ar-condicionado em dia para receber o cliente todos os dias.",
+      },
+      {
+        title: "Hotéis e pousadas",
+        text: "Quartos e áreas comuns em ordem. O hóspede percebe cada detalhe que falha.",
+      },
+      {
+        title: "Laboratórios e clínicas de imagem",
+        text: "Instalações que precisam de estabilidade, com acompanhamento documentado.",
+      },
+      {
+        title: "Oficinas e concessionárias",
+        text: "Estrutura de trabalho segura e funcionando, sem parar a operação por falha evitável.",
+      },
+      {
+        title: "Galpões e pequenas indústrias",
+        text: "Elétrica, cobertura e infraestrutura acompanhadas por rotina, não só quando algo para.",
       },
     ],
   },

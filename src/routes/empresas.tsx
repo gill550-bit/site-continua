@@ -17,8 +17,8 @@ function Page() {
         <CardGrid items={c.blocos} cols={2} />
       </Section>
       <Section tone="alt">
-        <SectionHead title={c.segmentosTitle} />
-        <ul className="card-grid cols-4">
+        <SectionHead title={c.segmentosTitle} text={c.segmentosLead} />
+        <ul className="card-grid cols-3">
           {c.segmentos.map((s) => (
             <li key={s.title} className="note-card">
               <h3>{s.title}</h3>
