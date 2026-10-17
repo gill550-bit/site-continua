@@ -236,7 +236,7 @@ export const content = {
     planos: {
       eyebrow: "PLANOS",
       title: "O plano certo é indicado depois do check-up.",
-      text: "No tamanho do seu imóvel, com a franquia de horas que ele realmente precisa.",
+      text: "No tamanho do seu imóvel, com o escopo que ele realmente precisa.",
       link: "Ver os planos",
     },
     unico: {
@@ -374,7 +374,7 @@ export const content = {
     "/perguntas-frequentes": {
       title: "Perguntas frequentes",
       description:
-        "Dúvidas sobre o check-up, as horas do plano, materiais, prazos de atendimento e como abrir um chamado.",
+        "Dúvidas sobre o check-up, materiais, prazos de atendimento e como abrir um chamado.",
       text: "",
     },
     "/contato": {
@@ -801,7 +801,7 @@ export const content = {
       ],
       indicacaoTitle: "Indicação de plano CONTÍNUA",
       indicacao:
-        "Com 8 itens abertos e rotina de manutenção a organizar, a indicação deste exemplo é o plano Essencial. Valores constam na proposta. O check-up mensal feito por técnico especializado não consome as horas do plano.",
+        "Com 8 itens abertos e rotina de manutenção a organizar, a indicação deste exemplo é o plano Essencial. Valores constam na proposta. O check-up mensal feito por técnico especializado é incluso em todos os planos.",
       limitacoesTitle: "Limitações",
       limitacoes:
         "Este relatório resulta de check-up visual, não invasivo e por amostragem. Não é laudo técnico nem inspeção predial formal, e reflete as condições da data da visita. Itens que exigem profissional habilitado estão indicados.",
@@ -897,7 +897,7 @@ export const content = {
     },
     rotulo:
       "Estimativa ilustrativa, baseada nos números que você informou. Não é proposta comercial.",
-    cta: "Agendar visita técnica",
+    cta: "Chamar no Direct",
     whatsapp: "Receber esta simulação no WhatsApp",
     erro: "Preencha ao menos o gasto, as horas e o valor da sua hora.",
   },
@@ -911,7 +911,7 @@ export const content = {
       {
         icon: "wallet",
         title: "Nenhum gasto sem aprovação",
-        text: "Obras, adequações e horas além da franquia só acontecem depois do seu “sim”, com escopo e preço combinados.",
+        text: 'Obras, adequações e serviços fora do escopo do plano só acontecem depois do seu “sim”, com escopo e preço combinados.',
       },
       {
         icon: "search",
@@ -1042,7 +1042,7 @@ export const content = {
       mensagem: "Mensagem (opcional)",
       consentimento:
         "Concordo com o uso dos meus dados para contato sobre o check-up, conforme a Política de Privacidade.",
-      enviar: "Agendar visita técnica",
+      enviar: "Chamar no Direct",
       enviando: "Enviando…",
       obrigatorio: "Campo obrigatório",
       erros: {
@@ -1120,7 +1120,7 @@ export const content = {
 
   // ── Interface ─────────────────────────────────────────────────────────────
   ui: {
-    checkup: "Agendar visita técnica",
+    checkup: "Chamar no Direct",
     direct: "Chamar no Direct",
     contactInstagram: "Instagram",
     footerContact: "Contato",
