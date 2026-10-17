@@ -531,7 +531,7 @@ export const content = {
       },
       {
         title: "Plano indicado",
-        text: "A franquia de horas no tamanho do seu imóvel. Você decide com o diagnóstico em mãos.",
+        text: "O plano no tamanho do seu imóvel. Você decide com o diagnóstico em mãos.",
       },
       {
         title: "Implantação",
@@ -542,7 +542,7 @@ export const content = {
     rotina: [
       {
         title: "Check-up mensal",
-        text: "Feito por técnico especializado. Não consome as horas da franquia.",
+        text: "Feito por técnico especializado e incluso em todos os planos.",
       },
       { title: "Atendimento de chamados", text: "Pelo canal oficial, com prioridade de P1 a P4." },
       {
@@ -555,7 +555,7 @@ export const content = {
       },
       {
         title: "Revisão do plano",
-        text: "Conversa com base nos números: manter, ajustar ou mudar a franquia.",
+        text: "Conversa com base nos números: manter, ajustar ou mudar o plano.",
       },
     ],
     passaporte: {
@@ -818,19 +818,19 @@ export const content = {
 
   // ── Planos ────────────────────────────────────────────────────────────────
   planosPagina: {
-    h1: "Planos de manutenção predial por assinatura.",
+    h1: "Uma solução no tamanho do seu imóvel.",
     cardsTitle: "Os quatro planos",
-    lead: "O plano certo é indicado depois do check-up, no tamanho do seu imóvel.",
-    sobProposta: "Sob proposta após o check-up",
+    lead: "Depois do check-up, indicamos o plano que resolve o que o seu imóvel realmente precisa.",
+    sobProposta: "Indicado após o check-up",
     aPartirDe: "a partir de",
     porMes: "/mês",
     franquiaLabel: "Franquia por mês",
     rolloverLabel: "Horas que passam para o mês seguinte",
     inclusoTitle: "Incluso em todos os planos",
     incluso: [
-      "Check-up mensal por técnico especializado, sem consumir horas",
-      "Franquia de horas de manutenção",
-      "Atendimento por canal único, com prioridade de P1 a P4",
+      "Check-up mensal por técnico especializado",
+      "Manutenção preventiva e corretiva dentro do escopo do seu plano",
+      "Atendimento por canal único, com prioridade por urgência",
       "Relatório mensal com Painel de Impacto",
       "Passaporte do Imóvel",
     ],
@@ -845,9 +845,12 @@ export const content = {
         { title: "Obras e adequações", text: "Só com orçamento aprovado por você." },
         {
           title: "Regularização Inicial",
-          text: "Problemas antigos encontrados no check-up são orçados à parte, para não consumir a franquia.",
+          text: "Problemas antigos encontrados no check-up são orçados à parte.",
         },
-        { title: "Horas além da franquia", text: "Combinadas antes, sempre com a sua aprovação." },
+        {
+          title: "Serviços fora do escopo do plano",
+          text: "Combinados antes, sempre com a sua aprovação.",
+        },
       ],
     },
     ancora: {
@@ -1001,13 +1004,12 @@ export const content = {
       a: "O cliente. A CONTÍNUA fornece só miscelâneas, como fita isolante, bucha, parafuso e terminal.",
     },
     {
-      q: "O que acontece se as horas do mês acabarem?",
-      a: "Combinamos com você: horas adicionais, programar o serviço para o próximo ciclo ou um orçamento separado. Sempre com a sua aprovação.",
+      q: "E se surgir um serviço fora do escopo do plano?",
+      a: 'Combinamos antes, com escopo e preço, e só executamos com o seu "sim".',
     },
-    { q: "E as horas que sobram?", a: "Até 25% da franquia passa para o mês seguinte." },
     {
       q: "E os problemas antigos do imóvel?",
-      a: "Entram na Regularização Inicial, orçada à parte, para não consumir a franquia.",
+      a: "Entram na Regularização Inicial, orçada à parte.",
     },
     {
       q: "Qual é o prazo de atendimento?",

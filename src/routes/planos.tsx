@@ -16,9 +16,11 @@ function Page() {
     <>
       <PageHeader h1={t.h1} lead={t.lead} />
       <Section>
+        <Calculadora />
+      </Section>
+      <Section>
         <h2 className="sr-only">{t.cardsTitle}</h2>
         <PlanCards />
-        <p className="prose-note">{t.rolloverNota}</p>
       </Section>
       <Section tone="alt">
         <div className="split">
@@ -38,9 +40,6 @@ function Page() {
             </ul>
           </div>
         </div>
-      </Section>
-      <Section>
-        <Calculadora />
       </Section>
       {MOSTRAR_ANCORA_PRECO && (
         <Section tone="alt">
