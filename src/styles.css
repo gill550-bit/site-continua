@@ -347,16 +347,12 @@ textarea.control { min-height: 110px; resize: vertical; }
 
 /* ── Rodapé ────────────────────────────────────────────────────────────────── */
 .site-footer { background: var(--footer); color: var(--hero-muted); }
-.footer-inner { max-width: 1320px; padding: 58px var(--gutter) 40px; margin: auto; display: grid; grid-template-columns: 1.2fr 1.1fr 1fr; gap: 48px; }
+.footer-inner { max-width: 1320px; padding: 58px var(--gutter) 40px; margin: auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
 .site-footer .brand img { height: 44px; }
 .footer-brand p { font-size: 16px; margin: 18px 0 8px; color: #fff; font-weight: 500; }
 .footer-brand > span { font-size: 13px; }
 .site-footer h2 { font-family: var(--font-sans); font-size: 11px; color: var(--brand-light); margin: 7px 0 21px; font-weight: 700; letter-spacing: 0.08em !important; }
-.footer-links nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
-.footer-links a { font-size: 14px; }
 .site-footer a:hover { color: var(--brand-light); }
-.footer-region p { display: flex; gap: 8px; align-items: center; font-size: 14px; margin: 0 0 12px; }
-.footer-region .footer-contact { display: grid; gap: 8px; margin-bottom: 22px; font-size: 14px; }
 .footer-safety { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter) 28px; }
 .footer-safety .notice { background: var(--brand-dark); border-color: var(--hero-border); border-left-color: var(--brand-light); color: var(--hero-foreground); font-size: 14px; }
 .footer-safety .notice svg { color: var(--brand-light); }
@@ -407,8 +403,6 @@ textarea.control { min-height: 110px; resize: vertical; }
   .mobile-nav { display: block; position: absolute; inset: 78px 0 auto; background: var(--background); padding: 12px 24px 24px; border-bottom: 1px solid var(--border); box-shadow: 0 18px 30px rgba(7, 43, 36, 0.12); max-height: calc(100vh - 78px); overflow-y: auto; }
   .mobile-nav a { display: flex; justify-content: space-between; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--border); font-size: 16px; min-height: 48px; }
   .mobile-nav .mobile-nav-wa { margin-top: 16px; border: 0; }
-  .footer-inner { grid-template-columns: 1fr 1fr; }
-  .footer-region { grid-column: 1 / -1; }
   .frentes-tabs { display: none; }
   .frentes-acc { display: block; }
 }
@@ -476,7 +470,6 @@ textarea.control { min-height: 110px; resize: vertical; }
   .cta-actions { flex-direction: column; align-items: stretch; }
   .cta-actions a, .cta-actions button { min-height: 52px; }
   .footer-inner { padding: 42px var(--gutter) 28px; grid-template-columns: 1fr; gap: 32px; }
-  .footer-region { grid-column: auto; }
   .footer-safety { padding-bottom: 22px; }
   .footer-bottom { padding-bottom: 96px; gap: 12px; }
   .whatsapp-float { right: 16px; bottom: 16px; width: 54px; height: 54px; }
@@ -498,7 +491,7 @@ textarea.control { min-height: 110px; resize: vertical; }
 .partner-photo-img { border: 0; padding: 0; background: none; object-fit: cover; }
 .prose-block { max-width: 70ch; } .prose-block p { margin: 0 0 18px; font-size: 18px; line-height: 1.7; color: var(--foreground); }
 .mobile-nav-cta { padding: 14px 0 4px; }
-.mobile-nav-cta a { width: 100%; justify-content: center; }
+.mobile-nav-cta > * { width: 100%; justify-content: center; }
 @media (min-width: 481px) { .mobile-nav-cta { display: none; } }
 @media (max-width: 480px) { .header-cta { display: none !important; } }
 .report { max-width: 1040px; padding: 32px; }
@@ -521,3 +514,8 @@ textarea.control { min-height: 110px; resize: vertical; }
 .report-sign li { border-top: 1px solid var(--foreground); padding-top: 8px; font-size: 13px; color: var(--muted-foreground); }
 @media (max-width: 900px) { .report-meta { grid-template-columns: repeat(2, 1fr); } .report-sign { grid-template-columns: 1fr; gap: 20px; } }
 @media (max-width: 600px) { .report { padding: 18px; } .report-table .rtable tr { padding: 12px 14px; } }
+.footer-contact-col .footer-contact { display: grid; gap: 10px; margin-bottom: 20px; font-size: 14px; }
+.footer-place { display: inline-flex; align-items: center; gap: 8px; }
+.footer-mini { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.footer-mini a { font-size: 13px; }
+.footer-safety .notice { white-space: normal; }

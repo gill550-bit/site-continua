@@ -108,7 +108,12 @@ export function loadScripts() {
 }
 
 export type EventName =
-  "clique_checkup" | "clique_whatsapp" | "envio_formulario" | "uso_calculadora" | "abrir_faq";
+  | "clique_checkup"
+  | "clique_whatsapp"
+  | "clique_direct"
+  | "envio_formulario"
+  | "uso_calculadora"
+  | "abrir_faq";
 
 /** Só dispara com IDs configurados e consentimento dado. */
 export function track(name: EventName, params: Record<string, string | number> = {}) {

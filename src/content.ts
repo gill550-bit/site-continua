@@ -8,6 +8,7 @@
 // ── Configuração ─────────────────────────────────────────────────────────────
 export const WHATSAPP_NUMERO = "[WHATSAPP_NUMERO]"; // ex.: 5531999999999
 export const EMAIL_CONTATO = "[EMAIL_CONTATO]";
+export const INSTAGRAM_USUARIO = "[INSTAGRAM]"; // ex.: continua.manutencao (sem @). Liga o botão "Chamar no Direct"
 export const DOMINIO = "[DOMINIO]"; // ex.: https://www.continua.com.br (liga canonical/og:url)
 export const CNPJ = ""; // só aparece no rodapé se preenchido
 export const WEBHOOK_LEADS = ""; // URL do CRM (POST JSON). Vazio = formulário não envia
@@ -1054,6 +1055,9 @@ export const content = {
   // ── Interface ─────────────────────────────────────────────────────────────
   ui: {
     checkup: "Agendar visita técnica",
+    direct: "Chamar no Direct",
+    contactInstagram: "Instagram",
+    footerContact: "Contato",
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
     nav: "Navegação principal",
@@ -1083,22 +1087,14 @@ export const content = {
     errorRetry: "Tentar de novo",
   },
   nav: [
-    { label: "Condomínios", to: "/condominios" },
-    { label: "Empresas", to: "/empresas" },
     { label: "Como funciona", to: "/como-funciona" },
-    { label: "Planos", to: "/planos" },
-    { label: "Quem somos", to: "/quem-somos" },
+    { label: "Soluções", to: "/planos" },
+    { label: "Perguntas", to: "/perguntas-frequentes" },
   ] as const,
   footerLinks: [
-    { label: "Condomínios", to: "/condominios" },
-    { label: "Empresas", to: "/empresas" },
     { label: "Como funciona", to: "/como-funciona" },
-    { label: "Check-up", to: "/check-up" },
-    { label: "Planos", to: "/planos" },
-    { label: "Compromissos", to: "/compromissos" },
-    { label: "Quem somos", to: "/quem-somos" },
-    { label: "Perguntas frequentes", to: "/perguntas-frequentes" },
-    { label: "Contato", to: "/contato" },
+    { label: "Soluções", to: "/planos" },
+    { label: "Perguntas", to: "/perguntas-frequentes" },
     { label: "Privacidade", to: "/privacidade" },
   ] as const,
 };
@@ -1116,6 +1112,24 @@ export function getWhatsappUrl(number = WHATSAPP_NUMERO, message?: string): stri
   return message
     ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
     : `https://wa.me/${digits}`;
+}
+
+const instagramUser = (user: string) => {
+  if (user.includes("[")) return null;
+  const clean = user.replace(/^@/, "").trim();
+  return /^[A-Za-z0-9._]{1,30}$/.test(clean) ? clean : null;
+};
+
+/** Perfil do Instagram, ou null enquanto o usuário for placeholder. */
+export function getInstagramUrl(user = INSTAGRAM_USUARIO): string | null {
+  const u = instagramUser(user);
+  return u ? `https://instagram.com/${u}` : null;
+}
+
+/** Conversa direta (Direct) no Instagram, ou null enquanto o usuário for placeholder. */
+export function getInstagramDmUrl(user = INSTAGRAM_USUARIO): string | null {
+  const u = instagramUser(user);
+  return u ? `https://ig.me/m/${u}` : null;
 }
 
 export function whatsappMessage(pageTitle?: string) {

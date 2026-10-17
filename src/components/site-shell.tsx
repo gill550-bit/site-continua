@@ -7,13 +7,15 @@ import {
   CNPJ,
   content,
   EMAIL_CONTATO,
+  INSTAGRAM_USUARIO,
   WHATSAPP_NUMERO,
-  getWhatsappUrl,
+  getInstagramUrl,
   isPlaceholder,
 } from "@/content";
 import { ContactContext } from "@/components/contact-context";
 import { SafetyNotice } from "@/components/sections";
 import { WhatsappButton } from "@/components/whatsapp";
+import { DirectButton } from "@/components/direct";
 import { CookieBanner } from "@/components/cookie-banner";
 import logoHorizontal from "@/assets/logo-horizontal.png";
 import logoHorizontalBranco from "@/assets/logo-horizontal-branco.png";
@@ -48,7 +50,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const [contact, setContact] = useState(false);
   const closeMenu = () => setMenu(false);
-  const waUrl = getWhatsappUrl();
+  const igUrl = getInstagramUrl();
   const year = new Date().getFullYear();
 
   return (
@@ -67,12 +69,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="header-actions">
-            <Button asChild size="cta" className="header-cta">
-              <Link to={content.ctaTo}>
-                {content.ui.checkup}
-                <ArrowUpRight />
-              </Link>
-            </Button>
+            <DirectButton className="header-cta" />
             <Button
               variant="ghost"
               size="icon"
@@ -88,22 +85,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
         {menu && (
           <nav id="menu-mobile" className="mobile-nav" aria-label={content.ui.nav}>
-            {content.footerLinks.map((item) => (
+            {content.nav.map((item) => (
               <Link key={item.to} to={item.to} onClick={closeMenu}>
                 {item.label}
                 <ArrowUpRight size={16} />
               </Link>
             ))}
             <div className="mobile-nav-cta">
-              <Button asChild size="cta" onClick={closeMenu}>
-                <Link to={content.ctaTo}>
-                  {content.ui.checkup}
-                  <ArrowUpRight />
-                </Link>
-              </Button>
-            </div>
-            <div className="mobile-nav-wa">
-              <WhatsappButton variant="outlineLight" />
+              <DirectButton onDone={closeMenu} />
             </div>
           </nav>
         )}
@@ -121,36 +110,26 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <span>{content.service}</span>
             {CNPJ && <span> · CNPJ {CNPJ}</span>}
           </div>
-          <div className="footer-links">
-            <h2>{content.ui.footerLinks}</h2>
-            <nav aria-label={content.ui.footerNav}>
+          <div className="footer-contact-col">
+            <h2>{content.ui.footerContact}</h2>
+            <div className="footer-contact">
+              <ContactLine
+                label={content.ui.contactInstagram}
+                value={INSTAGRAM_USUARIO}
+                href={igUrl}
+              />
+              <span className="footer-place">
+                <MapPin size={16} aria-hidden="true" />
+                {content.region}
+              </span>
+            </div>
+            <nav className="footer-mini" aria-label={content.ui.footerNav}>
               {content.footerLinks.map((item) => (
                 <Link key={item.to} to={item.to}>
                   {item.label}
                 </Link>
               ))}
             </nav>
-          </div>
-          <div className="footer-region">
-            <h2>{content.regionLabel}</h2>
-            <p>
-              <MapPin size={18} />
-              {content.region}
-            </p>
-            <div className="footer-contact">
-              <ContactLine label={content.ui.contactNumber} value={WHATSAPP_NUMERO} href={waUrl} />
-              <ContactLine
-                label={content.ui.contactEmail}
-                value={EMAIL_CONTATO}
-                href={`mailto:${EMAIL_CONTATO}`}
-              />
-            </div>
-            <Button asChild variant="heroOutline" size="cta">
-              <Link to={content.ctaTo}>
-                {content.ui.checkup}
-                <ArrowUpRight />
-              </Link>
-            </Button>
           </div>
         </div>
         <div className="footer-safety">
@@ -161,7 +140,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <span>
               © {year} {content.ui.copyright}
             </span>
-            <Link to="/privacidade">{content.pages["/privacidade"].title}</Link>
           </div>
         </div>
       </footer>
@@ -174,6 +152,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <DialogTitle>{content.ui.contactTitle}</DialogTitle>
           <DialogDescription>{content.ui.contactPending}</DialogDescription>
           <dl className="contact-details">
+            <dt>{content.ui.contactInstagram}</dt>
+            <dd>{INSTAGRAM_USUARIO}</dd>
             <dt>{content.ui.contactNumber}</dt>
             <dd>{WHATSAPP_NUMERO}</dd>
             <dt>{content.ui.contactEmail}</dt>
