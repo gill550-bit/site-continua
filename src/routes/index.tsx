@@ -131,9 +131,9 @@ function Index() {
 
       {/* 5. Prova mensal */}
       <Section>
-        <SectionHead title={h.prova.title} text={h.prova.text} />
+        <SectionHead title={h.prova.title} text={h.prova.subtitle} />
         <div className="home-mock">
-          <ProvaMock />
+          <ProvaMock compact />
         </div>
       </Section>
 

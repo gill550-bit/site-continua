@@ -38,12 +38,13 @@ export function PainelMock() {
 }
 
 /** Prova mensal da Home: 3 indicadores, só valores, e a legenda do exemplo. */
-export function ProvaMock() {
+export function ProvaMock({ compact }: { compact?: boolean } = {}) {
   const p = content.home.prova;
+  const indicadores = compact ? p.indicadores.slice(0, 3) : p.indicadores;
   return (
     <figure className="mock mock-prova" aria-label={p.title}>
       <ul className="kpi-grid">
-        {p.indicadores.map((k) => (
+        {indicadores.map((k) => (
           <li key={k.label} className="kpi">
             <span className="kpi-label">{k.label}</span>
             <span className="kpi-value">{k.valor}</span>

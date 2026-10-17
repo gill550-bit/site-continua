@@ -85,6 +85,7 @@ export const content = {
 
   // ── Home ───────────────────────────────────────────────────────────────────
   home: {
+    slogan: "Hoje funciona. Amanhã também.",
     headingLines: [
       "Manutenção predial",
       "por assinatura para",
@@ -97,8 +98,8 @@ export const content = {
       "Manutenção predial por assinatura mensal em Belo Horizonte e região. Peça o check-up do seu imóvel à CONTÍNUA.",
     subtitle:
       "Check-up mensal feito por técnico especializado, um canal único de contato e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
-    primary: "Agendar visita técnica",
-    secondary: "Falar no WhatsApp",
+    primary: "Chamar no Direct",
+    secondary: "Ver como funciona ↓",
     micro: "Você vê o diagnóstico antes de decidir.",
     verComoFunciona: "Ver como funciona",
     audienceLabel: "PARA O SEU IMÓVEL",
@@ -257,6 +258,23 @@ export const content = {
           text: "Obras e adequações só começam com orçamento aprovado por você.",
         },
       ],
+      padraoBlock: {
+        title: "Menos fornecedores para coordenar. Mais certeza do que foi feito.",
+        items: [
+          {
+            title: "Um canal único",
+            text: "Em vez de vários prestadores, um só contato para elétrica, hidráulica, pintura, civil e gesso.",
+          },
+          {
+            title: "Problema que volta é investigado",
+            text: "Não tratamos só o sintoma: procuramos a origem para o problema não voltar.",
+          },
+          {
+            title: "Nenhum gasto sem aprovação",
+            text: "Obras e adequações só começam com orçamento aprovado por você.",
+          },
+        ],
+      },
     },
     cuidamos: {
       title: "O que cuidamos",
@@ -271,6 +289,7 @@ export const content = {
     },
     prova: {
       title: "Você não precisa acreditar. Você vê todo mês.",
+      subtitle: "O relatório mensal mostra o que mudou no imóvel, e não só o que foi feito.",
       text: "O relatório mensal mostra o que mudou no imóvel, e não só o que foi feito.",
       indicadores: [
         { label: "Chamados resolvidos", valor: "14", nota: "eram 11" },
