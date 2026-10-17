@@ -8,7 +8,15 @@ import { track } from "@/lib/tracking";
  * "Chamar no Direct": abre a conversa do Instagram. Enquanto o usuário for placeholder,
  * não existe link: o botão abre o aviso de contato.
  */
-export function DirectButton({ className, onDone }: { className?: string; onDone?: () => void }) {
+export function DirectButton({
+  className,
+  onDone,
+  variant = "default",
+}: {
+  className?: string;
+  onDone?: () => void;
+  variant?: "default" | "hero";
+}) {
   const openContact = useOpenContact();
   const url = getInstagramDmUrl();
   const inner = (
@@ -19,7 +27,7 @@ export function DirectButton({ className, onDone }: { className?: string; onDone
   );
   if (url) {
     return (
-      <Button asChild size="cta" className={className}>
+      <Button asChild variant={variant} size="cta" className={className}>
         <a
           href={url}
           target="_blank"
@@ -36,6 +44,7 @@ export function DirectButton({ className, onDone }: { className?: string; onDone
   }
   return (
     <Button
+      variant={variant}
       size="cta"
       className={className}
       onClick={() => {

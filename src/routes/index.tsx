@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin, CircleCheck } from "lucide-react";
+import { ArrowUpRight, CircleCheck } from "lucide-react";
 import { content, organizationJsonLd, pageHead } from "@/content";
-import { HomeWhatsapp } from "@/components/whatsapp";
+import { DirectButton } from "@/components/direct";
 import {
   CheckupButton,
   CtaFinal,
@@ -10,7 +10,7 @@ import {
   SectionHead,
   StepList,
 } from "@/components/sections";
-import { PainelMock } from "@/components/mockups";
+import { ProvaMock } from "@/components/mockups";
 import { FaqList } from "@/components/faq-list";
 import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
@@ -26,8 +26,6 @@ export const Route = createFileRoute("/")({
   head: () => pageHead("/", [organizationJsonLd()]),
   component: Index,
 });
-
-const compromissoIcons = ["wallet", "search", "files"] as const;
 
 const servicoIcons: Record<string, string> = {
   pintura: iconPintura,
@@ -61,7 +59,7 @@ function Index() {
             {h.headingLines.map((line, index) => (
               <span key={line} className={index > 1 ? "heading-highlight" : "heading-line"}>
                 {line}
-                {index < 3 && (
+                {index < h.headingLines.length - 1 && (
                   <>
                     <br />
                     <span className="sr-only"> </span>
@@ -72,29 +70,38 @@ function Index() {
           </h1>
           <p className="hero-sub">{h.subtitle}</p>
           <div className="hero-actions">
-            <CheckupButton posicao="hero" label={h.primary} />
-            <HomeWhatsapp />
+            <DirectButton variant="hero" />
+            <a href="#como-funciona" className="hero-link">
+              {h.verComoFunciona} <span aria-hidden="true">↓</span>
+            </a>
           </div>
           <p className="microcopy">
             <CircleCheck size={16} aria-hidden="true" />
             {h.micro}
           </p>
-          <div className="hero-location">
-            <MapPin size={14} aria-hidden="true" />
-            {content.region}
-          </div>
         </div>
         <div className="hero-photo-caption">{h.photoLabel}</div>
       </section>
+
+      <div className="credibility">
+        <ul>
+          {h.credibility.map((t) => (
+            <li key={t}>
+              <CircleCheck size={18} aria-hidden="true" />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {/* 2. Um responsável. Um histórico. Um contato. */}
       <Section tone="dark">
         <SectionHead title={h.unico.title} />
         <ul className="card-grid cols-3">
-          {h.compromissos.items.map((c, i) => (
+          {h.unico.cards.map((c) => (
             <li key={c.title} className="info-card">
               <span className="info-icon">
-                <Icon name={compromissoIcons[i] ?? "shield"} />
+                <Icon name={c.icon} />
               </span>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
@@ -117,16 +124,16 @@ function Index() {
       </Section>
 
       {/* 4. Como funciona */}
-      <Section tone="alt">
-        <SectionHead eyebrow={h.steps.eyebrow} title={h.steps.title} />
+      <Section tone="alt" id="como-funciona">
+        <SectionHead title={h.steps.title} />
         <StepList items={h.steps.items} />
       </Section>
 
       {/* 5. Prova mensal */}
       <Section>
-        <SectionHead title={h.provaTitle} text={h.painel.text} />
+        <SectionHead title={h.prova.title} text={h.prova.text} />
         <div className="home-mock">
-          <PainelMock compact />
+          <ProvaMock />
         </div>
       </Section>
 

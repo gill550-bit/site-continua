@@ -10,11 +10,8 @@ const statusTom: Record<string, string> = {
 };
 
 /** Painel de Impacto: exemplo ilustrativo com dados fictícios e selo obrigatório. */
-export function PainelMock({ compact = false }: { compact?: boolean }) {
+export function PainelMock() {
   const p = content.painelExemplo;
-  const itens = compact
-    ? [p.indicadores[0], p.indicadores[2], p.indicadores[5]].filter((i) => i !== undefined)
-    : p.indicadores;
   return (
     <figure className="mock" aria-label={p.titulo}>
       <div className="mock-bar">
@@ -22,7 +19,7 @@ export function PainelMock({ compact = false }: { compact?: boolean }) {
         <Seal />
       </div>
       <ul className="kpi-grid">
-        {itens.map((k) => (
+        {p.indicadores.map((k) => (
           <li key={k.label} className="kpi">
             <span className="kpi-label">{k.label}</span>
             <span className="kpi-value">{k.valor}</span>
@@ -36,6 +33,25 @@ export function PainelMock({ compact = false }: { compact?: boolean }) {
         ))}
       </ul>
       <figcaption>{p.legenda}</figcaption>
+    </figure>
+  );
+}
+
+/** Prova mensal da Home: 3 indicadores, só valores, e a legenda do exemplo. */
+export function ProvaMock() {
+  const p = content.home.prova;
+  return (
+    <figure className="mock mock-prova" aria-label={p.title}>
+      <ul className="kpi-grid">
+        {p.indicadores.map((k) => (
+          <li key={k.label} className="kpi">
+            <span className="kpi-label">{k.label}</span>
+            <span className="kpi-value">{k.valor}</span>
+            {k.nota && <span className="kpi-foot">({k.nota})</span>}
+          </li>
+        ))}
+      </ul>
+      <figcaption>{content.seal}</figcaption>
     </figure>
   );
 }

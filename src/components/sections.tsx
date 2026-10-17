@@ -10,6 +10,7 @@ import {
   Droplets,
   FileText,
   Hammer,
+  Headset,
   Hourglass,
   LifeBuoy,
   Search,
@@ -28,6 +29,7 @@ import { WhatsappButton } from "@/components/whatsapp";
 import { track } from "@/lib/tracking";
 
 const icons: Record<IconKey, typeof Zap> = {
+  headset: Headset,
   siren: Siren,
   files: FileText,
   hourglass: Hourglass,

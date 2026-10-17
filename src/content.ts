@@ -19,6 +19,7 @@ export const MOSTRAR_ANCORA_PRECO = false; // true = tabela "Quanto custa compra
 export const MOSTRAR_VALORES = false; // valores da empresa: manter desligado por enquanto
 
 export type IconKey =
+  | "headset"
   | "siren"
   | "files"
   | "hourglass"
@@ -84,15 +85,22 @@ export const content = {
 
   // ── Home ───────────────────────────────────────────────────────────────────
   home: {
-    headingLines: ["Manutenção predial", "por assinatura para", "condomínios e", "empresas"],
-    title: "Manutenção predial por assinatura para condomínios e empresas",
+    headingLines: [
+      "Manutenção predial",
+      "por assinatura para",
+      "condomínios e",
+      "empresas em",
+      "Belo Horizonte",
+    ],
+    title: "Manutenção predial por assinatura para condomínios e empresas em Belo Horizonte",
     description:
       "Manutenção predial por assinatura mensal em Belo Horizonte e região. Peça o check-up do seu imóvel à CONTÍNUA.",
     subtitle:
-      "Check-up mensal feito por técnico especializado, chamados por um canal único e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
+      "Check-up mensal feito por técnico especializado, um canal único de contato e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
     primary: "Agendar visita técnica",
     secondary: "Falar no WhatsApp",
     micro: "Você vê o diagnóstico antes de decidir.",
+    verComoFunciona: "Ver como funciona",
     audienceLabel: "PARA O SEU IMÓVEL",
     audienceTitle: "Cada imóvel tem uma rotina.\nO cuidado precisa acompanhar.",
     photoAlt: "Imagem ilustrativa de edifícios residenciais com jardins em Belo Horizonte",
@@ -105,7 +113,6 @@ export const content = {
       "Check-up feito por técnico especializado",
       "Engenharia por trás de cada intervenção",
       "Relatório em até 5 dias",
-      "Belo Horizonte e região",
     ],
     problem: {
       eyebrow: "O PROBLEMA",
@@ -203,7 +210,6 @@ export const content = {
       ],
     },
     steps: {
-      eyebrow: "COMO FUNCIONA",
       title: "Em 3 passos, com o diagnóstico antes da decisão.",
       items: [
         {
@@ -219,7 +225,6 @@ export const content = {
           text: "Com o diagnóstico em mãos, no tamanho certo do seu imóvel.",
         },
       ],
-      link: "Ver como funciona",
     },
     painel: {
       eyebrow: "PAINEL DE IMPACTO",
@@ -233,19 +238,46 @@ export const content = {
       text: "No tamanho do seu imóvel, com a franquia de horas que ele realmente precisa.",
       link: "Ver os planos",
     },
-    unico: { title: "Um responsável. Um histórico. Um contato." },
+    unico: {
+      title: "Menos fornecedores para coordenar. Mais certeza do que foi feito.",
+      cards: [
+        {
+          icon: "headset",
+          title: "Um canal único",
+          text: "Em vez de vários prestadores, um só contato para elétrica, hidráulica, pintura, civil e gesso.",
+        },
+        {
+          icon: "search",
+          title: "Problema que volta é investigado",
+          text: "Não tratamos só o sintoma: procuramos a origem para o problema não voltar.",
+        },
+        {
+          icon: "wallet",
+          title: "Nenhum gasto sem aprovação",
+          text: "Obras e adequações só começam com orçamento aprovado por você.",
+        },
+      ],
+    },
     cuidamos: {
       title: "O que cuidamos",
       itens: [
-        { key: "pintura", label: "Pintura" },
         { key: "eletrica", label: "Elétrica" },
         { key: "hidraulica", label: "Hidráulica" },
-        { key: "gesso-acabamentos", label: "Gesso e acabamentos" },
+        { key: "pintura", label: "Pintura" },
         { key: "civil-alvenaria", label: "Civil e alvenaria" },
-        { key: "demais-servicos", label: "Demais serviços" },
+        { key: "gesso-acabamentos", label: "Gesso e acabamentos" },
+        { key: "demais-servicos", label: "Demais serviços de manutenção predial" },
       ],
     },
-    provaTitle: "Prova mensal",
+    prova: {
+      title: "Você não precisa acreditar. Você vê todo mês.",
+      text: "O relatório mensal mostra o que mudou no imóvel, e não só o que foi feito.",
+      indicadores: [
+        { label: "Chamados resolvidos", valor: "14", nota: "eram 11" },
+        { label: "Tempo médio de fechamento", valor: "3,2 dias", nota: "eram 3,6" },
+        { label: "Recorrências tratadas na causa", valor: "2", nota: "" },
+      ],
+    },
     faqTitle: "Perguntas frequentes",
     faqLink: "Ver todas as perguntas",
   },

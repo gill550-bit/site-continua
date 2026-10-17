@@ -524,3 +524,11 @@ textarea.control { min-height: 110px; resize: vertical; }
 .service-card img { width: 40px; height: 40px; flex-shrink: 0; }
 @media (max-width: 900px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .service-card { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; font-size: 16px; } }
+.hero-actions { align-items: center; }
+.hero-link { color: #fff; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--brand-light); padding: 10px 6px; }
+.hero-link:hover { color: var(--brand-light); }
+.credibility ul { grid-template-columns: repeat(3, 1fr); }
+.mock-prova { max-width: 960px; }
+.mock-prova .kpi-foot { font-size: 13px; }
+@media (max-width: 900px) { .credibility ul { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .hero-actions .hero-link { min-height: auto; align-self: flex-start; } }
