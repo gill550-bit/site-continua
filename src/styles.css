@@ -1,13 +1,12 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
-@import "@fontsource-variable/inter/wght.css";
-@import "@fontsource/montserrat/700.css";
-@import "@fontsource/montserrat/800.css";
+@import "@fontsource-variable/sora/wght.css";
+@import "@fontsource-variable/dm-sans/wght.css";
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
-  --font-sans: 'Inter Variable', 'Inter', sans-serif;
-  --font-display: 'Montserrat', sans-serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', sans-serif;
+  --font-display: 'Sora Variable', 'Sora', sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--background);
