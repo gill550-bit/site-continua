@@ -8,7 +8,7 @@
 // ── Configuração ─────────────────────────────────────────────────────────────
 export const WHATSAPP_NUMERO = "[WHATSAPP_NUMERO]"; // ex.: 5531999999999
 export const EMAIL_CONTATO = "[EMAIL_CONTATO]";
-export const INSTAGRAM_USUARIO = "[INSTAGRAM]"; // ex.: continua.manutencao (sem @). Liga o botão "Chamar no Direct"
+export const INSTAGRAM_USUARIO = "continua.manutencao"; // usuário sem @; liga o botão "Chamar no Direct" e o rodapé
 export const DOMINIO = "[DOMINIO]"; // ex.: https://www.continua.com.br (liga canonical/og:url)
 export const CNPJ = ""; // só aparece no rodapé se preenchido
 export const WEBHOOK_LEADS = ""; // URL do CRM (POST JSON). Vazio = formulário não envia
