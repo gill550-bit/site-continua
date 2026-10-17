@@ -519,3 +519,8 @@ textarea.control { min-height: 110px; resize: vertical; }
 .footer-mini { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .footer-mini a { font-size: 13px; }
 .footer-safety .notice { white-space: normal; }
+.service-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.service-card { display: flex; align-items: center; gap: 18px; background: var(--secondary); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--brand-dark); }
+.service-card img { width: 40px; height: 40px; flex-shrink: 0; }
+@media (max-width: 900px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .service-card { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; font-size: 16px; } }

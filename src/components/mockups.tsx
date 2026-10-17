@@ -10,8 +10,11 @@ const statusTom: Record<string, string> = {
 };
 
 /** Painel de Impacto: exemplo ilustrativo com dados fictícios e selo obrigatório. */
-export function PainelMock() {
+export function PainelMock({ compact = false }: { compact?: boolean }) {
   const p = content.painelExemplo;
+  const itens = compact
+    ? [p.indicadores[0], p.indicadores[2], p.indicadores[5]].filter((i) => i !== undefined)
+    : p.indicadores;
   return (
     <figure className="mock" aria-label={p.titulo}>
       <div className="mock-bar">
@@ -19,7 +22,7 @@ export function PainelMock() {
         <Seal />
       </div>
       <ul className="kpi-grid">
-        {p.indicadores.map((k) => (
+        {itens.map((k) => (
           <li key={k.label} className="kpi">
             <span className="kpi-label">{k.label}</span>
             <span className="kpi-value">{k.valor}</span>

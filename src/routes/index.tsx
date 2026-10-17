@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Building2, BriefcaseBusiness, MapPin, CircleCheck } from "lucide-react";
-import simbolo from "@/assets/simbolo.png";
+import { ArrowUpRight, MapPin, CircleCheck } from "lucide-react";
 import { content, organizationJsonLd, pageHead } from "@/content";
 import { HomeWhatsapp } from "@/components/whatsapp";
 import {
-  CardGrid,
   CheckupButton,
   CtaFinal,
   Icon,
@@ -12,13 +10,17 @@ import {
   SectionHead,
   StepList,
 } from "@/components/sections";
-import { Frentes } from "@/components/frentes";
 import { PainelMock } from "@/components/mockups";
-import { PlanCards } from "@/components/plan-cards";
 import { FaqList } from "@/components/faq-list";
 import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
 import hero1536 from "@/assets/condominio-1536.webp";
+import iconPintura from "@/assets/icons/pintura.svg";
+import iconEletrica from "@/assets/icons/eletrica.svg";
+import iconHidraulica from "@/assets/icons/hidraulica.svg";
+import iconGesso from "@/assets/icons/gesso-acabamentos.svg";
+import iconCivil from "@/assets/icons/civil-alvenaria.svg";
+import iconDemais from "@/assets/icons/demais-servicos.svg";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("/", [organizationJsonLd()]),
@@ -27,10 +29,20 @@ export const Route = createFileRoute("/")({
 
 const compromissoIcons = ["wallet", "search", "files"] as const;
 
+const servicoIcons: Record<string, string> = {
+  pintura: iconPintura,
+  eletrica: iconEletrica,
+  hidraulica: iconHidraulica,
+  "gesso-acabamentos": iconGesso,
+  "civil-alvenaria": iconCivil,
+  "demais-servicos": iconDemais,
+};
+
 function Index() {
   const h = content.home;
   return (
     <>
+      {/* 1. Capa */}
       <section className="home-hero">
         <img
           className="hero-image"
@@ -75,62 +87,9 @@ function Index() {
         <div className="hero-photo-caption">{h.photoLabel}</div>
       </section>
 
-      {/* 2. Faixa de credibilidade: só fatos verdadeiros */}
-      <div className="credibility">
-        <ul>
-          {h.credibility.map((t) => (
-            <li key={t}>
-              <CircleCheck size={18} aria-hidden="true" />
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <section className="audience">
-        <p className="section-eyebrow">{h.audienceLabel}</p>
-        <div className="audience-heading">
-          <h2>{h.audienceTitle}</h2>
-          <img src={simbolo} alt="" className="audience-marker" />
-        </div>
-        <div className="audience-grid">
-          <Link className="audience-card" to="/condominios">
-            <Building2 size={31} aria-hidden="true" />
-            <div>
-              <h3>{content.pages["/condominios"].title}</h3>
-              <p>{h.condoText}</p>
-            </div>
-            <ArrowUpRight size={21} aria-hidden="true" />
-          </Link>
-          <Link className="audience-card" to="/empresas">
-            <BriefcaseBusiness size={30} aria-hidden="true" />
-            <div>
-              <h3>{content.pages["/empresas"].title}</h3>
-              <p>{h.businessText}</p>
-            </div>
-            <ArrowUpRight size={21} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      {/* 3. O problema */}
-      <Section tone="alt">
-        <SectionHead eyebrow={h.problem.eyebrow} title={h.problem.title} />
-        <CardGrid items={h.problem.cards} cols={4} />
-        <h3 className="sub-title">{h.problem.ladderTitle}</h3>
-        <ol className="ladder">
-          {h.problem.ladder.map((l) => (
-            <li key={l.label}>
-              <b>{l.label}</b>
-              <p>{l.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* 4. Os 3 compromissos */}
+      {/* 2. Um responsável. Um histórico. Um contato. */}
       <Section tone="dark">
-        <SectionHead eyebrow={h.compromissos.eyebrow} title={h.compromissos.title} />
+        <SectionHead title={h.unico.title} />
         <ul className="card-grid cols-3">
           {h.compromissos.items.map((c, i) => (
             <li key={c.title} className="info-card">
@@ -142,62 +101,45 @@ function Index() {
             </li>
           ))}
         </ul>
-        <Link to="/compromissos" className="section-link">
-          {h.compromissos.link}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
       </Section>
 
-      {/* 5. As 3 frentes de impacto */}
+      {/* 3. O que cuidamos */}
       <Section>
-        <SectionHead eyebrow={h.frentes.eyebrow} title={h.frentes.title} />
-        <Frentes />
+        <SectionHead title={h.cuidamos.title} />
+        <ul className="service-grid">
+          {h.cuidamos.itens.map((i) => (
+            <li key={i.key} className="service-card">
+              <img src={servicoIcons[i.key]} alt="" width={40} height={40} loading="lazy" />
+              <span>{i.label}</span>
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      {/* 6. Como funciona em 3 passos */}
+      {/* 4. Como funciona */}
       <Section tone="alt">
         <SectionHead eyebrow={h.steps.eyebrow} title={h.steps.title} />
         <StepList items={h.steps.items} />
-        <Link to="/como-funciona" className="section-link">
-          {h.steps.link}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
       </Section>
 
-      {/* 7. Painel de Impacto (exemplo ilustrativo) */}
+      {/* 5. Prova mensal */}
       <Section>
-        <SectionHead eyebrow={h.painel.eyebrow} title={h.painel.title} text={h.painel.text} />
+        <SectionHead title={h.provaTitle} text={h.painel.text} />
         <div className="home-mock">
-          <PainelMock />
+          <PainelMock compact />
         </div>
-        <Link to="/check-up" className="section-link">
-          {h.painel.link}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
       </Section>
 
-      {/* 8. Planos (resumo) */}
+      {/* 6. Perguntas frequentes + fechamento */}
       <Section tone="alt">
-        <SectionHead eyebrow={h.planos.eyebrow} title={h.planos.title} text={h.planos.text} />
-        <PlanCards compact />
-        <Link to="/planos" className="section-link">
-          {h.planos.link}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
-      </Section>
-
-      {/* 9. Perguntas frequentes */}
-      <Section>
         <SectionHead title={h.faqTitle} />
-        <FaqList items={content.faq.slice(0, 5)} />
+        <FaqList items={content.faq.slice(0, 3)} />
         <Link to="/perguntas-frequentes" className="section-link">
           {h.faqLink}
           <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </Section>
-
-      {/* 10. CTA final */}
-      <CtaFinal />
+      <CtaFinal direct />
     </>
   );
 }

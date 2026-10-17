@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { content, type IconKey } from "@/content";
 import { Button } from "@/components/ui/button";
+import { DirectButton } from "@/components/direct";
 import { WhatsappButton } from "@/components/whatsapp";
 import { track } from "@/lib/tracking";
 
@@ -211,7 +212,7 @@ export function StepList({
 }
 
 /** Fecha todas as páginas: o único convite é agendar a visita técnica. */
-export function CtaFinal() {
+export function CtaFinal({ direct = false }: { direct?: boolean }) {
   const { ctaFinal } = content;
   return (
     <section className="cta-final">
@@ -219,8 +220,14 @@ export function CtaFinal() {
         <h2>{ctaFinal.title}</h2>
         <p>{ctaFinal.text}</p>
         <div className="cta-actions">
-          <CheckupButton posicao="cta-final" label={content.home.primary} />
-          <WhatsappButton />
+          {direct ? (
+            <DirectButton />
+          ) : (
+            <>
+              <CheckupButton posicao="cta-final" label={content.home.primary} />
+              <WhatsappButton />
+            </>
+          )}
         </div>
       </div>
     </section>
