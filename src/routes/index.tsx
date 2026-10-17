@@ -50,6 +50,7 @@ function Index() {
           alt={h.photoAlt}
           width={1536}
           height={1024}
+          loading="eager"
           fetchPriority="high"
         />
         <div className="hero-overlay" />

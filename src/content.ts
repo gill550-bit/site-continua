@@ -93,9 +93,9 @@ export const content = {
       "empresas em",
       "Belo Horizonte",
     ],
-    title: "Manutenção predial por assinatura para condomínios e empresas em Belo Horizonte",
+    title: "Manutenção predial por assinatura em BH | CONTÍNUA",
     description:
-      "Manutenção predial por assinatura mensal em Belo Horizonte e região. Peça o check-up do seu imóvel à CONTÍNUA.",
+      "Manutenção predial por assinatura em Belo Horizonte: check-up mensal, técnico especializado e relatório do imóvel. Fale com a CONTÍNUA no Direct.",
     subtitle:
       "Check-up mensal feito por técnico especializado, um canal único de contato e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
     primary: "Chamar no Direct",
@@ -1212,10 +1212,7 @@ const siteUrl = (path: string) =>
 
 export function pageHead(path: PagePath | "/", jsonLd: readonly object[] = []) {
   const page = path === "/" ? content.home : content.pages[path];
-  const title =
-    path === "/"
-      ? `${content.brand} — ${content.service} em BH`
-      : `${page.title} — ${content.brand}`;
+  const title = page.title;
   const url = siteUrl(path);
   return {
     scripts: jsonLd.map((data) => ({
@@ -1232,8 +1229,8 @@ export function pageHead(path: PagePath | "/", jsonLd: readonly object[] = []) {
       ...(url ? [{ property: "og:url", content: url }] : []),
       ...(url
         ? [
-            { property: "og:image", content: `${DOMINIO.replace(/\/$/, "")}/og-image.png` },
-            { name: "twitter:image", content: `${DOMINIO.replace(/\/$/, "")}/og-image.png` },
+            { property: "og:image", content: `${DOMINIO.replace(/\/$/, "")}/og-image-1200x630.png` },
+            { name: "twitter:image", content: `${DOMINIO.replace(/\/$/, "")}/og-image-1200x630.png` },
           ]
         : []),
       { name: "twitter:card", content: "summary_large_image" },
@@ -1244,17 +1241,19 @@ export function pageHead(path: PagePath | "/", jsonLd: readonly object[] = []) {
 
 export function organizationJsonLd() {
   const url = siteUrl("/");
+  const instagramUrl = getInstagramUrl();
   return {
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
-    name: content.brand,
+    name: "CONTÍNUA | Manutenção predial",
     slogan: content.slogan,
     description: content.home.description,
     ...(url ? { url } : {}),
-    areaServed: [
-      { "@type": "City", name: "Belo Horizonte" },
-      { "@type": "AdministrativeArea", name: "Região Metropolitana de Belo Horizonte" },
-    ],
+    areaServed: {
+      "@type": "City",
+      name: "Belo Horizonte, MG",
+    },
+    ...(instagramUrl ? { sameAs: [instagramUrl] } : {}),
   };
 }
 
