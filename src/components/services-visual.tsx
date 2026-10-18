@@ -37,7 +37,7 @@ export function ServicesVisual({ items }: { items: readonly Service[] }) {
               className="service-image"
             />
             <div className="service-overlay">
-              <Icon name={i.icon} size={24} />
+              <Icon name={i.icon ?? i.key} size={24} />
               <h3>{i.label}</h3>
             </div>
           </div>
@@ -47,7 +47,7 @@ export function ServicesVisual({ items }: { items: readonly Service[] }) {
       {smallServices.map((i) => (
         <li key={i.key} className="service-card-small">
           <span className="service-icon">
-            <Icon name={i.icon} size={32} />
+            <Icon name={i.icon ?? i.key} size={32} />
           </span>
           <span className="service-label">{i.label}</span>
         </li>
