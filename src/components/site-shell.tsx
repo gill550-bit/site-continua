@@ -2,13 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  CNPJ,
-  content,
-  INSTAGRAM_USUARIO,
-  getInstagramUrl,
-  isPlaceholder,
-} from "@/content";
+import { CNPJ, content, INSTAGRAM_USUARIO, getInstagramUrl, isPlaceholder } from "@/content";
 import { SafetyNotice } from "@/components/sections";
 import { DirectButton } from "@/components/direct";
 import { CookieBanner } from "@/components/cookie-banner";

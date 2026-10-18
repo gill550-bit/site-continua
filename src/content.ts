@@ -911,7 +911,7 @@ export const content = {
       {
         icon: "wallet",
         title: "Nenhum gasto sem aprovação",
-        text: 'Obras, adequações e serviços fora do escopo do plano só acontecem depois do seu “sim”, com escopo e preço combinados.',
+        text: "Obras, adequações e serviços fora do escopo do plano só acontecem depois do seu “sim”, com escopo e preço combinados.",
       },
       {
         icon: "search",
@@ -1229,8 +1229,14 @@ export function pageHead(path: PagePath | "/", jsonLd: readonly object[] = []) {
       ...(url ? [{ property: "og:url", content: url }] : []),
       ...(url
         ? [
-            { property: "og:image", content: `${DOMINIO.replace(/\/$/, "")}/og-image-1200x630.png` },
-            { name: "twitter:image", content: `${DOMINIO.replace(/\/$/, "")}/og-image-1200x630.png` },
+            {
+              property: "og:image",
+              content: `${DOMINIO.replace(/\/$/, "")}/og-image-1200x630.png`,
+            },
+            {
+              name: "twitter:image",
+              content: `${DOMINIO.replace(/\/$/, "")}/og-image-1200x630.png`,
+            },
           ]
         : []),
       { name: "twitter:card", content: "summary_large_image" },
