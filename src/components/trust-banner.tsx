@@ -1,4 +1,5 @@
-import { Icon, type IconKey } from "@/components/sections";
+import { Icon } from "@/components/sections";
+import type { IconKey } from "@/content";
 import tecnico from "@/assets/tecnico-atendimento.webp";
 import simbolo from "@/assets/simbolo.png";
 
