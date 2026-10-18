@@ -1,30 +1,68 @@
 import { DirectButton } from "@/components/direct";
-import { content, formatBRL, MOSTRAR_PRECOS, plans } from "@/content";
+import { content, plans } from "@/content";
+import planStart from "@/assets/plano-start-960x600.webp";
+import planEssencial from "@/assets/plano-essencial-960x600.webp";
+import planOperacao from "@/assets/plano-operacao-960x600.webp";
+import planGestao from "@/assets/plano-gestao-960x600.webp";
 
 const planDescriptions: Record<string, string> = {
   start:
-    "Para imóveis menores, com poucos sistemas: manutenção em dia e um contato único para resolver.",
+    "Para lojas e imóveis menores, com poucos sistemas: manutenção em dia e um contato único para resolver.",
   essencial: "Para imóveis com mais sistemas e rotina constante de chamados.",
   operacao:
-    "Para operações maiores, com muita demanda de manutenção e necessidade de atendimento ágil.",
-  gestao: "Para quem administra vários imóveis ou precisa de um escopo sob medida.",
+    "Para operações maiores, como hipermercados e atacados, com muita demanda de manutenção e necessidade de atendimento ágil.",
+  gestao: "Para redes e para quem administra vários imóveis, ou precisa de um escopo sob medida.",
 };
 
-/** Cartões dos planos com nova layout: sem franquia, com descrição e botão Direct. */
-export function PlanCards({ compact = false }: { compact?: boolean }) {
+const planImages: Record<string, { src: string; alt: string }> = {
+  start: {
+    src: planStart,
+    alt: "Ilustração de uma loja pequena com toldo e um prédio baixo, lado a lado, em tons de verde.",
+  },
+  essencial: {
+    src: planEssencial,
+    alt: "Ilustração de uma clínica, um prédio alto de escritórios e uma escola, lado a lado, em tons de verde.",
+  },
+  operacao: {
+    src: planOperacao,
+    alt: "Ilustração de um hipermercado grande com carrinho de compras na fachada, estacionamento com carros e um galpão ao lado.",
+  },
+  gestao: {
+    src: planGestao,
+    alt: "Ilustração de vários imóveis (loja, prédio, galpão, escola e clínica) ligados por linhas pontilhadas a um único selo de verificado.",
+  },
+};
+
+/** Cartões dos planos: imagem no topo, descrição, indicação pós check-up e botão Direct. */
+export function PlanCards() {
   const t = content.planosPagina;
   return (
     <ul className="plan-grid plan-grid-new">
-      {plans.map((p) => (
-        <li key={p.key} className="plan-card plan-card-new">
-          <h3>{p.name}</h3>
-          <p className="plan-description">{planDescriptions[p.key]}</p>
-          <p className="plan-indicator">{t.sobProposta}</p>
-          <div className="plan-cta">
-            <DirectButton />
-          </div>
-        </li>
-      ))}
+      {plans.map((p) => {
+        const img = planImages[p.key];
+        return (
+          <li key={p.key} className="plan-card plan-card-new">
+            {img && (
+              <img
+                className="plan-card-img"
+                src={img.src}
+                alt={img.alt}
+                width={960}
+                height={600}
+                loading="lazy"
+              />
+            )}
+            <div className="plan-card-body">
+              <h3>{p.name}</h3>
+              <p className="plan-description">{planDescriptions[p.key]}</p>
+              <p className="plan-indicator">{t.sobProposta}</p>
+              <div className="plan-cta">
+                <DirectButton />
+              </div>
+            </div>
+          </li>
+        );
+      })}
     </ul>
   );
 }
