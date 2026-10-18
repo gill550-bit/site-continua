@@ -1,13 +1,12 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
-@import "@fontsource-variable/inter/wght.css";
-@import "@fontsource/montserrat/700.css";
-@import "@fontsource/montserrat/800.css";
+@import "@fontsource-variable/sora/wght.css";
+@import "@fontsource-variable/dm-sans/wght.css";
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
-  --font-sans: 'Inter Variable', 'Inter', sans-serif;
-  --font-display: 'Montserrat', sans-serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', sans-serif;
+  --font-display: 'Sora Variable', 'Sora', sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--background);
@@ -71,7 +70,7 @@
   * { border-color: var(--border); letter-spacing: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; line-height: 1.6; overflow-x: hidden; }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.2; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; text-wrap: balance; }
   p { text-wrap: pretty; }
   a { text-decoration: none; color: inherit; }
   img { max-width: 100%; }
