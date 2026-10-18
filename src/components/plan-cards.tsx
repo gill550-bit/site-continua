@@ -7,7 +7,7 @@ import planGestao from "@/assets/plano-gestao-960x600.webp";
 
 const planDescriptions: Record<string, string> = {
   start:
-    "Para lojas e imóveis menores, com poucos sistemas: manutenção em dia e um contato único para resolver.",
+    "Para lojas e imóveis menores, com poucos sistemas: um só contato, atendimento por prioridade e cada serviço registrado com fotos, do chamado ao fim.",
   essencial: "Para imóveis com mais sistemas e rotina constante de chamados.",
   operacao:
     "Para operações maiores, como hipermercados e atacados, com muita demanda de manutenção e necessidade de atendimento ágil.",
