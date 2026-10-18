@@ -48,7 +48,11 @@ function Index() {
     text: c.text,
   }));
 
-  const impactMetrics = content.calculadora.painelLabels;
+  const impactMetrics = h.prova.indicadores.map((i) => ({
+    label: i.label,
+    valor: i.valor,
+    delta: i.nota || undefined,
+  }));
 
   return (
     <>
