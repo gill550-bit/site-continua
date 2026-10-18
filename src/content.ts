@@ -330,61 +330,61 @@ export const content = {
   // ── Páginas (título/descrição/metadados) ──────────────────────────────────
   pages: {
     "/condominios": {
-      title: "Condomínios",
+      title: "Condomínios | CONTÍNUA",
       description:
         "Manutenção para condomínios em BH, com prestação de contas todo mês. Check-up, relatório e Painel de Impacto para síndicos e administradoras.",
       text: "",
     },
     "/empresas": {
-      title: "Empresas",
+      title: "Empresas | CONTÍNUA",
       description:
         "Manutenção predial para empresas que não podem parar: clínicas, academias, escolas e escritórios em Belo Horizonte e região.",
       text: "",
     },
     "/como-funciona": {
-      title: "Como funciona",
+      title: "Como funciona | CONTÍNUA",
       description:
         "Do check-up inicial à rotina mensal: veja como funciona a manutenção predial por assinatura da CONTÍNUA e como abrir um chamado.",
       text: "",
     },
     "/check-up": {
-      title: "Check-up do imóvel",
+      title: "Check-up do imóvel | CONTÍNUA",
       description:
         "O check-up avalia cada sistema do imóvel e gera o Relatório de Saúde em até 5 dias. Você vê o diagnóstico antes de decidir.",
       text: "",
     },
     "/planos": {
-      title: "Planos",
+      title: "Soluções | CONTÍNUA",
       description:
         "Start, Essencial, Operação e Gestão: planos de manutenção predial por assinatura, indicados depois do check-up.",
       text: "",
     },
     "/compromissos": {
-      title: "Compromissos",
+      title: "Compromissos | CONTÍNUA",
       description:
         "Nenhum gasto sem aprovação, causa do problema investigada e prova mensal: os compromissos da CONTÍNUA.",
       text: "",
     },
     "/quem-somos": {
-      title: "Quem somos",
+      title: "Quem somos | CONTÍNUA",
       description:
         "Conheça a CONTÍNUA e quem está por trás: cuidamos do seu imóvel para que ele não vire problema, em Belo Horizonte e região.",
       text: "",
     },
     "/perguntas-frequentes": {
-      title: "Perguntas frequentes",
+      title: "Perguntas frequentes | CONTÍNUA",
       description:
         "Dúvidas sobre o check-up, materiais, prazos de atendimento e como abrir um chamado.",
       text: "",
     },
     "/contato": {
-      title: "Contato",
+      title: "Contato | CONTÍNUA",
       description:
         "Peça o check-up do seu imóvel. Um técnico especializado visita, avalia cada sistema e entrega o Relatório de Saúde em até 5 dias.",
       text: "",
     },
     "/privacidade": {
-      title: "Privacidade",
+      title: "Privacidade | CONTÍNUA",
       description: "Como a CONTÍNUA trata os dados pessoais e as fotos do imóvel, conforme a LGPD.",
       text: "",
     },
@@ -819,7 +819,7 @@ export const content = {
   // ── Planos ────────────────────────────────────────────────────────────────
   planosPagina: {
     h1: "Uma solução no tamanho do seu imóvel.",
-    cardsTitle: "Os quatro planos",
+    cardsTitle: "Quatro soluções para o seu imóvel",
     lead: "Depois do check-up, indicamos o plano que resolve o que o seu imóvel realmente precisa.",
     sobProposta: "Indicado após o check-up",
     aPartirDe: "a partir de",
@@ -1077,7 +1077,7 @@ export const content = {
     secoes: [
       {
         title: "Quais dados coletamos",
-        text: "Nome, WhatsApp, e-mail, tipo de imóvel e localização aproximada, informados no formulário ou no WhatsApp. Durante o atendimento, também fotos, vídeos e descrições do imóvel enviados por você ou feitos pela equipe. Se ativarmos ferramentas de análise, dados de navegação, somente com o seu consentimento.",
+        text: "Nome, WhatsApp, e-mail, tipo de imóvel e localização aproximada, informados via Instagram Direct ou WhatsApp. Durante o atendimento, também fotos, vídeos e descrições do imóvel enviados por você ou feitos pela equipe. Se ativarmos ferramentas de análise, dados de navegação, somente com o seu consentimento.",
       },
       {
         title: "Para que usamos",
@@ -1085,7 +1085,7 @@ export const content = {
       },
       {
         title: "Base legal",
-        text: "Consentimento (formulário e cookies de análise), execução de contrato ou de procedimentos preliminares a ele (check-up e atendimento) e cumprimento de obrigação legal.",
+        text: "Consentimento (Instagram Direct, WhatsApp e cookies de análise), execução de contrato ou de procedimentos preliminares a ele (check-up e atendimento) e cumprimento de obrigação legal.",
       },
       {
         title: "Compartilhamento",

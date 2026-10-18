@@ -2,19 +2,14 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import {
   CNPJ,
   content,
-  EMAIL_CONTATO,
   INSTAGRAM_USUARIO,
-  WHATSAPP_NUMERO,
   getInstagramUrl,
   isPlaceholder,
 } from "@/content";
-import { ContactContext } from "@/components/contact-context";
 import { SafetyNotice } from "@/components/sections";
-import { WhatsappButton } from "@/components/whatsapp";
 import { DirectButton } from "@/components/direct";
 import { CookieBanner } from "@/components/cookie-banner";
 import logoHorizontal from "@/assets/logo-horizontal.png";
@@ -48,13 +43,12 @@ function ContactLine({
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
-  const [contact, setContact] = useState(false);
   const closeMenu = () => setMenu(false);
   const igUrl = getInstagramUrl();
   const year = new Date().getFullYear();
 
   return (
-    <ContactContext.Provider value={() => setContact(true)}>
+    <>
       <a href="#conteudo" className="skip-link">
         {content.ui.skip}
       </a>
@@ -144,23 +138,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      <WhatsappButton floating />
       <CookieBanner />
-
-      <Dialog open={contact} onOpenChange={setContact}>
-        <DialogContent>
-          <DialogTitle>{content.ui.contactTitle}</DialogTitle>
-          <DialogDescription>{content.ui.contactPending}</DialogDescription>
-          <dl className="contact-details">
-            <dt>{content.ui.contactInstagram}</dt>
-            <dd>{INSTAGRAM_USUARIO}</dd>
-            <dt>{content.ui.contactNumber}</dt>
-            <dd>{WHATSAPP_NUMERO}</dd>
-            <dt>{content.ui.contactEmail}</dt>
-            <dd>{EMAIL_CONTATO}</dd>
-          </dl>
-        </DialogContent>
-      </Dialog>
-    </ContactContext.Provider>
+    </>
   );
 }

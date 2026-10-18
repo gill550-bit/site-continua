@@ -117,7 +117,7 @@ function Index() {
         <ul className="service-grid">
           {h.cuidamos.itens.map((i) => (
             <li key={i.key} className="service-card">
-              <img src={servicoIcons[i.key]} alt="" width={40} height={40} loading="lazy" />
+              <img src={servicoIcons[i.key]} alt="" aria-hidden="true" width={40} height={40} loading="lazy" />
               <span>{i.label}</span>
             </li>
           ))}
