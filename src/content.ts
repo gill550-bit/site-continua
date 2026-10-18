@@ -9,6 +9,19 @@
 export const WHATSAPP_NUMERO = "[WHATSAPP_NUMERO]"; // ex.: 5531999999999
 export const EMAIL_CONTATO = "[EMAIL_CONTATO]";
 export const INSTAGRAM_USUARIO = "continua.manutencao"; // usuário sem @; liga o botão "Chamar no Direct" e o rodapé
+// Redes sociais do rodapé (ícones com link, nova aba). Só estas duas.
+export const REDES_SOCIAIS = [
+  {
+    key: "instagram",
+    label: "Instagram da CONTÍNUA",
+    url: "https://www.instagram.com/continua.manutencao/",
+  },
+  {
+    key: "linkedin",
+    label: "LinkedIn da CONTÍNUA",
+    url: "https://www.linkedin.com/company/145312772",
+  },
+] as const;
 export const DOMINIO = "[DOMINIO]"; // ex.: https://www.continua.com.br (liga canonical/og:url)
 export const CNPJ = ""; // só aparece no rodapé se preenchido
 export const WEBHOOK_LEADS = ""; // URL do CRM (POST JSON). Vazio = formulário não envia

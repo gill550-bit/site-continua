@@ -1,8 +1,15 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X, MapPin } from "lucide-react";
+import { ArrowUpRight, Instagram, Linkedin, Menu, X, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CNPJ, content, INSTAGRAM_USUARIO, getInstagramUrl, isPlaceholder } from "@/content";
+import {
+  CNPJ,
+  content,
+  INSTAGRAM_USUARIO,
+  REDES_SOCIAIS,
+  getInstagramUrl,
+  isPlaceholder,
+} from "@/content";
 import { SafetyNotice } from "@/components/sections";
 import { DirectButton } from "@/components/direct";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -116,6 +123,19 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 {content.region}
               </span>
             </div>
+            <ul className="footer-social">
+              {REDES_SOCIAIS.map((r) => (
+                <li key={r.key}>
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={r.label}>
+                    {r.key === "instagram" ? (
+                      <Instagram size={24} aria-hidden="true" />
+                    ) : (
+                      <Linkedin size={24} aria-hidden="true" />
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <nav className="footer-mini" aria-label={content.ui.footerNav}>
               {content.footerLinks.map((item) => (
                 <Link key={item.to} to={item.to} activeProps={{ className: "is-active" }}>

@@ -524,6 +524,9 @@ textarea.control { min-height: 110px; resize: vertical; }
 @media (max-width: 900px) { .report-meta { grid-template-columns: repeat(2, 1fr); } .report-sign { grid-template-columns: 1fr; gap: 20px; } }
 @media (max-width: 600px) { .report { padding: 18px; } .report-table .rtable tr { padding: 12px 14px; } }
 .footer-contact-col .footer-contact { display: grid; gap: 10px; margin-bottom: 20px; font-size: 14px; }
+.footer-social { list-style: none; margin: -8px 0 20px -6px; padding: 0; display: flex; gap: 4px; }
+.footer-social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: #fff; transition: color 150ms, background-color 150ms; }
+.footer-social a:hover { color: var(--brand-light); background: rgba(255, 255, 255, 0.08); }
 .footer-place { display: inline-flex; align-items: center; gap: 8px; }
 .footer-mini { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .footer-mini a { font-size: 13px; }
