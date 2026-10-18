@@ -2,45 +2,57 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, CircleCheck } from "lucide-react";
 import { content, organizationJsonLd, pageHead } from "@/content";
 import { DirectButton } from "@/components/direct";
-import {
-  CheckupButton,
-  CtaFinal,
-  Icon,
-  Section,
-  SectionHead,
-  StepList,
-} from "@/components/sections";
-import { ProvaMock } from "@/components/mockups";
+import { CtaFinal, Section, SectionHead } from "@/components/sections";
 import { FaqList } from "@/components/faq-list";
+import { HealthCard } from "@/components/health-card";
+import { SuppliersBlock } from "@/components/suppliers-block";
+import { ServicesVisual } from "@/components/services-visual";
+import { TrustBanner } from "@/components/trust-banner";
+import { Timeline } from "@/components/timeline";
+import { ImpactPanel } from "@/components/impact-panel";
+import { InstagramFeed } from "@/components/instagram-feed";
+import { ProvaMock } from "@/components/mockups";
 import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
 import hero1536 from "@/assets/condominio-1536.webp";
-import iconPintura from "@/assets/icons/pintura.svg";
-import iconEletrica from "@/assets/icons/eletrica.svg";
-import iconHidraulica from "@/assets/icons/hidraulica.svg";
-import iconGesso from "@/assets/icons/gesso-acabamentos.svg";
-import iconCivil from "@/assets/icons/civil-alvenaria.svg";
-import iconDemais from "@/assets/icons/demais-servicos.svg";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("/", [organizationJsonLd()]),
   component: Index,
 });
 
-const servicoIcons: Record<string, string> = {
-  pintura: iconPintura,
-  eletrica: iconEletrica,
-  hidraulica: iconHidraulica,
-  "gesso-acabamentos": iconGesso,
-  "civil-alvenaria": iconCivil,
-  "demais-servicos": iconDemais,
-};
-
 function Index() {
   const h = content.home;
+
+  const trustItems = [
+    {
+      icon: "search" as const,
+      title: "Check-up feito por técnico especializado",
+      text: h.unico.cards[0].text,
+    },
+    {
+      icon: "cpu" as const,
+      title: "Engenharia por trás de cada intervenção",
+      text: h.unico.cards[1].text,
+    },
+    {
+      icon: "files" as const,
+      title: "Relatório em até 5 dias",
+      text: h.unico.cards[2].text,
+    },
+  ];
+
+  const suppliersItems = h.unico.cards.map((c) => ({
+    icon: c.icon as "headset" | "siren" | "files",
+    title: c.title,
+    text: c.text,
+  }));
+
+  const impactMetrics = content.calculadora.painelLabels;
+
   return (
     <>
-      {/* 1. Capa */}
+      {/* 1. HERO COM CARTÃO FLUTUANTE */}
       <section className="home-hero">
         <img
           className="hero-image"
@@ -81,71 +93,44 @@ function Index() {
             {h.micro}
           </p>
         </div>
+        <HealthCard />
         <div className="hero-photo-caption">{h.photoLabel}</div>
       </section>
 
-      <div className="credibility">
-        <ul>
-          {h.credibility.map((t) => (
-            <li key={t}>
-              <CircleCheck size={18} aria-hidden="true" />
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* 2. Um responsável. Um histórico. Um contato. */}
-      <Section tone="dark">
+      {/* 2. MENOS FORNECEDORES + SINTOMA X CAUSA */}
+      <Section>
         <SectionHead title={h.unico.title} />
-        <ul className="card-grid cols-3">
-          {h.unico.cards.map((c) => (
-            <li key={c.title} className="info-card">
-              <span className="info-icon">
-                <Icon name={c.icon} />
-              </span>
-              <h3>{c.title}</h3>
-              <p>{c.text}</p>
-            </li>
-          ))}
-        </ul>
+        <SuppliersBlock items={suppliersItems} />
       </Section>
 
-      {/* 3. O que cuidamos */}
-      <Section>
+      {/* 3. O QUE CUIDAMOS - COM FOTOS */}
+      <Section tone="alt">
         <SectionHead title={h.cuidamos.title} />
-        <ul className="service-grid">
-          {h.cuidamos.itens.map((i) => (
-            <li key={i.key} className="service-card">
-              <img
-                src={servicoIcons[i.key]}
-                alt=""
-                aria-hidden="true"
-                width={40}
-                height={40}
-                loading="lazy"
-              />
-              <span>{i.label}</span>
-            </li>
-          ))}
-        </ul>
+        <ServicesVisual items={h.cuidamos.itens} />
       </Section>
 
-      {/* 4. Como funciona */}
-      <Section tone="alt" id="como-funciona">
+      {/* 4. FAIXA DE CONFIANÇA (TÉCNICO + 3 ITEMS) */}
+      <TrustBanner items={trustItems} />
+
+      {/* 5. COMO FUNCIONA - TIMELINE */}
+      <Section id="como-funciona">
         <SectionHead title={h.steps.title} />
-        <StepList items={h.steps.items} />
+        <Timeline items={h.steps.items} />
       </Section>
 
-      {/* 5. Prova mensal */}
-      <Section>
+      {/* 6. PROVA MENSAL - PAINEL ANIMADO */}
+      <Section tone="alt">
         <SectionHead title={h.prova.title} text={h.prova.subtitle} />
-        <div className="home-mock">
-          <ProvaMock compact />
-        </div>
+        <ImpactPanel metrics={impactMetrics} />
       </Section>
 
-      {/* 6. Perguntas frequentes + fechamento */}
+      {/* 7. ACOMPANHE NO INSTAGRAM */}
+      <Section>
+        <SectionHead title="Acompanhe no Instagram" />
+        <InstagramFeed />
+      </Section>
+
+      {/* 8. PERGUNTAS FREQUENTES + FECHAMENTO */}
       <Section tone="alt">
         <SectionHead title={h.faqTitle} />
         <FaqList items={content.faq.slice(0, 3)} />

@@ -1,0 +1,38 @@
+import { Icon, type IconKey } from "@/components/sections";
+import sintomaCausa from "@/assets/sintoma-x-causa-1080x1350.webp";
+
+interface SupplierItem {
+  icon: IconKey;
+  title: string;
+  text: string;
+}
+
+export function SuppliersBlock({ items }: { items: readonly SupplierItem[] }) {
+  return (
+    <div className="suppliers-grid">
+      <div className="suppliers-cards">
+        {items.map((item, idx) => (
+          <div key={idx} className="supplier-card">
+            <span className="supplier-number">{String(idx + 1).padStart(2, "0")}</span>
+            <span className="supplier-icon">
+              <Icon name={item.icon} size={32} />
+            </span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="suppliers-image">
+        <img
+          src={sintomaCausa}
+          alt="Sintoma vs. Causa"
+          width={400}
+          height={530}
+          loading="lazy"
+          className="cause-image"
+        />
+      </div>
+    </div>
+  );
+}
