@@ -1,4 +1,5 @@
-import { Icon, type IconKey } from "@/components/sections";
+import { Icon } from "@/components/sections";
+import type { IconKey } from "@/content";
 import sintomaCausa from "@/assets/sintoma-x-causa-1080x1350.webp";
 
 interface SupplierItem {

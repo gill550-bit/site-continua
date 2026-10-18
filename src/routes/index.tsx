@@ -28,17 +28,17 @@ function Index() {
     {
       icon: "search" as const,
       title: "Check-up feito por técnico especializado",
-      text: h.unico.cards[0].text,
+      text: h.unico.cards[0]?.text ?? "",
     },
     {
       icon: "cpu" as const,
       title: "Engenharia por trás de cada intervenção",
-      text: h.unico.cards[1].text,
+      text: h.unico.cards[1]?.text ?? "",
     },
     {
       icon: "files" as const,
       title: "Relatório em até 5 dias",
-      text: h.unico.cards[2].text,
+      text: h.unico.cards[2]?.text ?? "",
     },
   ];
 

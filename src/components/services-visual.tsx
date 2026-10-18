@@ -1,4 +1,5 @@
-import { Icon, type IconKey } from "@/components/sections";
+import { Icon } from "@/components/sections";
+import type { IconKey } from "@/content";
 import servicoEletrica from "@/assets/servico-eletrica-960x720.webp";
 import servicoHidraulica from "@/assets/servico-hidraulica-960x720.webp";
 import servicoPintura from "@/assets/servico-pintura-960x720.webp";
@@ -7,7 +8,7 @@ import servicoCivil from "@/assets/servico-civil-960x720.webp";
 interface Service {
   key: string;
   label: string;
-  icon: IconKey;
+  icon?: IconKey;
   image?: string;
 }
 

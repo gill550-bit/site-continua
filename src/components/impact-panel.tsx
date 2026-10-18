@@ -6,7 +6,7 @@ import { TrendingUp } from "lucide-react";
 interface ImpactMetric {
   label: string;
   valor: string;
-  delta?: string;
+  delta?: string | undefined;
   status?: string;
 }
 
@@ -18,7 +18,7 @@ export function ImpactPanel({ metrics }: { metrics: readonly ImpactMetric[] }) {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
+        if (entry?.isIntersecting && !isVisible) {
           setIsVisible(true);
         }
       },
