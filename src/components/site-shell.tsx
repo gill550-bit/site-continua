@@ -2,14 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Instagram, Linkedin, Menu, X, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  CNPJ,
-  content,
-  INSTAGRAM_USUARIO,
-  REDES_SOCIAIS,
-  getInstagramUrl,
-  isPlaceholder,
-} from "@/content";
+import { CNPJ, content, REDES_SOCIAIS } from "@/content";
 import { SafetyNotice } from "@/components/sections";
 import { DirectButton } from "@/components/direct";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -25,27 +18,9 @@ export function Brand({ branco = false }: { branco?: boolean }) {
   );
 }
 
-/** Linha de contato no rodapé: link real se configurado, texto visível do placeholder se não. */
-function ContactLine({
-  label,
-  value,
-  href,
-}: {
-  label: string;
-  value: string;
-  href: string | null;
-}) {
-  return (
-    <span>
-      {label}: {href && !isPlaceholder(value) ? <a href={href}>{value}</a> : value}
-    </span>
-  );
-}
-
 export function SiteShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const closeMenu = () => setMenu(false);
-  const igUrl = getInstagramUrl();
   const year = new Date().getFullYear();
 
   return (
@@ -113,11 +88,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <div className="footer-contact-col">
             <h2>{content.ui.footerContact}</h2>
             <div className="footer-contact">
-              <ContactLine
-                label={content.ui.contactInstagram}
-                value={INSTAGRAM_USUARIO}
-                href={igUrl}
-              />
               <span className="footer-place">
                 <MapPin size={16} aria-hidden="true" />
                 {content.region}
