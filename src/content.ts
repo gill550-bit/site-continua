@@ -956,13 +956,18 @@ export const content = {
     compromisso:
       "Nosso compromisso é que o seu imóvel funcione hoje e continue funcionando amanhã.",
     socios: [
-      { nome: "Gilliard Soares", formacao: "Diretor de Novos Negócios" },
-      { nome: "Gustavo Laube", formacao: "Diretor de Operações" },
+      // linkedin: preencher só quando houver a URL (sem URL, o link não aparece).
+      {
+        nome: "Gilliard Soares",
+        iniciais: "GS",
+        formacao: "Diretor de Novos Negócios",
+        linkedin: "",
+      },
+      { nome: "Gustavo Laube", iniciais: "GL", formacao: "Diretor de Operações", linkedin: "" },
     ],
     sociosTitle: "Os sócios",
-    fotoPlaceholder: "[FOTO REAL]",
-    megawatt:
-      "Gilliard traz a experiência de anos à frente da Megawatt Elétrica, em obras e manutenção elétrica de médio e grande porte.",
+    bioGilliard:
+      "Gilliard traz anos de experiência em obras e manutenção elétrica de médio e grande porte.",
     missaoTitle: "Missão",
     missao:
       "Manter o imóvel do cliente funcionando, com prevenção, organização e prova mensal de resultado, para que ele gaste menos tempo e dinheiro com surpresas.",
@@ -1155,11 +1160,13 @@ export const content = {
   nav: [
     { label: "Como funciona", to: "/como-funciona" },
     { label: "Soluções", to: "/planos" },
+    { label: "Quem somos", to: "/quem-somos" },
     { label: "Perguntas", to: "/perguntas-frequentes" },
   ] as const,
   footerLinks: [
     { label: "Como funciona", to: "/como-funciona" },
     { label: "Soluções", to: "/planos" },
+    { label: "Quem somos", to: "/quem-somos" },
     { label: "Perguntas", to: "/perguntas-frequentes" },
     { label: "Privacidade", to: "/privacidade" },
   ] as const,

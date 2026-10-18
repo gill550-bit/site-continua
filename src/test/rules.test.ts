@@ -32,8 +32,8 @@ describe("o que não prometer (briefing, seção 12)", () => {
     expect(texto).not.toMatch(regex);
   });
 
-  it("a Megawatt só aparece como experiência do sócio (uma menção)", () => {
-    expect(texto.match(/megawatt/g)?.length ?? 0).toBe(1);
+  it("nenhuma outra empresa dos sócios (Megawatt) é citada no site", () => {
+    expect(texto).not.toMatch(/megawatt/);
   });
 
   it("o aviso de que o check-up não é laudo existe", () => {

@@ -7,7 +7,10 @@ export function HealthCard() {
     { system: "Pintura", status: "Prioritário" as const },
   ];
 
-  const statusColors: Record<"Regular" | "Atenção" | "Prioritário", { bg: string; text: string; icon: string }> = {
+  const statusColors: Record<
+    "Regular" | "Atenção" | "Prioritário",
+    { bg: string; text: string; icon: string }
+  > = {
     Regular: { bg: "bg-emerald-100", text: "text-emerald-700", icon: "✓" },
     Atenção: { bg: "bg-yellow-100", text: "text-yellow-700", icon: "!" },
     Prioritário: {

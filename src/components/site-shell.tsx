@@ -74,7 +74,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {menu && (
           <nav id="menu-mobile" className="mobile-nav" aria-label={content.ui.nav}>
             {content.nav.map((item) => (
-              <Link key={item.to} to={item.to} onClick={closeMenu}>
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={closeMenu}
+                activeProps={{ className: "is-active" }}
+              >
                 {item.label}
                 <ArrowUpRight size={16} />
               </Link>
@@ -113,7 +118,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </div>
             <nav className="footer-mini" aria-label={content.ui.footerNav}>
               {content.footerLinks.map((item) => (
-                <Link key={item.to} to={item.to}>
+                <Link key={item.to} to={item.to} activeProps={{ className: "is-active" }}>
                   {item.label}
                 </Link>
               ))}

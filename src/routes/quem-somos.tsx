@@ -1,4 +1,3 @@
-import fotoGilliard from "@/assets/socio-gilliard.webp";
 import { createFileRoute } from "@tanstack/react-router";
 import { content, MOSTRAR_VALORES, pageHead } from "@/content";
 import { CardGrid, CtaFinal, PageHeader, Section, SectionHead } from "@/components/sections";
@@ -25,28 +24,27 @@ function Page() {
         <ul className="card-grid cols-2">
           {q.socios.map((s) => (
             <li key={s.nome} className="note-card partner">
-              {s.nome === "Gilliard Soares" ? (
-                <img
-                  className="partner-photo partner-photo-img"
-                  src={fotoGilliard}
-                  alt={`Foto de ${s.nome}`}
-                  width={400}
-                  height={400}
-                  loading="lazy"
-                />
-              ) : (
-                <div className="partner-photo" role="img" aria-label={`Foto de ${s.nome}`}>
-                  {q.fotoPlaceholder}
-                </div>
-              )}
+              <div className="partner-photo" aria-hidden="true">
+                {s.iniciais}
+              </div>
               <div>
                 <h3>{s.nome}</h3>
                 <p className="role">{s.formacao}</p>
+                {s.linkedin && (
+                  <a
+                    className="partner-link"
+                    href={s.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn
+                  </a>
+                )}
               </div>
             </li>
           ))}
         </ul>
-        <p className="prose-note">{q.megawatt}</p>
+        <p className="prose-note">{q.bioGilliard}</p>
         <p className="prose-note">
           <strong>{q.compromisso}</strong>
         </p>
