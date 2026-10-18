@@ -64,7 +64,7 @@ describe("chaves de configuração (padrão seguro)", () => {
   });
   it("os valores existem no conteúdo, prontos para ativar", () => {
     expect(content.quemSomos.valores).toHaveLength(6);
-    expect(content.quemSomos.valores.at(-1)?.texto).toBe("Hoje funciona. Amanhã também.");
+    expect(content.quemSomos.valores.at(-1)?.texto).toBe("Seu imóvel em dia. Todos os dias.");
   });
   it("missão e visão são os textos definidos pelo fundador", () => {
     expect(content.quemSomos.missao).toMatch(/^Manter o imóvel do cliente funcionando/);

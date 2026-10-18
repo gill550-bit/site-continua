@@ -90,7 +90,7 @@ export const anchorRows = [
 
 export const content = {
   brand: "CONTÍNUA",
-  slogan: "Hoje funciona. Amanhã também.",
+  slogan: "Seu imóvel em dia. Todos os dias.",
   region: "Belo Horizonte e região · MG",
   regionLabel: "ONDE ATENDEMOS",
   service: "Manutenção predial por assinatura",
@@ -98,7 +98,7 @@ export const content = {
 
   // ── Home ───────────────────────────────────────────────────────────────────
   home: {
-    slogan: "Hoje funciona. Amanhã também.",
+    slogan: "Seu imóvel em dia. Todos os dias.",
     headingLines: [
       "Manutenção predial",
       "por assinatura para",
@@ -996,7 +996,7 @@ export const content = {
       { nome: "Prova", texto: "Todo mês, em números." },
       { nome: "Prevenção", texto: "Agir antes de quebrar." },
       { nome: "Segurança", texto: "Pessoas em primeiro lugar." },
-      { nome: "Continuidade", texto: "Hoje funciona. Amanhã também." },
+      { nome: "Continuidade", texto: "Seu imóvel em dia. Todos os dias." },
     ],
     valoresTitle: "Valores",
     regiaoLabel: "Região atendida",
@@ -1154,7 +1154,7 @@ export const content = {
     contactNumber: "WhatsApp",
     contactEmail: "E-mail",
     footerLinks: "EXPLORE",
-    copyright: "CONTÍNUA · Hoje funciona. Amanhã também.",
+    copyright: "CONTÍNUA · Seu imóvel em dia. Todos os dias.",
     whatsapp: "Falar no WhatsApp",
     skip: "Pular para o conteúdo",
     cookies: {
