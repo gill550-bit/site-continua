@@ -75,9 +75,6 @@ function Page() {
           </ul>
         </Section>
       )}
-      <Section>
-        <SectionHead title={q.regiaoTitle} text={q.regiao} />
-      </Section>
       <CtaFinal />
     </>
   );

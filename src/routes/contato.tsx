@@ -18,10 +18,6 @@ function Page() {
           <div className="contact-cta">
             <DirectButton />
           </div>
-          <div className="contact-region">
-            <p className="region-label">Região atendida</p>
-            <p>{content.region}</p>
-          </div>
         </div>
       </Section>
     </>

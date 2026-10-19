@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Instagram, Linkedin, Menu, X, MapPin } from "lucide-react";
+import { ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CNPJ, content, REDES_SOCIAIS } from "@/content";
 import { SafetyNotice } from "@/components/sections";
@@ -87,12 +87,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
           <div className="footer-contact-col">
             <h2>{content.ui.footerContact}</h2>
-            <div className="footer-contact">
-              <span className="footer-place">
-                <MapPin size={16} aria-hidden="true" />
-                {content.region}
-              </span>
-            </div>
             <ul className="footer-social">
               {REDES_SOCIAIS.map((r) => (
                 <li key={r.key}>

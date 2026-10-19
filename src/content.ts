@@ -91,24 +91,16 @@ export const anchorRows = [
 export const content = {
   brand: "CONTÍNUA",
   slogan: "Seu imóvel em dia. Todos os dias.",
-  region: "Belo Horizonte e região · MG",
-  regionLabel: "ONDE ATENDEMOS",
   service: "Manutenção predial por assinatura",
   ctaTo: "/contato",
 
   // ── Home ───────────────────────────────────────────────────────────────────
   home: {
     slogan: "Seu imóvel em dia. Todos os dias.",
-    headingLines: [
-      "Manutenção predial",
-      "por assinatura para",
-      "condomínios e",
-      "empresas em",
-      "Belo Horizonte",
-    ],
-    title: "Manutenção predial por assinatura em BH | CONTÍNUA",
+    headingLines: ["Manutenção predial", "por assinatura para", "condomínios e", "empresas"],
+    title: "Manutenção predial por assinatura | CONTÍNUA",
     description:
-      "Manutenção predial por assinatura em Belo Horizonte: check-up mensal, técnico especializado e relatório do imóvel. Fale com a CONTÍNUA no Direct.",
+      "Manutenção predial por assinatura: check-up mensal, técnico especializado e relatório do imóvel. Fale com a CONTÍNUA no Direct.",
     subtitle:
       "Check-up mensal feito por técnico especializado, um canal único de contato e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
     primary: "Chamar no Direct",
@@ -117,9 +109,8 @@ export const content = {
     verComoFunciona: "Ver como funciona",
     audienceLabel: "PARA O SEU IMÓVEL",
     audienceTitle: "Cada imóvel tem uma rotina.\nO cuidado precisa acompanhar.",
-    photoAlt: "Imagem ilustrativa de edifícios residenciais com jardins em Belo Horizonte",
+    photoAlt: "Imagem ilustrativa de edifícios residenciais com jardins",
     photoLabel: "Cuidado contínuo. Do prédio à rotina.",
-    photoRegion: "BELO HORIZONTE E REGIÃO",
     condoText: "Para síndicos e administradoras de condomínios.",
     businessText: "Para empresas de todos os portes.",
     explore: "Conhecer",
@@ -345,13 +336,13 @@ export const content = {
     "/condominios": {
       title: "Condomínios | CONTÍNUA",
       description:
-        "Manutenção para condomínios em BH, com prestação de contas todo mês. Check-up, relatório e Painel de Impacto para síndicos e administradoras.",
+        "Manutenção para condomínios, com prestação de contas todo mês. Check-up, relatório e Painel de Impacto para síndicos e administradoras.",
       text: "",
     },
     "/empresas": {
       title: "Empresas | CONTÍNUA",
       description:
-        "Manutenção predial para empresas que não podem parar: clínicas, academias, escolas e escritórios em Belo Horizonte e região.",
+        "Manutenção predial para empresas que não podem parar: clínicas, academias, escolas e escritórios.",
       text: "",
     },
     "/como-funciona": {
@@ -381,7 +372,7 @@ export const content = {
     "/quem-somos": {
       title: "Quem somos | CONTÍNUA",
       description:
-        "Conheça a CONTÍNUA e quem está por trás: cuidamos do seu imóvel para que ele não vire problema, em Belo Horizonte e região.",
+        "Conheça a CONTÍNUA e quem está por trás: cuidamos do seu imóvel para que ele não vire problema.",
       text: "",
     },
     "/perguntas-frequentes": {
@@ -405,7 +396,7 @@ export const content = {
 
   // ── Condomínios ───────────────────────────────────────────────────────────
   condominios: {
-    h1: "Manutenção para condomínios em BH, com prestação de contas todo mês.",
+    h1: "Manutenção para condomínios, com prestação de contas todo mês.",
     blocosTitle: "Como a CONTÍNUA ajuda o seu condomínio",
     lead: "Para síndicos, conselhos e administradoras que querem previsibilidade, registro de tudo e menos cobrança dos moradores.",
     dores: {
@@ -868,7 +859,7 @@ export const content = {
     },
     ancora: {
       title: "Quanto custa comprar separado",
-      nota: "Faixas de referência de mercado em BH, sujeitas a variação.",
+      nota: "Faixas de referência de mercado, sujeitas a variação.",
       premissa: "*Premissa: 10 chamados por mês, 2 urgências e 1 a 2 horas de engenheiro.",
       mensagem: "Mesmo dinheiro, outro nível.",
       texto:
@@ -986,9 +977,7 @@ export const content = {
       "Manter o imóvel do cliente funcionando, com prevenção, organização e prova mensal de resultado, para que ele gaste menos tempo e dinheiro com surpresas.",
     visaoTitle: "Visão",
     visao:
-      "Ser a referência em manutenção predial por assinatura em Minas Gerais, reconhecida por mostrar com números o impacto que entrega a cada cliente.",
-    regiaoTitle: "Onde atendemos",
-    regiao: "Belo Horizonte e região metropolitana, em Minas Gerais.",
+      "Ser a referência em manutenção predial por assinatura, reconhecida por mostrar com números o impacto que entrega a cada cliente.",
     // Inativo no site enquanto MOSTRAR_VALORES = false. Também serve de guia de tom.
     valores: [
       { nome: "Transparência", texto: "Nada sem a sua aprovação." },
@@ -999,7 +988,6 @@ export const content = {
       { nome: "Continuidade", texto: "Seu imóvel em dia. Todos os dias." },
     ],
     valoresTitle: "Valores",
-    regiaoLabel: "Região atendida",
   },
 
   // ── FAQ ───────────────────────────────────────────────────────────────────
@@ -1084,7 +1072,7 @@ export const content = {
         "Você recebe o Relatório de Saúde em até 5 dias.",
       ],
     },
-    laterais: { whatsapp: "WhatsApp", email: "E-mail", regiao: "Região atendida" },
+    laterais: { whatsapp: "WhatsApp", email: "E-mail" },
   },
 
   // ── Privacidade (texto-base LGPD) ─────────────────────────────────────────
@@ -1275,10 +1263,6 @@ export function organizationJsonLd() {
     slogan: content.slogan,
     description: content.home.description,
     ...(url ? { url } : {}),
-    areaServed: {
-      "@type": "City",
-      name: "Belo Horizonte, MG",
-    },
     ...(instagramUrl ? { sameAs: [instagramUrl] } : {}),
   };
 }

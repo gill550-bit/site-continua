@@ -69,7 +69,7 @@ describe("chaves de configuração (padrão seguro)", () => {
   it("missão e visão são os textos definidos pelo fundador", () => {
     expect(content.quemSomos.missao).toMatch(/^Manter o imóvel do cliente funcionando/);
     expect(content.quemSomos.visao).toMatch(
-      /^Ser a referência em manutenção predial por assinatura em Minas Gerais/,
+      /^Ser a referência em manutenção predial por assinatura, reconhecida/,
     );
   });
 });
@@ -91,7 +91,7 @@ describe("metadados e dados estruturados", () => {
   it("JSON-LD não inventa avaliações, telefone ou endereço", () => {
     const org = JSON.stringify(organizationJsonLd());
     expect(org).not.toMatch(/aggregateRating|telephone|address|openingHours/);
-    expect(org).toContain("Belo Horizonte");
+    expect(org).not.toMatch(/areaServed|Belo Horizonte/);
   });
   it("FAQPage cobre todas as perguntas", () => {
     expect(faqJsonLd().mainEntity).toHaveLength(content.faq.length);
