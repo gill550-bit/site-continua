@@ -37,26 +37,6 @@ export function PainelMock() {
   );
 }
 
-/** Prova mensal da Home: 3 indicadores, só valores, e a legenda do exemplo. */
-export function ProvaMock({ compact }: { compact?: boolean } = {}) {
-  const p = content.home.prova;
-  const indicadores = compact ? p.indicadores.slice(0, 3) : p.indicadores;
-  return (
-    <figure className="mock mock-prova" aria-label={p.title}>
-      <ul className="kpi-grid">
-        {indicadores.map((k) => (
-          <li key={k.label} className="kpi">
-            <span className="kpi-label">{k.label}</span>
-            <span className="kpi-value">{k.valor}</span>
-            {k.nota && <span className="kpi-foot">({k.nota})</span>}
-          </li>
-        ))}
-      </ul>
-      <figcaption>{content.seal}</figcaption>
-    </figure>
-  );
-}
-
 /** Relatório de Check-up: modelo ilustrativo. Status = texto + ícone + cor (nunca só cor). */
 export function RelatorioMock() {
   const r = content.checkup.relatorioExemplo;

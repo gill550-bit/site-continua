@@ -4,14 +4,12 @@ import { content, organizationJsonLd, pageHead } from "@/content";
 import { DirectButton } from "@/components/direct";
 import { CtaFinal, Section, SectionHead } from "@/components/sections";
 import { FaqList } from "@/components/faq-list";
-import { HealthCard } from "@/components/health-card";
 import { SuppliersBlock } from "@/components/suppliers-block";
 import { ServicesVisual } from "@/components/services-visual";
 import { TrustBanner } from "@/components/trust-banner";
 import { Timeline } from "@/components/timeline";
-import { ImpactPanel } from "@/components/impact-panel";
+import { HealthReport } from "@/components/health-report";
 import { InstagramFeed } from "@/components/instagram-feed";
-import { ProvaMock } from "@/components/mockups";
 import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
 import hero1536 from "@/assets/condominio-1536.webp";
@@ -46,12 +44,6 @@ function Index() {
     icon: c.icon as "headset" | "siren" | "files",
     title: c.title,
     text: c.text,
-  }));
-
-  const impactMetrics = h.prova.indicadores.map((i) => ({
-    label: i.label,
-    valor: i.valor,
-    delta: i.nota || undefined,
   }));
 
   return (
@@ -97,7 +89,6 @@ function Index() {
             {h.micro}
           </p>
         </div>
-        <HealthCard />
         <div className="hero-photo-caption">{h.photoLabel}</div>
       </section>
 
@@ -122,10 +113,10 @@ function Index() {
         <Timeline items={h.steps.items} />
       </Section>
 
-      {/* 6. PROVA MENSAL - PAINEL ANIMADO */}
+      {/* 6. PROVA MENSAL - RELATÓRIO DE SAÚDE */}
       <Section tone="alt">
         <SectionHead title={h.prova.title} text={h.prova.subtitle} />
-        <ImpactPanel metrics={impactMetrics} />
+        <HealthReport r={h.prova.relatorio} />
       </Section>
 
       {/* 7. ACOMPANHE NO INSTAGRAM */}
