@@ -599,7 +599,7 @@ export const content = {
           key: "empresa",
           title: "Empresa",
           text: "Manutenção só quando quebra e operação parada por uma falha que dava para evitar.",
-          alt: "Técnico de camisa verde-escura troca uma peça do forro na recepção vazia de uma clínica, enquanto uma profissional passa ao fundo.",
+          alt: "Dois técnicos de capacete branco vistoriam um quadro elétrico industrial ao lado de câmaras frigoríficas, acompanhados por um gerente com prancheta.",
           message:
             "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para a minha empresa.",
         },
