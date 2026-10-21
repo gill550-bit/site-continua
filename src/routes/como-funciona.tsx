@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { content, pageHead } from "@/content";
 import { ParaQuemE } from "@/components/para-quem-e";
+import { PrioridadesCards } from "@/components/prioridades-cards";
+import { ForaEscopo } from "@/components/fora-escopo";
 import { RotinaCiclo } from "@/components/rotina-ciclo";
 import { PassaporteFicha } from "@/components/passaporte-ficha";
 import heroFallback from "@/assets/condominio-1024.webp";
@@ -94,38 +96,26 @@ function Page() {
       </Section>
       <Section className="cf-sec cf-white cf-from-gray">
         <SectionHead title={c.prioridadesTitle} />
-        <div className="table-wrap">
-          <table className="rtable">
-            <thead>
-              <tr>
-                {c.prioridadesCols.map((h) => (
-                  <th key={h} scope="col">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {c.prioridades.map((r) => (
-                <tr key={r.nivel}>
-                  <td data-label={c.prioridadesCols[0]}>
-                    <strong>
-                      {r.nivel} · {r.nome}
-                    </strong>
-                  </td>
-                  <td data-label={c.prioridadesCols[1]}>{r.quando}</td>
-                  <td data-label={c.prioridadesCols[2]}>{r.ex}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PrioridadesCards />
         <p className="prose-note">{c.prioridadesNota}</p>
       </Section>
-      <Section tone="alt" className="cf-sec cf-from-white">
-        <SectionHead title={c.foraEscopo.title} text={c.foraEscopo.text} />
+      <Section tone="alt" className="cf-sec cf-from-white cf-compact">
+        <ForaEscopo />
       </Section>
       <div className="cf-cta">
+        <img
+          className="cf-cta-img"
+          src={heroFallback}
+          srcSet={`${hero640} 640w, ${heroFallback} 1024w, ${hero1536} 1536w`}
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          width={1536}
+          height={1024}
+          loading="lazy"
+        />
+        <div className="cf-cta-shade" />
+        <img className="cf-cta-mark" src={simbolo} alt="" aria-hidden="true" />
         <CtaFinal />
       </div>
     </div>
