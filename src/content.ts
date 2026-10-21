@@ -280,6 +280,36 @@ export const content = {
         ],
       },
     },
+    paraQuem: {
+      title: "Para quem é",
+      lead: "Veja onde você se encaixa.",
+      itens: [
+        {
+          key: "condominio",
+          title: "Condomínio",
+          text: "Prestador que some, gasto sem previsibilidade e a memória do prédio que vai embora quando o síndico muda.",
+          alt: "Técnico de camisa verde-escura anota em uma prancheta na casa de bombas de um condomínio, acompanhado pelo síndico.",
+          message:
+            "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para o meu condomínio.",
+        },
+        {
+          key: "administradora",
+          title: "Administradora",
+          text: "Muitos prédios e prestadores, sem padrão e sem prova do serviço para mostrar ao síndico.",
+          alt: "Gerente de contratos analisa um relatório impresso com fotos de imóveis, em uma mesa de escritório com pastas organizadas.",
+          message:
+            "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para os prédios da minha administradora.",
+        },
+        {
+          key: "empresa",
+          title: "Empresa",
+          text: "Manutenção só quando quebra e operação parada por uma falha que dava para evitar.",
+          alt: "Dois técnicos de capacete branco vistoriam um quadro elétrico industrial ao lado de câmaras frigoríficas, acompanhados por um gerente com prancheta.",
+          message:
+            "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para a minha empresa.",
+        },
+      ],
+    },
     cuidamos: {
       title: "O que cuidamos",
       itens: [
@@ -575,36 +605,6 @@ export const content = {
   comoFunciona: {
     h1: "Como funciona: do check-up à rotina mensal.",
     lead: "Você vê o diagnóstico antes de decidir. Só depois escolhe o plano.",
-    paraQuem: {
-      title: "Para quem é",
-      lead: "Veja onde você se encaixa.",
-      itens: [
-        {
-          key: "condominio",
-          title: "Condomínio",
-          text: "Prestador que some, gasto sem previsibilidade e a memória do prédio que vai embora quando o síndico muda.",
-          alt: "Técnico de camisa verde-escura anota em uma prancheta na casa de bombas de um condomínio, acompanhado pelo síndico.",
-          message:
-            "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para o meu condomínio.",
-        },
-        {
-          key: "administradora",
-          title: "Administradora",
-          text: "Muitos prédios e prestadores, sem padrão e sem prova do serviço para mostrar ao síndico.",
-          alt: "Gerente de contratos analisa um relatório impresso com fotos de imóveis, em uma mesa de escritório com pastas organizadas.",
-          message:
-            "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para os prédios da minha administradora.",
-        },
-        {
-          key: "empresa",
-          title: "Empresa",
-          text: "Manutenção só quando quebra e operação parada por uma falha que dava para evitar.",
-          alt: "Dois técnicos de capacete branco vistoriam um quadro elétrico industrial ao lado de câmaras frigoríficas, acompanhados por um gerente com prancheta.",
-          message:
-            "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para a minha empresa.",
-        },
-      ],
-    },
     rotinaTitle: "Rotina mensal",
     rotina: [
       {

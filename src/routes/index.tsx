@@ -4,6 +4,7 @@ import { content, organizationJsonLd, pageHead } from "@/content";
 import { DirectButton } from "@/components/direct";
 import { CtaFinal, Section, SectionHead } from "@/components/sections";
 import { FaqList } from "@/components/faq-list";
+import { ParaQuemE } from "@/components/para-quem-e";
 import { SuppliersBlock } from "@/components/suppliers-block";
 import { ServicesVisual } from "@/components/services-visual";
 import { TrustBanner } from "@/components/trust-banner";
@@ -98,8 +99,14 @@ function Index() {
         <SuppliersBlock items={suppliersItems} />
       </Section>
 
+      {/* 2b. PARA QUEM É */}
+      <Section className="cf-sec cf-white cf-who cf-from-bg">
+        <SectionHead title={h.paraQuem.title} text={h.paraQuem.lead} />
+        <ParaQuemE />
+      </Section>
+
       {/* 3. O QUE CUIDAMOS - COM FOTOS */}
-      <Section tone="alt">
+      <Section tone="alt" className="cf-curve cf-from-white">
         <SectionHead title={h.cuidamos.title} />
         <ServicesVisual items={h.cuidamos.itens} />
       </Section>

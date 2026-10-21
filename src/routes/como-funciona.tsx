@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { content, pageHead } from "@/content";
-import { ParaQuemE } from "@/components/para-quem-e";
 import { PrioridadesCards } from "@/components/prioridades-cards";
 import { ForaEscopo } from "@/components/fora-escopo";
 import { RotinaCiclo } from "@/components/rotina-ciclo";
@@ -81,20 +80,16 @@ function Page() {
         </div>
       </header>
       <Section className="cf-sec cf-white cf-from-dark">
-        <SectionHead title={c.paraQuem.title} text={c.paraQuem.lead} />
-        <ParaQuemE />
-      </Section>
-      <Section tone="dark" className="cf-sec cf-from-white">
         <SectionHead title={c.rotinaTitle} />
         <RotinaCiclo items={c.rotina} />
       </Section>
-      <Section tone="alt" className="cf-sec cf-from-dark">
+      <Section tone="dark" className="cf-sec cf-from-white">
         <div className="split">
           <SectionHead title={p.title} text={p.text} />
           <PassaporteFicha items={p.itens} />
         </div>
       </Section>
-      <Section className="cf-sec cf-white cf-from-gray">
+      <Section className="cf-sec cf-white cf-from-dark">
         <SectionHead title={c.prioridadesTitle} />
         <PrioridadesCards />
         <p className="prose-note">{c.prioridadesNota}</p>

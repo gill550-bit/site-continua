@@ -12,7 +12,7 @@ const imagens: Record<string, string> = {
 
 /** "Para quem é": três perfis, uma frase sobre o problema de cada um e um botão de WhatsApp. */
 export function ParaQuemE() {
-  const t = content.comoFunciona.paraQuem;
+  const t = content.home.paraQuem;
   return (
     <ul className="plan-grid plan-grid-new plan-grid-3">
       {t.itens.map((p) => (

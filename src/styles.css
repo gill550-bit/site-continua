@@ -1021,10 +1021,11 @@ textarea.control { min-height: 110px; resize: vertical; }
 .cf-pills li { padding: 8px 18px; border: 1px solid var(--cf-green); border-radius: 999px; font-size: 15px; font-weight: 600; color: #FFFFFF; background: rgba(11, 61, 51, 0.4); }
 
 /* Fundos e transições suaves entre seções */
-.cf-sec { position: relative; }
-.cf-sec > .section-inner { position: relative; z-index: 1; }
-.cf-sec::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 44px; clip-path: ellipse(62% 100% at 50% 0%); pointer-events: none; }
+.cf-sec, .cf-curve { --cf-white: #FFFFFF; --cf-dark: #0B3D33; --cf-gray: #E5E7E9; --cf-green: #4CAF7B; position: relative; }
+.cf-sec > .section-inner, .cf-curve > .section-inner { position: relative; z-index: 1; }
+.cf-sec::before, .cf-curve::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 44px; clip-path: ellipse(62% 100% at 50% 0%); pointer-events: none; }
 .cf-from-white::before { background: var(--cf-white); }
+.cf-from-bg::before { background: var(--background); }
 .cf-from-dark::before { background: var(--cf-dark); }
 .cf-from-gray::before { background: var(--cf-gray); }
 .cf-white { background: var(--cf-white); }
@@ -1034,13 +1035,13 @@ textarea.control { min-height: 110px; resize: vertical; }
 .cf-cta::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 44px; z-index: 1; clip-path: ellipse(62% 100% at 50% 0%); background: var(--cf-gray); pointer-events: none; }
 .cf-white .section-head h2 { font-size: clamp(30px, 1.8rem + 1vw, 44px); display: flex; align-items: center; gap: 14px; }
 .cf-white .section-head h2::before { content: ''; flex: none; width: 28px; height: 4px; border-radius: 2px; background: var(--cf-green); }
-.cf-page .section-text { font-size: 18px; }
+.cf-page .section-text, .cf-who .section-text { font-size: 18px; }
 
 /* Cartões "Para quem é" */
-.cf-page .plan-grid-3 .plan-card { background: #FFFFFF; border: 1px solid var(--cf-gray); border-top: 4px solid var(--cf-green); border-radius: 20px; box-shadow: 0 6px 22px rgba(11, 61, 51, 0.1); transition: translate 200ms ease, box-shadow 200ms ease; }
-.cf-page .plan-grid-3 .plan-card:hover { translate: 0 -4px; box-shadow: 0 14px 32px rgba(11, 61, 51, 0.18); }
-.cf-page .plan-grid-3 .plan-card-img { width: calc(100% - 24px); margin: 12px 12px 0; border-radius: 14px; }
-.cf-page .plan-grid-3 .plan-card p.plan-description { color: var(--cf-dark); }
+.plan-grid-3 .plan-card { background: #FFFFFF; border: 1px solid var(--cf-gray); border-top: 4px solid var(--cf-green); border-radius: 20px; box-shadow: 0 6px 22px rgba(11, 61, 51, 0.1); transition: translate 200ms ease, box-shadow 200ms ease; }
+.plan-grid-3 .plan-card:hover { translate: 0 -4px; box-shadow: 0 14px 32px rgba(11, 61, 51, 0.18); }
+.plan-grid-3 .plan-card-img { width: calc(100% - 24px); margin: 12px 12px 0; border-radius: 14px; }
+.plan-grid-3 .plan-card p.plan-description { color: var(--cf-dark); }
 
 @media (max-width: 640px) {
   .cf-hero { min-height: 0; }
@@ -1048,7 +1049,7 @@ textarea.control { min-height: 110px; resize: vertical; }
   .cf-hero-shade { background: linear-gradient(180deg, rgba(11, 61, 51, 0.94) 0%, rgba(11, 61, 51, 0.86) 100%); }
   .cf-back { margin-bottom: 28px; }
   .cf-hero-mark { width: 70vw; right: -14%; bottom: -12%; }
-  .cf-sec::before, .cf-cta::before { height: 28px; }
+  .cf-sec::before, .cf-curve::before, .cf-cta::before { height: 28px; }
 }
 
 /* Entrada suave ao rolar: só CSS; sem suporte ou com movimento reduzido, tudo aparece normalmente */
@@ -1063,8 +1064,8 @@ textarea.control { min-height: 110px; resize: vertical; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cf-page .plan-grid-3 .plan-card { transition: none; }
-  .cf-page .plan-grid-3 .plan-card:hover { translate: none; }
+  .plan-grid-3 .plan-card { transition: none; }
+  .plan-grid-3 .plan-card:hover { translate: none; }
 }
 .cf-page .rtable td { background: #FFFFFF; }
 .cf-page .rtable th { background: var(--cf-gray); }
@@ -1072,27 +1073,27 @@ textarea.control { min-height: 110px; resize: vertical; }
 
 /* ── Rotina mensal: linha do tempo em ciclo ───────────────────────────────── */
 .cf-cycle { position: relative; margin-top: 8px; }
-.cf-cycle-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px; font-size: 14px; font-weight: 700; color: #FFFFFF; }
+.cf-cycle-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px; font-size: 14px; font-weight: 700; color: var(--cf-dark); }
 .cf-cycle-tag svg { color: var(--cf-green); }
 .cf-cycle-list { list-style: none; margin: 0; padding: 0 30px 0 0; display: grid; gap: 32px; position: relative; }
 .cf-cycle-list::before { content: ''; position: absolute; left: 27px; top: 28px; bottom: 28px; border-left: 2px dashed var(--cf-green); opacity: 0.7; }
 .cf-cycle-list li { position: relative; display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; align-items: start; }
-.cf-cycle-num { z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--cf-green); color: var(--cf-dark); font-family: var(--font-display); font-weight: 700; font-size: 24px; box-shadow: 0 0 0 6px var(--cf-dark); }
+.cf-cycle-num { z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--cf-green); color: var(--cf-dark); font-family: var(--font-display); font-weight: 700; font-size: 24px; box-shadow: 0 0 0 6px #FFFFFF; }
 .cf-cycle-body { display: grid; gap: 6px; padding-top: 4px; }
-.cf-cycle-body svg { color: #FFFFFF; margin-bottom: 4px; }
-.cf-cycle-body h3 { margin: 0; font-size: 19px; color: #FFFFFF; }
-.cf-cycle-body p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--cf-gray); }
+.cf-cycle-body svg { color: var(--cf-dark); margin-bottom: 4px; }
+.cf-cycle-body h3 { margin: 0; font-size: 19px; color: var(--cf-dark); }
+.cf-cycle-body p { margin: 0; font-size: 16px; line-height: 1.55; color: #2E2E2E; }
 .cf-cycle-back { position: absolute; right: 0; top: 76px; bottom: 28px; width: 22px; border: 2px dashed var(--cf-green); border-left: 0; border-radius: 0 22px 22px 0; opacity: 0.8; }
 .cf-cycle-back::after { content: ''; position: absolute; left: -2px; top: -7px; width: 10px; height: 10px; border-left: 2px solid var(--cf-green); border-bottom: 2px solid var(--cf-green); transform: rotate(45deg); }
 @media (min-width: 1024px) {
   .cf-cycle { padding-top: 64px; }
-  .cf-cycle-tag { position: absolute; top: 16px; left: 50%; translate: -50% -50%; margin: 0; padding: 4px 16px; background: var(--cf-dark); z-index: 1; }
+  .cf-cycle-tag { position: absolute; top: 16px; left: 50%; translate: -50% -50%; margin: 0; padding: 4px 16px; background: #FFFFFF; z-index: 1; }
   .cf-cycle-back { top: 16px; left: 10%; right: 10%; bottom: auto; width: auto; height: 42px; border: 2px dashed var(--cf-green); border-bottom: 0; border-radius: 42px 42px 0 0; }
   .cf-cycle-back::after { left: -8px; top: auto; bottom: -3px; border-left: 0; border-bottom: 2px solid var(--cf-green); border-right: 2px solid var(--cf-green); }
   .cf-cycle-list { padding: 0; grid-template-columns: repeat(5, 1fr); gap: 0; }
   .cf-cycle-list::before { left: 10%; right: 10%; top: 32px; bottom: auto; border-left: 0; border-top: 2px dashed var(--cf-green); }
   .cf-cycle-list li { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 20px; padding: 0 14px; }
-  .cf-cycle-num { width: 64px; height: 64px; font-size: 28px; box-shadow: 0 0 0 8px var(--cf-dark); }
+  .cf-cycle-num { width: 64px; height: 64px; font-size: 28px; box-shadow: 0 0 0 8px #FFFFFF; }
   .cf-cycle-body { justify-items: center; padding-top: 0; }
 }
 @keyframes cf-ciclo { from { opacity: 0.55; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
@@ -1171,3 +1172,7 @@ textarea.control { min-height: 110px; resize: vertical; }
     .cf-prio-card, .cf-scope { animation: cf-prio-sobe 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
 }
+
+/* Passaporte sobre fundo verde escuro */
+.section-dark .cf-pass-bar { background: #12493D; }
+.section-dark .cf-pass-wrap::before { background: rgba(76, 175, 123, 0.3); }
