@@ -2,16 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { content, pageHead } from "@/content";
 import { ParaQuemE } from "@/components/para-quem-e";
+import { RotinaCiclo } from "@/components/rotina-ciclo";
+import { PassaporteFicha } from "@/components/passaporte-ficha";
 import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
 import hero1536 from "@/assets/condominio-1536.webp";
 import simbolo from "@/assets/simbolo.png";
 import {
-  CheckList,
   CtaFinal,
   Section,
   SectionHead,
-  StepList,
 } from "@/components/sections";
 
 export const Route = createFileRoute("/como-funciona")({
@@ -84,12 +84,12 @@ function Page() {
       </Section>
       <Section tone="dark" className="cf-sec cf-from-white">
         <SectionHead title={c.rotinaTitle} />
-        <StepList items={c.rotina} tone="dark" />
+        <RotinaCiclo items={c.rotina} />
       </Section>
       <Section tone="alt" className="cf-sec cf-from-dark">
         <div className="split">
           <SectionHead title={p.title} text={p.text} />
-          <CheckList items={p.itens} />
+          <PassaporteFicha items={p.itens} />
         </div>
       </Section>
       <Section className="cf-sec cf-white cf-from-gray">
