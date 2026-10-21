@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { content, pageHead } from "@/content";
+import { ParaQuemE } from "@/components/para-quem-e";
 import {
   CheckList,
   CtaFinal,
   PageHeader,
-  SafetyNotice,
   Section,
   SectionHead,
   StepList,
@@ -22,8 +22,8 @@ function Page() {
     <>
       <PageHeader h1={c.h1} lead={c.lead} />
       <Section>
-        <SectionHead title={c.entradaTitle} />
-        <StepList items={c.entrada} />
+        <SectionHead title={c.paraQuem.title} text={c.paraQuem.lead} />
+        <ParaQuemE />
       </Section>
       <Section tone="alt">
         <SectionHead title={c.rotinaTitle} />
@@ -33,22 +33,6 @@ function Page() {
         <div className="split">
           <SectionHead title={p.title} text={p.text} />
           <CheckList items={p.itens} />
-        </div>
-      </Section>
-      <Section tone="alt">
-        <SectionHead title={c.chamadoTitle} text={c.chamadoLead} />
-        <div className="split">
-          <ol className="chamado-list">
-            {c.chamado.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ol>
-          <div>
-            <div className="qr-box" role="img" aria-label={c.qrLabel}>
-              {c.qrAlt}
-            </div>
-            <SafetyNotice />
-          </div>
         </div>
       </Section>
       <Section>

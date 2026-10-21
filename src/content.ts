@@ -575,25 +575,36 @@ export const content = {
   comoFunciona: {
     h1: "Como funciona: do check-up à rotina mensal.",
     lead: "Você vê o diagnóstico antes de decidir. Só depois escolhe o plano.",
-    entradaTitle: "Jornada de entrada",
-    entrada: [
-      {
-        title: "Check-up inicial",
-        text: "Um técnico especializado visita o imóvel e avalia cada sistema com você.",
-      },
-      {
-        title: "Relatório de Saúde do Imóvel",
-        text: "Em até 5 dias, com fotos, classificação por sistema, prioridades e plano de ação.",
-      },
-      {
-        title: "Plano indicado",
-        text: "O plano no tamanho do seu imóvel. Você decide com o diagnóstico em mãos.",
-      },
-      {
-        title: "Implantação",
-        text: "Cadastro do imóvel, QR Code, treinamento de quem vai abrir chamados e inclusão na rotina.",
-      },
-    ],
+    paraQuem: {
+      title: "Para quem é",
+      lead: "Veja onde você se encaixa.",
+      itens: [
+        {
+          key: "condominio",
+          title: "Condomínio",
+          text: "Prestador que some, gasto sem previsibilidade e a memória do prédio que vai embora quando o síndico muda.",
+          alt: "Técnico de camisa verde-escura anota em uma prancheta na casa de bombas de um condomínio, acompanhado pelo síndico.",
+          message:
+            "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para o meu condomínio.",
+        },
+        {
+          key: "administradora",
+          title: "Administradora",
+          text: "Muitos prédios e prestadores, sem padrão e sem prova do serviço para mostrar ao síndico.",
+          alt: "Gerente de contratos analisa um relatório impresso com fotos de imóveis, em uma mesa de escritório com pastas organizadas.",
+          message:
+            "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para os prédios da minha administradora.",
+        },
+        {
+          key: "empresa",
+          title: "Empresa",
+          text: "Manutenção só quando quebra e operação parada por uma falha que dava para evitar.",
+          alt: "Técnico de camisa verde-escura troca uma peça do forro na recepção vazia de uma clínica, enquanto uma profissional passa ao fundo.",
+          message:
+            "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para a minha empresa.",
+        },
+      ],
+    },
     rotinaTitle: "Rotina mensal",
     rotina: [
       {
@@ -626,21 +637,8 @@ export const content = {
         "Fornecedores e documentos dos equipamentos",
       ],
     },
-    chamadoTitle: "Como abrir um chamado",
-    chamadoLead:
-      "Cada imóvel recebe um QR Code que abre o WhatsApp oficial da CONTÍNUA com uma mensagem pronta e o código do imóvel.",
-    qrAlt: "[QR CODE DO IMÓVEL]",
-    chamado: [
-      "Escaneie o QR Code e envie a mensagem pronta no WhatsApp.",
-      "Aceite o consentimento de dados (LGPD).",
-      "Responda à triagem de segurança: há risco agora?",
-      "Escolha a categoria e descreva o problema, por texto ou áudio.",
-      "Envie fotos ou vídeo e informe o local exato.",
-      "Receba o número do chamado, a prioridade e o prazo de primeiro retorno.",
-    ],
     prioridadesTitle: "Prioridades dos chamados",
     prioridadesCols: ["Nível", "Quando", "Exemplos"],
-    qrLabel: "Espaço reservado para o QR Code do imóvel",
     prioridades: [
       {
         nivel: "P1",
