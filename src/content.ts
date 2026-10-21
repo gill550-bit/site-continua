@@ -1261,7 +1261,7 @@ export function getInstagramDmUrl(user = INSTAGRAM_USUARIO): string | null {
 export function whatsappMessage(pageTitle?: string) {
   return pageTitle
     ? `Olá! Vim pelo site da CONTÍNUA (página ${pageTitle}) e quero saber mais.`
-    : "Olá! Vim pelo site da CONTÍNUA e quero saber mais.";
+    : "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção.";
 }
 
 export const formatBRL = (value: number) =>
