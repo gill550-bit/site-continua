@@ -1073,27 +1073,27 @@ textarea.control { min-height: 110px; resize: vertical; }
 
 /* ── Rotina mensal: linha do tempo em ciclo ───────────────────────────────── */
 .cf-cycle { position: relative; margin-top: 8px; }
-.cf-cycle-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px; font-size: 14px; font-weight: 700; color: var(--cf-dark); }
+.cf-cycle-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px; font-size: 14px; font-weight: 700; color: #FFFFFF; }
 .cf-cycle-tag svg { color: var(--cf-green); }
 .cf-cycle-list { list-style: none; margin: 0; padding: 0 30px 0 0; display: grid; gap: 32px; position: relative; }
 .cf-cycle-list::before { content: ''; position: absolute; left: 27px; top: 28px; bottom: 28px; border-left: 2px dashed var(--cf-green); opacity: 0.7; }
 .cf-cycle-list li { position: relative; display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; align-items: start; }
-.cf-cycle-num { z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--cf-green); color: var(--cf-dark); font-family: var(--font-display); font-weight: 700; font-size: 24px; box-shadow: 0 0 0 6px #FFFFFF; }
+.cf-cycle-num { z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--cf-green); color: var(--cf-dark); font-family: var(--font-display); font-weight: 700; font-size: 24px; box-shadow: 0 0 0 6px var(--cf-dark); }
 .cf-cycle-body { display: grid; gap: 6px; padding-top: 4px; }
-.cf-cycle-body svg { color: var(--cf-dark); margin-bottom: 4px; }
-.cf-cycle-body h3 { margin: 0; font-size: 19px; color: var(--cf-dark); }
-.cf-cycle-body p { margin: 0; font-size: 16px; line-height: 1.55; color: #2E2E2E; }
+.cf-cycle-body svg { color: #FFFFFF; margin-bottom: 4px; }
+.cf-cycle-body h3 { margin: 0; font-size: 19px; color: #FFFFFF; }
+.cf-cycle-body p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--cf-gray); }
 .cf-cycle-back { position: absolute; right: 0; top: 76px; bottom: 28px; width: 22px; border: 2px dashed var(--cf-green); border-left: 0; border-radius: 0 22px 22px 0; opacity: 0.8; }
 .cf-cycle-back::after { content: ''; position: absolute; left: -2px; top: -7px; width: 10px; height: 10px; border-left: 2px solid var(--cf-green); border-bottom: 2px solid var(--cf-green); transform: rotate(45deg); }
 @media (min-width: 1024px) {
   .cf-cycle { padding-top: 64px; }
-  .cf-cycle-tag { position: absolute; top: 16px; left: 50%; translate: -50% -50%; margin: 0; padding: 4px 16px; background: #FFFFFF; z-index: 1; }
+  .cf-cycle-tag { position: absolute; top: 16px; left: 50%; translate: -50% -50%; margin: 0; padding: 4px 16px; background: var(--cf-dark); z-index: 1; }
   .cf-cycle-back { top: 16px; left: 10%; right: 10%; bottom: auto; width: auto; height: 42px; border: 2px dashed var(--cf-green); border-bottom: 0; border-radius: 42px 42px 0 0; }
   .cf-cycle-back::after { left: -8px; top: auto; bottom: -3px; border-left: 0; border-bottom: 2px solid var(--cf-green); border-right: 2px solid var(--cf-green); }
   .cf-cycle-list { padding: 0; grid-template-columns: repeat(5, 1fr); gap: 0; }
   .cf-cycle-list::before { left: 10%; right: 10%; top: 32px; bottom: auto; border-left: 0; border-top: 2px dashed var(--cf-green); }
   .cf-cycle-list li { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 20px; padding: 0 14px; }
-  .cf-cycle-num { width: 64px; height: 64px; font-size: 28px; box-shadow: 0 0 0 8px #FFFFFF; }
+  .cf-cycle-num { width: 64px; height: 64px; font-size: 28px; box-shadow: 0 0 0 8px var(--cf-dark); }
   .cf-cycle-body { justify-items: center; padding-top: 0; }
 }
 @keyframes cf-ciclo { from { opacity: 0.55; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
@@ -1173,6 +1173,36 @@ textarea.control { min-height: 110px; resize: vertical; }
   }
 }
 
-/* Passaporte sobre fundo verde escuro */
-.section-dark .cf-pass-bar { background: #12493D; }
-.section-dark .cf-pass-wrap::before { background: rgba(76, 175, 123, 0.3); }
+/* ── Abertura: primeiro o diagnóstico, depois a rotina ────────────────────── */
+.cf-open-sec.section { padding-top: 88px; padding-bottom: 72px; }
+.cf-open { display: grid; justify-items: center; text-align: center; }
+.cf-open-label { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em !important; color: #0B3D33; }
+.cf-open-label::before { content: ''; width: 28px; height: 3px; border-radius: 2px; background: #4CAF7B; }
+.cf-open h2 { margin: 0; max-width: 18ch; font-size: clamp(34px, 2rem + 2vw, 56px); line-height: 1.1; color: #0B3D33; }
+.cf-open-hl { color: #3E9D6B; }
+.cf-open-text { max-width: 720px; margin: 24px 0 0; font-size: clamp(18px, 1.05rem + 0.4vw, 20px); line-height: 1.65; color: #2E2E2E; text-wrap: pretty; }
+.cf-open-card { width: 100%; margin-top: 44px; padding: 36px 32px; background: #FFFFFF; border: 1px solid var(--cf-gray); border-radius: 20px; box-shadow: 0 8px 28px rgba(11, 61, 51, 0.1); }
+.cf-open-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; position: relative; text-align: left; }
+.cf-open-steps::before { content: ''; position: absolute; left: 27px; top: 28px; bottom: 28px; border-left: 2px dashed #4CAF7B; opacity: 0.7; }
+.cf-open-steps li { position: relative; display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; align-items: start; }
+.cf-open-num { z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #4CAF7B; color: #0B3D33; font-family: var(--font-display); font-weight: 700; font-size: 24px; box-shadow: 0 0 0 6px #FFFFFF; }
+.cf-open-body { padding-top: 4px; }
+.cf-open-body h3 { margin: 0; font-size: 19px; color: #0B3D33; }
+.cf-open-body p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: #2E2E2E; }
+.cf-open-bridge { display: grid; justify-items: center; gap: 8px; margin-top: 28px; }
+.cf-open-bridge svg { color: #3E9D6B; }
+.cf-open-bridge p { margin: 0; font-size: 16px; font-weight: 600; color: #0B3D33; }
+@media (min-width: 900px) {
+  .cf-open-steps { grid-template-columns: repeat(3, 1fr); gap: 0; text-align: center; }
+  .cf-open-steps::before { left: 16.66%; right: 16.66%; top: 28px; bottom: auto; border-left: 0; border-top: 2px dashed #4CAF7B; }
+  .cf-open-steps li { grid-template-columns: 1fr; justify-items: center; row-gap: 16px; padding: 0 16px; }
+  .cf-open-body { padding-top: 0; }
+}
+@media (max-width: 640px) { .cf-open-card { padding: 28px 20px; } .cf-open-sec.section { padding-top: 72px; padding-bottom: 56px; } }
+@keyframes cf-abre { from { opacity: 0.55; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cf-open-label, .cf-open h2, .cf-open-text, .cf-open-card, .cf-open-bridge { animation: cf-abre 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .cf-open-steps li { animation: cf-abre 400ms ease-out both; animation-timeline: view(); animation-range: entry calc(var(--i) * 8%) entry calc(30% + var(--i) * 8%); }
+  }
+}

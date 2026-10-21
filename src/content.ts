@@ -605,6 +605,19 @@ export const content = {
   comoFunciona: {
     h1: "Como funciona: do check-up à rotina mensal.",
     lead: "Você vê o diagnóstico antes de decidir. Só depois escolhe o plano.",
+    abertura: {
+      label: "Antes da rotina",
+      titleA: "Primeiro o ",
+      titleHl: "diagnóstico",
+      titleB: ". Depois, a rotina.",
+      text: "Na CONTÍNUA, você não contrata no escuro. Um técnico especializado visita o imóvel, avalia cada sistema com você e entrega o relatório em até 5 dias. Só depois você escolhe o plano que resolve o que o imóvel realmente precisa. A partir daí, a manutenção segue uma rotina mensal, com tudo registrado.",
+      etapas: [
+        { title: "Check-up inicial", text: "Visita técnica ao imóvel." },
+        { title: "Relatório de Saúde do Imóvel", text: "Em até 5 dias." },
+        { title: "Você escolhe o plano", text: "Nenhum gasto sem aprovação." },
+      ],
+      ponte: "Depois disso, começa a rotina mensal.",
+    },
     rotinaTitle: "Rotina mensal",
     rotina: [
       {

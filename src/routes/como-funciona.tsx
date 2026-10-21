@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { content, pageHead } from "@/content";
 import { PrioridadesCards } from "@/components/prioridades-cards";
 import { ForaEscopo } from "@/components/fora-escopo";
+import { Abertura } from "@/components/abertura";
 import { RotinaCiclo } from "@/components/rotina-ciclo";
 import { PassaporteFicha } from "@/components/passaporte-ficha";
 import heroFallback from "@/assets/condominio-1024.webp";
@@ -79,17 +80,20 @@ function Page() {
           </ul>
         </div>
       </header>
-      <Section className="cf-sec cf-white cf-from-dark">
+      <Section className="cf-sec cf-white cf-from-dark cf-open-sec">
+        <Abertura />
+      </Section>
+      <Section tone="dark" className="cf-sec cf-from-white">
         <SectionHead title={c.rotinaTitle} />
         <RotinaCiclo items={c.rotina} />
       </Section>
-      <Section tone="dark" className="cf-sec cf-from-white">
+      <Section tone="alt" className="cf-sec cf-from-dark">
         <div className="split">
           <SectionHead title={p.title} text={p.text} />
           <PassaporteFicha items={p.itens} />
         </div>
       </Section>
-      <Section className="cf-sec cf-white cf-from-dark">
+      <Section className="cf-sec cf-white cf-from-gray">
         <SectionHead title={c.prioridadesTitle} />
         <PrioridadesCards />
         <p className="prose-note">{c.prioridadesNota}</p>
