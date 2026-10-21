@@ -6,9 +6,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ── Configuração ─────────────────────────────────────────────────────────────
-export const WHATSAPP_NUMERO = "[WHATSAPP_NUMERO]"; // ex.: 5531999999999
+export const WHATSAPP_NUMERO = "5531983307272"; // (31) 98330-7272
 export const EMAIL_CONTATO = "[EMAIL_CONTATO]";
-export const INSTAGRAM_USUARIO = "continua.manutencao"; // usuário sem @; liga o botão "Chamar no Direct" e o rodapé
+export const INSTAGRAM_USUARIO = "continua.manutencao"; // usuário sem @; liga o botão "Chamar no WhatsApp" e o rodapé
 // Redes sociais do rodapé (ícones com link, nova aba). Só estas duas.
 export const REDES_SOCIAIS = [
   {
@@ -100,10 +100,10 @@ export const content = {
     headingLines: ["Manutenção predial", "por assinatura para", "condomínios e", "empresas"],
     title: "Manutenção predial por assinatura | CONTÍNUA",
     description:
-      "Manutenção predial por assinatura: check-up mensal, técnico especializado e relatório do imóvel. Fale com a CONTÍNUA no Direct.",
+      "Manutenção predial por assinatura: check-up mensal, técnico especializado e relatório do imóvel. Fale com a CONTÍNUA no WhatsApp.",
     subtitle:
       "Check-up mensal feito por técnico especializado, um canal único de contato e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
-    primary: "Chamar no Direct",
+    primary: "Chamar no WhatsApp",
     secondary: "Ver como funciona ↓",
     micro: "Você vê o diagnóstico antes de decidir.",
     verComoFunciona: "Ver como funciona",
@@ -953,7 +953,7 @@ export const content = {
     },
     rotulo:
       "Estimativa ilustrativa, baseada nos números que você informou. Não é proposta comercial.",
-    cta: "Chamar no Direct",
+    cta: "Chamar no WhatsApp",
     whatsapp: "Receber esta simulação no WhatsApp",
     erro: "Preencha ao menos o gasto, as horas e o valor da sua hora.",
   },
@@ -1100,7 +1100,7 @@ export const content = {
       mensagem: "Mensagem (opcional)",
       consentimento:
         "Concordo com o uso dos meus dados para contato sobre o check-up, conforme a Política de Privacidade.",
-      enviar: "Chamar no Direct",
+      enviar: "Chamar no WhatsApp",
       enviando: "Enviando…",
       obrigatorio: "Campo obrigatório",
       erros: {
@@ -1178,8 +1178,8 @@ export const content = {
 
   // ── Interface ─────────────────────────────────────────────────────────────
   ui: {
-    checkup: "Chamar no Direct",
-    direct: "Chamar no Direct",
+    checkup: "Chamar no WhatsApp",
+    direct: "Chamar no WhatsApp",
     contactInstagram: "Instagram",
     footerContact: "Contato",
     menuOpen: "Abrir menu",

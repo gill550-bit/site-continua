@@ -1,12 +1,12 @@
-import { Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { content, getInstagramDmUrl } from "@/content";
+import { content, WHATSAPP_NUMERO, getWhatsappUrl, whatsappMessage } from "@/content";
 import { useOpenContact } from "@/components/contact-context";
+import { WhatsappIcon } from "@/components/whatsapp";
 import { track } from "@/lib/tracking";
 
 /**
- * "Chamar no Direct": abre a conversa do Instagram. Enquanto o usuário for placeholder,
- * não existe link: o botão abre o aviso de contato.
+ * Botão principal de contato: abre o WhatsApp (wa.me) em nova aba.
+ * Enquanto o número for placeholder, abre o aviso de contato.
  */
 export function DirectButton({
   className,
@@ -18,11 +18,11 @@ export function DirectButton({
   variant?: "default" | "hero";
 }) {
   const openContact = useOpenContact();
-  const url = getInstagramDmUrl();
+  const url = getWhatsappUrl(WHATSAPP_NUMERO, whatsappMessage());
   const inner = (
     <>
       {content.ui.direct}
-      <Instagram aria-hidden="true" />
+      <WhatsappIcon />
     </>
   );
   if (url) {
@@ -33,7 +33,7 @@ export function DirectButton({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => {
-            track("clique_direct");
+            track("clique_whatsapp", { posicao: "botao" });
             onDone?.();
           }}
         >
