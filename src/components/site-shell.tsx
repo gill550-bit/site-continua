@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CNPJ, content, REDES_SOCIAIS } from "@/content";
+import { AREA_CLIENTE, CNPJ, content, REDES_SOCIAIS } from "@/content";
 import { SafetyNotice } from "@/components/sections";
 import { DirectButton } from "@/components/direct";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -39,6 +39,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="header-actions">
+            <a
+              className="client-link"
+              href={AREA_CLIENTE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {AREA_CLIENTE.label}
+            </a>
             <DirectButton className="header-cta" />
             <Button
               variant="ghost"
@@ -66,6 +74,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <ArrowUpRight size={16} />
               </Link>
             ))}
+            <a
+              href={AREA_CLIENTE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+            >
+              {AREA_CLIENTE.label}
+              <ArrowUpRight size={16} />
+            </a>
             <div className="mobile-nav-cta">
               <DirectButton onDone={closeMenu} />
             </div>
@@ -101,6 +118,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
               ))}
             </ul>
             <nav className="footer-mini" aria-label={content.ui.footerNav}>
+              <a href={AREA_CLIENTE.url} target="_blank" rel="noopener noreferrer">
+                {AREA_CLIENTE.label}
+              </a>
               {content.footerLinks.map((item) => (
                 <Link key={item.to} to={item.to} activeProps={{ className: "is-active" }}>
                   {item.label}

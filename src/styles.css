@@ -99,6 +99,9 @@
 .desktop-nav .is-active { color: var(--brand-text); font-weight: 700; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .header-actions > a { min-height: 44px; padding: 10px 20px; }
+.header-actions > a.client-link { padding: 10px 14px; font-size: 15px; font-weight: 600; color: var(--brand-text); border-radius: 10px; display: inline-flex; align-items: center; white-space: nowrap; }
+.header-actions > a.client-link:hover { background: rgba(76,175,123,.10); }
+@media (max-width: 1100px) { .header-actions > a.client-link { display: none; } }
 .menu-toggle { display: none; min-width: 44px; min-height: 44px; }
 .mobile-nav { display: none; }
 main { padding-top: 88px; outline: none; }

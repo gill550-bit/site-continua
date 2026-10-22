@@ -10,6 +10,12 @@ export const WHATSAPP_NUMERO = "5531983307272"; // (31) 98330-7272
 export const EMAIL_CONTATO = "[EMAIL_CONTATO]";
 export const INSTAGRAM_USUARIO = "continua.manutencao"; // usuário sem @; liga o botão "Chamar no WhatsApp" e o rodapé
 // Redes sociais do rodapé (ícones com link, nova aba). Só estas duas.
+/** Acesso à área do cliente (painel externo). */
+export const AREA_CLIENTE = {
+  label: "Área do cliente",
+  url: "https://continuadashboard.lovable.app/",
+};
+
 export const REDES_SOCIAIS = [
   {
     key: "instagram",

@@ -1,4 +1,11 @@
-import { BarChart3, ClipboardCheck, MessageSquare, MessagesSquare, Repeat, Wrench } from "lucide-react";
+import {
+  BarChart3,
+  ClipboardCheck,
+  MessageSquare,
+  MessagesSquare,
+  Repeat,
+  Wrench,
+} from "lucide-react";
 
 const icones = [ClipboardCheck, MessageSquare, Wrench, BarChart3, MessagesSquare] as const;
 

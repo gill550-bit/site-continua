@@ -10,11 +10,7 @@ import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
 import hero1536 from "@/assets/condominio-1536.webp";
 import simbolo from "@/assets/simbolo.png";
-import {
-  CtaFinal,
-  Section,
-  SectionHead,
-} from "@/components/sections";
+import { CtaFinal, Section, SectionHead } from "@/components/sections";
 
 export const Route = createFileRoute("/como-funciona")({
   head: () => pageHead("/como-funciona"),
