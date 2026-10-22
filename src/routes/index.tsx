@@ -8,7 +8,6 @@ import { ParaQuemE } from "@/components/para-quem-e";
 import { SuppliersBlock } from "@/components/suppliers-block";
 import { ServicesVisual } from "@/components/services-visual";
 import { TrustBanner } from "@/components/trust-banner";
-import { Timeline } from "@/components/timeline";
 import { InstagramFeed } from "@/components/instagram-feed";
 import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
@@ -80,9 +79,9 @@ function Index() {
           <p className="hero-sub">{h.subtitle}</p>
           <div className="hero-actions">
             <DirectButton variant="hero" />
-            <a href="#como-funciona" className="hero-link">
+            <Link to="/como-funciona" className="hero-link">
               {h.verComoFunciona} <span aria-hidden="true">↓</span>
-            </a>
+            </Link>
           </div>
           <p className="microcopy">
             <CircleCheck size={16} aria-hidden="true" />
@@ -112,12 +111,6 @@ function Index() {
 
       {/* 4. FAIXA DE CONFIANÇA (TÉCNICO + 3 ITEMS) */}
       <TrustBanner items={trustItems} />
-
-      {/* 5. COMO FUNCIONA - TIMELINE */}
-      <Section id="como-funciona">
-        <SectionHead title={h.steps.title} />
-        <Timeline items={h.steps.items} />
-      </Section>
 
       {/* 7. ACOMPANHE NO INSTAGRAM */}
       <Section tone="alt">
