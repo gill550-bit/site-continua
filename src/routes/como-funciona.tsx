@@ -5,7 +5,7 @@ import { PrioridadesCards } from "@/components/prioridades-cards";
 import { ForaEscopo } from "@/components/fora-escopo";
 import { Abertura } from "@/components/abertura";
 import { RotinaCiclo } from "@/components/rotina-ciclo";
-import { PassaporteFicha } from "@/components/passaporte-ficha";
+import { HealthReport } from "@/components/health-report";
 import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
 import hero1536 from "@/assets/condominio-1536.webp";
@@ -46,7 +46,6 @@ const marcadores = ["Check-up", "Chamados", "Relatório mensal"] as const;
 
 function Page() {
   const c = content.comoFunciona;
-  const p = c.passaporte;
   return (
     <div className="cf-page">
       <header className="cf-hero">
@@ -88,10 +87,8 @@ function Page() {
         <RotinaCiclo items={c.rotina} />
       </Section>
       <Section tone="alt" className="cf-sec cf-from-dark">
-        <div className="split">
-          <SectionHead title={p.title} text={p.text} />
-          <PassaporteFicha items={p.itens} />
-        </div>
+        <SectionHead title={c.prova.title} text={c.prova.subtitle} />
+        <HealthReport r={c.prova.relatorio} />
       </Section>
       <Section className="cf-sec cf-white cf-from-gray">
         <SectionHead title={c.prioridadesTitle} />

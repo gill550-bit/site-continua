@@ -9,7 +9,6 @@ import { SuppliersBlock } from "@/components/suppliers-block";
 import { ServicesVisual } from "@/components/services-visual";
 import { TrustBanner } from "@/components/trust-banner";
 import { Timeline } from "@/components/timeline";
-import { HealthReport } from "@/components/health-report";
 import { InstagramFeed } from "@/components/instagram-feed";
 import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
@@ -120,20 +119,14 @@ function Index() {
         <Timeline items={h.steps.items} />
       </Section>
 
-      {/* 6. PROVA MENSAL - RELATÓRIO DE SAÚDE */}
-      <Section tone="alt">
-        <SectionHead title={h.prova.title} text={h.prova.subtitle} />
-        <HealthReport r={h.prova.relatorio} />
-      </Section>
-
       {/* 7. ACOMPANHE NO INSTAGRAM */}
-      <Section>
+      <Section tone="alt">
         <SectionHead title="Acompanhe no Instagram" />
         <InstagramFeed />
       </Section>
 
       {/* 8. PERGUNTAS FREQUENTES + FECHAMENTO */}
-      <Section tone="alt">
+      <Section>
         <SectionHead title={h.faqTitle} />
         <FaqList items={content.faq.slice(0, 3)} />
         <Link to="/perguntas-frequentes" className="section-link">
