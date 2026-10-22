@@ -1111,10 +1111,10 @@ textarea.control { min-height: 110px; resize: vertical; }
 .cf-prio-tag span { font-size: 18px; font-weight: 600; }
 .cf-prio-col p { margin: 0; font-size: 16px; line-height: 1.5; color: #2E2E2E; }
 .cf-prio-col .cf-prio-label { margin-bottom: 4px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em !important; color: #5A6470; }
-.cf-p1 { border-left-color: #0B3D33; } .cf-p1 .cf-prio-tag { background: #0B3D33; color: #FFFFFF; }
-.cf-p2 { border-left-color: #4CAF7B; } .cf-p2 .cf-prio-tag { background: #4CAF7B; color: #0B3D33; }
-.cf-p3 { border-left-color: #A6D7BD; } .cf-p3 .cf-prio-tag { background: rgba(76, 175, 123, 0.25); color: #0B3D33; }
-.cf-p4 { border-left-color: #C9CDD0; } .cf-p4 .cf-prio-tag { background: #E5E7E9; color: #2E2E2E; }
+.cf-p1 { border-left-color: #C62828; } .cf-p1 .cf-prio-tag { background: #C62828; color: #FFFFFF; }
+.cf-p2 { border-left-color: #F2B705; } .cf-p2 .cf-prio-tag { background: #F2B705; color: #2E2E2E; }
+.cf-p3 { border-left-color: #2F6FB5; } .cf-p3 .cf-prio-tag { background: #2F6FB5; color: #FFFFFF; }
+.cf-p4 { border-left-color: #4CAF7B; } .cf-p4 .cf-prio-tag { background: #4CAF7B; color: #0B3D33; }
 .cf-page .prose-note { margin-top: 24px; max-width: 70ch; color: #2E2E2E; }
 @media (max-width: 820px) {
   .cf-prio-card { grid-template-columns: 1fr; padding: 16px 18px 18px 16px; }
