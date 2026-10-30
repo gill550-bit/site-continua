@@ -28,6 +28,13 @@ function Page() {
         </div>
       </Section>
       <Section tone="alt">
+        <SectionHead title={q.atrasTitle} text={q.atras} />
+        <p className="prose-note">{q.bioGilliard}</p>
+        <p className="prose-note">
+          <strong>{q.compromisso}</strong>
+        </p>
+      </Section>
+      <Section tone="alt">
         <div className="card-grid cols-2">
           <div className="mv-card">
             <h3>{q.missaoTitle}</h3>
