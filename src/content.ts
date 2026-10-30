@@ -1030,10 +1030,11 @@ export const content = {
   // ── Quem somos ────────────────────────────────────────────────────────────
   quemSomos: {
     h1: "Somos a CONTÍNUA.",
-    lead: "Cuidamos do seu imóvel para que ele não vire problema.",
+    lead: "A tranquilidade de ter com quem contar.",
     historia: [
-      "Manutenção predial costuma funcionar assim: algo quebra, alguém procura um prestador, o preço é de urgência e ninguém sabe o que foi feito antes. Todo mês, o gestor paga por isso com dinheiro, tempo e dor de cabeça.",
-      "A CONTÍNUA nasceu para mudar essa lógica. O seu imóvel passa a ter um check-up periódico, um canal único para chamados, atendimento por ordem de prioridade e um histórico documentado de tudo o que foi feito. E todo mês você recebe os números do que mudou no seu imóvel.",
+      "Uma empresa brasileira que oferece soluções em serviços técnicos especializados de manutenção de ativos.",
+      "Conectamos cada demanda à solução, centralizando o atendimento em um só canal, com agilidade e senso de urgência para cuidar do que não pode esperar.",
+      "Para você, gestor, a confiança de ter alguém à frente das demandas e ao seu lado nas decisões. Presença para assumir junto. Compromisso para resolver.",
     ],
     atrasTitle: "Quem está por trás",
     atras:
