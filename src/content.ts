@@ -438,7 +438,7 @@ export const content = {
       {
         icon: "files",
         title: "A memória do prédio fica no prédio",
-        text: "O Passaporte do Imóvel guarda o histórico de instalações, check-ups, chamados e intervenções. Quando o síndico muda, o histórico continua.",
+        text: "Cada check-up, chamado e serviço executado, ficam registrados em um histórico do imóvel. Quando se troca a gestão, o histórico continua.",
       },
       {
         icon: "door",
