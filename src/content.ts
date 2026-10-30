@@ -881,7 +881,7 @@ export const content = {
   planosPagina: {
     h1: "CONTÍNUA | Manutenção de ativos prediais por assinatura",
     cardsTitle: "Quatro soluções para o seu imóvel",
-    lead: "Facilities e field service para a manutenção dos ativos prediais do seu imóvel: civil, elétrica, hidráulica, mecânica e ar condicionado, em uma assinatura mensal.",
+    lead: "Um único contrato para cuidar dos ativos do seu imóvel. Facilities e field service em civil, elétrica, hidráulica, mecânica e ar condicionado.",
     sobProposta: "Indicado após o check-up",
     aPartirDe: "a partir de",
     porMes: "/mês",
