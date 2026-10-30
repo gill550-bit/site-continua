@@ -16,13 +16,13 @@ function Page() {
     <>
       <PageHeader h1={t.h1} lead={t.lead} />
       <Section>
-        <Calculadora />
-      </Section>
-      <Section>
         <h2 className="sr-only">{t.cardsTitle}</h2>
         <PlanCards />
       </Section>
       <Section tone="alt">
+        <Calculadora />
+      </Section>
+      <Section>
         <div className="split">
           <div>
             <SectionHead title={t.inclusoTitle} />
