@@ -879,7 +879,7 @@ export const content = {
 
   // ── Planos ────────────────────────────────────────────────────────────────
   planosPagina: {
-    h1: "Uma solução no tamanho do seu imóvel.",
+    h1: "CONTÍNUA | Manutenção de ativos prediais por assinatura",
     cardsTitle: "Quatro soluções para o seu imóvel",
     lead: "Facilities e field service para a manutenção dos ativos prediais do seu imóvel: civil, elétrica, hidráulica, mecânica e ar condicionado, em uma assinatura mensal.",
     sobProposta: "Indicado após o check-up",
