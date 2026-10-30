@@ -35,23 +35,15 @@ function Page() {
         <CheckList items={t.fieldService.itens} />
       </Section>
       <Section tone="alt">
-        <div className="split">
-          <div>
-            <SectionHead title={t.inclusoTitle} />
-            <CheckList items={t.incluso} />
-          </div>
-          <div>
-            <SectionHead title={t.fora.title} />
-            <ul className="card-grid" style={{ gap: 14 }}>
-              {t.fora.itens.map((i) => (
-                <li key={i.title} className="note-card">
-                  <h3>{i.title}</h3>
-                  <p>{i.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <SectionHead title={t.fora.title} />
+        <ul className="card-grid" style={{ gap: 14 }}>
+          {t.fora.itens.map((i) => (
+            <li key={i.title} className="note-card">
+              <h3>{i.title}</h3>
+              <p>{i.text}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
       {MOSTRAR_ANCORA_PRECO && (
         <Section>

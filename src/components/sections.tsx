@@ -94,14 +94,22 @@ export function SectionHead({
 export function PageHeader({
   h1,
   lead,
+  cover,
   children,
 }: {
   h1: string;
   lead: string;
+  cover?: { src: string; alt: string };
   children?: ReactNode;
 }) {
   return (
-    <header className="page-header">
+    <header className={cover ? "page-header has-cover" : "page-header"}>
+      {cover && (
+        <>
+          <img className="ph-cover-img" src={cover.src} alt={cover.alt} width={1600} height={533} />
+          <div className="ph-cover-shade" aria-hidden="true" />
+        </>
+      )}
       <div className="page-header-inner">
         <Link to="/" className="back-link">
           <ArrowLeft size={16} aria-hidden="true" />

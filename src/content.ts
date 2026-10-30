@@ -879,7 +879,7 @@ export const content = {
 
   // ── Planos ────────────────────────────────────────────────────────────────
   planosPagina: {
-    h1: "CONTÍNUA | Manutenção de ativos prediais por assinatura",
+    h1: "Manutenção de ativos prediais por assinatura",
     cardsTitle: "Quatro soluções para o seu imóvel",
     lead: "Um único contrato para cuidar dos ativos do seu imóvel. Facilities e field service em civil, elétrica, hidráulica, mecânica e ar condicionado.",
     sobProposta: "Indicado após o check-up",
@@ -912,14 +912,6 @@ export const content = {
         "Relatório mensal com Painel de Impacto",
       ],
     },
-    inclusoTitle: "Incluso em todos os planos",
-    incluso: [
-      "Check-up mensal por técnico especializado",
-      "Manutenção preventiva e corretiva dentro do escopo do seu plano",
-      "Atendimento por canal único, com prioridade por urgência",
-      "Relatório mensal com Painel de Impacto",
-      "Passaporte do Imóvel",
-    ],
     rolloverNota: "Até 25% da franquia não usada passa para o mês seguinte.",
     fora: {
       title: "O que não está na mensalidade",

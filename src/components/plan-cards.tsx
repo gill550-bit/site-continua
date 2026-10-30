@@ -1,4 +1,3 @@
-import { DirectButton } from "@/components/direct";
 import { content, plans } from "@/content";
 import planStart from "@/assets/plano-start-960x600.webp";
 import planEssencial from "@/assets/plano-essencial-960x600.webp";
@@ -7,11 +6,13 @@ import planGestao from "@/assets/plano-gestao-960x600.webp";
 
 const planDescriptions: Record<string, string> = {
   start:
-    "Para quem cuida de um imóvel e quer parar de apagar incêndio: um só contato, atendimento por prioridade e cada serviço registrado com fotos, do chamado ao fim.",
-  essencial: "Para imóveis com mais sistemas e rotina constante de chamados.",
+    "O cuidado com seu imóvel começa aqui. Um só contato para organizar a manutenção, atender por prioridade e registrar cada serviço com fotos, do chamado à conclusão.",
+  essencial:
+    "Para imóveis com mais sistemas e chamados frequentes. Manutenção organizada para acompanhar as necessidades da estrutura e manter o cuidado em dia.",
   operacao:
-    "Para operações maiores, como hipermercados e atacados, com muita demanda de manutenção e necessidade de atendimento ágil.",
-  gestao: "Para redes e para quem administra vários imóveis, ou precisa de um escopo sob medida.",
+    "Para operações de maior porte e alta demanda de manutenção. Atendimento ágil, prioridades bem definidas e serviços coordenados para reduzir interrupções e manter a rotina funcionando.",
+  gestao:
+    "Vários imóveis, uma gestão integrada. Coordenação dos chamados, prioridades e registros de cada unidade, com um escopo ajustado às necessidades da sua rede.",
 };
 
 const planImages: Record<string, { src: string; alt: string }> = {
@@ -33,7 +34,7 @@ const planImages: Record<string, { src: string; alt: string }> = {
   },
 };
 
-/** Cartões dos planos: imagem no topo, descrição, indicação pós check-up e botão Direct. */
+/** Cartões dos planos: imagem no topo, descrição e indicação pós check-up. */
 export function PlanCards() {
   const t = content.planosPagina;
   return (
@@ -56,9 +57,6 @@ export function PlanCards() {
               <h3>{p.name}</h3>
               <p className="plan-description">{planDescriptions[p.key]}</p>
               <p className="plan-indicator">{t.sobProposta}</p>
-              <div className="plan-cta">
-                <DirectButton />
-              </div>
             </div>
           </li>
         );

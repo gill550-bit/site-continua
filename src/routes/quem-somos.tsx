@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { content, MOSTRAR_VALORES, pageHead } from "@/content";
 import { CardGrid, CtaFinal, PageHeader, Section, SectionHead } from "@/components/sections";
+import capaTitulo from "@/assets/capa-titulo-1600x533.webp";
 
 export const Route = createFileRoute("/quem-somos")({
   head: () => pageHead("/quem-somos"),
@@ -11,7 +12,14 @@ function Page() {
   const q = content.quemSomos;
   return (
     <>
-      <PageHeader h1={q.h1} lead={q.lead} />
+      <PageHeader
+        h1={q.h1}
+        lead={q.lead}
+        cover={{
+          src: capaTitulo,
+          alt: "Equipe da CONTÍNUA uniformizada em frente à sede, com o logo na fachada do prédio.",
+        }}
+      />
       <Section>
         <div className="prose-block">
           {q.historia.map((t) => (
