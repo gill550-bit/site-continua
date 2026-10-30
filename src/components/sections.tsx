@@ -25,7 +25,6 @@ import {
 import { content, type IconKey } from "@/content";
 import { Button } from "@/components/ui/button";
 import { DirectButton } from "@/components/direct";
-import { WhatsappButton } from "@/components/whatsapp";
 import { track } from "@/lib/tracking";
 
 const icons: Record<IconKey, typeof Zap> = {
@@ -234,8 +233,10 @@ export function CtaFinal({ direct = false }: { direct?: boolean }) {
             <DirectButton />
           ) : (
             <>
-              <CheckupButton posicao="cta-final" label={content.home.primary} />
-              <WhatsappButton />
+              <DirectButton variant="hero" />
+              <Button asChild variant="heroOutline" size="cta">
+                <Link to="/como-funciona">{content.home.secondary}</Link>
+              </Button>
             </>
           )}
         </div>

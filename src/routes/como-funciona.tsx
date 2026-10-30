@@ -108,7 +108,7 @@ function Page() {
         />
         <div className="cf-cta-shade" />
         <img className="cf-cta-mark" src={simbolo} alt="" aria-hidden="true" />
-        <CtaFinal />
+        <CtaFinal direct />
       </div>
     </div>
   );
