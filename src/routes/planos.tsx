@@ -20,9 +20,21 @@ function Page() {
         <PlanCards />
       </Section>
       <Section tone="alt">
-        <Calculadora />
+        <SectionHead title={t.servicos.title} />
+        <ul className="card-grid" style={{ gap: 14 }}>
+          {t.servicos.itens.map((i) => (
+            <li key={i.title} className="note-card">
+              <h3>{i.title}</h3>
+              <p>{i.text}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
       <Section>
+        <SectionHead title={t.fieldService.title} text={t.fieldService.texto} />
+        <CheckList items={t.fieldService.itens} />
+      </Section>
+      <Section tone="alt">
         <div className="split">
           <div>
             <SectionHead title={t.inclusoTitle} />
@@ -42,7 +54,7 @@ function Page() {
         </div>
       </Section>
       {MOSTRAR_ANCORA_PRECO && (
-        <Section tone="alt">
+        <Section>
           <SectionHead title={t.ancora.title} text={t.ancora.texto} />
           <div className="table-wrap">
             <table className="rtable">
@@ -68,6 +80,9 @@ function Page() {
           <p className="price-note">{t.ancora.mensagem}</p>
         </Section>
       )}
+      <Section tone={MOSTRAR_ANCORA_PRECO ? "alt" : "default"}>
+        <Calculadora />
+      </Section>
       <CtaFinal />
     </>
   );

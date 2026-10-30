@@ -384,9 +384,9 @@ export const content = {
       text: "",
     },
     "/planos": {
-      title: "Soluções | CONTÍNUA",
+      title: "Manutenção de ativos prediais por assinatura | CONTÍNUA",
       description:
-        "Start, Essencial, Operação e Gestão: planos de manutenção predial por assinatura, indicados depois do check-up.",
+        "Facilities e field service para manutenção de ativos prediais: civil, elétrica, hidráulica, mecânica e ar condicionado, por assinatura mensal.",
       text: "",
     },
     "/compromissos": {
@@ -881,12 +881,37 @@ export const content = {
   planosPagina: {
     h1: "Uma solução no tamanho do seu imóvel.",
     cardsTitle: "Quatro soluções para o seu imóvel",
-    lead: "Depois do check-up, indicamos o plano que resolve o que o seu imóvel realmente precisa.",
+    lead: "Facilities e field service para a manutenção dos ativos prediais do seu imóvel: civil, elétrica, hidráulica, mecânica e ar condicionado, em uma assinatura mensal.",
     sobProposta: "Indicado após o check-up",
     aPartirDe: "a partir de",
     porMes: "/mês",
     franquiaLabel: "Franquia por mês",
     rolloverLabel: "Horas que passam para o mês seguinte",
+    servicos: {
+      title: "Serviços atendidos",
+      itens: [
+        { title: "Civil", text: "Reparos, acabamentos, pintura e impermeabilização." },
+        { title: "Elétrica", text: "Quadros, iluminação, tomadas e proteção." },
+        { title: "Hidráulica", text: "Vazamentos, bombas, reservatórios e esgoto." },
+        { title: "Mecânica", text: "Portões, motores e equipamentos." },
+        { title: "Ar condicionado", text: "Limpeza, preventiva e corretiva." },
+      ],
+    },
+    fieldService: {
+      title: "Field service: o que está incluso",
+      texto: "O técnico vai até o seu imóvel e cuida do chamado do início ao fim.",
+      itens: [
+        "Abertura e acompanhamento de chamados pelo canal único",
+        "Ordem de serviço (OS) para cada atendimento",
+        "Triagem por prioridade, de P1 a P4",
+        "Técnico no local para execução em campo",
+        "Check-up mensal do imóvel",
+        "Manutenção preventiva programada",
+        "Manutenção corretiva",
+        "Fechamento do chamado com registro do que foi feito",
+        "Relatório mensal com Painel de Impacto",
+      ],
+    },
     inclusoTitle: "Incluso em todos os planos",
     incluso: [
       "Check-up mensal por técnico especializado",
