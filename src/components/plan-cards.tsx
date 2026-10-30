@@ -34,7 +34,7 @@ const planImages: Record<string, { src: string; alt: string }> = {
   },
 };
 
-/** Cartões dos planos: imagem no topo, descrição e "Saiba mais" (aparece quando há itens). */
+/** Cartões dos planos: imagem no topo, descrição e "Saiba mais". */
 export function PlanCards() {
   const t = content.planosPagina;
   return (
@@ -56,16 +56,16 @@ export function PlanCards() {
             <div className="plan-card-body">
               <h3>{p.name}</h3>
               <p className="plan-description">{planDescriptions[p.key]}</p>
-              {(t.saibaMaisItens[p.key] ?? []).length > 0 && (
-                <details className="plan-more">
-                  <summary>{t.saibaMais}</summary>
+              <details className="plan-more">
+                <summary>{t.saibaMais}</summary>
+                {(t.saibaMaisItens[p.key] ?? []).length > 0 && (
                   <ul>
                     {t.saibaMaisItens[p.key]!.map((i) => (
                       <li key={i}>{i}</li>
                     ))}
                   </ul>
-                </details>
-              )}
+                )}
+              </details>
             </div>
           </li>
         );
