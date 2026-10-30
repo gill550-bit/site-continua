@@ -384,7 +384,7 @@ export const content = {
       text: "",
     },
     "/planos": {
-      title: "Manutenção de ativos prediais por assinatura | CONTÍNUA",
+      title: "CONTÍNUA | Manutenção de ativos prediais por assinatura",
       description:
         "Facilities e field service para manutenção de ativos prediais: civil, elétrica, hidráulica, mecânica e ar condicionado, por assinatura mensal.",
       text: "",
