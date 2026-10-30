@@ -83,10 +83,12 @@ describe("metadados e dados estruturados", () => {
     expect(new Set(descricoes).size).toBe(paths.length);
     descricoes.forEach((d) => expect(d.length).toBeLessThanOrEqual(160));
   });
-  it("sem domínio configurado não há canonical nem og:url", () => {
+  it("com o domínio configurado há canonical e og:url do domínio definitivo", () => {
     const head = pageHead("/planos");
-    expect(head.links).toHaveLength(0);
-    expect(head.meta.some((m) => "property" in m && m.property === "og:url")).toBe(false);
+    expect(head.links).toHaveLength(1);
+    expect(head.links[0]).toMatchObject({ rel: "canonical", href: "https://continuacorp.com.br/planos" });
+    expect(head.meta).toContainEqual({ property: "og:url", content: "https://continuacorp.com.br/planos" });
+    expect(head.meta).toContainEqual({ property: "og:image", content: "https://continuacorp.com.br/og-image.png" });
   });
   it("JSON-LD não inventa avaliações, telefone ou endereço", () => {
     const org = JSON.stringify(organizationJsonLd());

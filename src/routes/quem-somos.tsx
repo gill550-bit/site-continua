@@ -28,36 +28,6 @@ function Page() {
         </div>
       </Section>
       <Section tone="alt">
-        <SectionHead title={q.atrasTitle} text={q.atras} />
-        <ul className="card-grid cols-2">
-          {q.socios.map((s) => (
-            <li key={s.nome} className="note-card partner">
-              <div className="partner-photo" aria-hidden="true">
-                {s.iniciais}
-              </div>
-              <div>
-                <h3>{s.nome}</h3>
-                <p className="role">{s.formacao}</p>
-                {s.linkedin && (
-                  <a
-                    className="partner-link"
-                    href={s.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    LinkedIn
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="prose-note">{q.bioGilliard}</p>
-        <p className="prose-note">
-          <strong>{q.compromisso}</strong>
-        </p>
-      </Section>
-      <Section tone="alt">
         <div className="card-grid cols-2">
           <div className="mv-card">
             <h3>{q.missaoTitle}</h3>

@@ -28,7 +28,7 @@ export const REDES_SOCIAIS = [
     url: "https://www.linkedin.com/company/145312772",
   },
 ] as const;
-export const DOMINIO = "[DOMINIO]"; // ex.: https://www.continua.com.br (liga canonical/og:url)
+export const DOMINIO = "https://continuacorp.com.br"; // ex.: https://www.continua.com.br (liga canonical/og:url)
 export const CNPJ = ""; // só aparece no rodapé se preenchido
 export const WEBHOOK_LEADS = ""; // URL do CRM (POST JSON). Vazio = formulário não envia
 export const GA4_ID = ""; // vazio = sem rastreamento e sem banner de cookies
@@ -1321,11 +1321,11 @@ export function pageHead(path: PagePath | "/", jsonLd: readonly object[] = []) {
         ? [
             {
               property: "og:image",
-              content: `${DOMINIO.replace(/\/$/, "")}/og-image-1200x630.png`,
+              content: `${DOMINIO.replace(/\/$/, "")}/og-image.png`,
             },
             {
               name: "twitter:image",
-              content: `${DOMINIO.replace(/\/$/, "")}/og-image-1200x630.png`,
+              content: `${DOMINIO.replace(/\/$/, "")}/og-image.png`,
             },
           ]
         : []),
