@@ -1217,3 +1217,11 @@ textarea.control { min-height: 110px; resize: vertical; }
   .page-header.has-cover .ph-cover-shade { background: linear-gradient(180deg, rgba(11, 61, 51, 0.95) 0%, rgba(11, 61, 51, 0.9) 55%, rgba(11, 61, 51, 0.1) 100%); }
   .page-header.has-cover h1 { max-width: none; }
 }
+
+/* "Saiba mais" dos cartões de plano (abre/fecha sem JavaScript) */
+.plan-more { margin-top: auto; }
+.plan-more summary { cursor: pointer; font-weight: 600; font-size: 16px; color: #0B3D33; list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.plan-more summary::-webkit-details-marker { display: none; }
+.plan-more summary::after { content: "+"; font-size: 20px; line-height: 1; color: #4CAF7B; }
+.plan-more[open] summary::after { content: "\2212"; }
+.plan-more ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; color: #2E2E2E; }

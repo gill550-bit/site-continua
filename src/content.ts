@@ -487,7 +487,7 @@ export const content = {
       {
         icon: "files",
         title: "Tudo documentado",
-        text: "Fotos antes e depois, tempo registrado e histórico do imóvel no Passaporte.",
+        text: "Fotos antes e depois de cada serviço e histórico completo do imóvel, do chamado à conclusão.",
       },
     ],
     segmentosTitle: "Para quem é",
@@ -882,7 +882,14 @@ export const content = {
     h1: "Manutenção de ativos prediais por assinatura",
     cardsTitle: "Quatro soluções para o seu imóvel",
     lead: "Um único contrato para cuidar dos ativos do seu imóvel. Facilities e field service em civil, elétrica, hidráulica, mecânica e ar condicionado.",
-    sobProposta: "Indicado após o check-up",
+    saibaMais: "Saiba mais",
+    /** Itens que aparecem ao abrir "Saiba mais" em cada plano. Vazio = o link não aparece. */
+    saibaMaisItens: {
+      start: [] as string[],
+      essencial: [] as string[],
+      operacao: [] as string[],
+      gestao: [] as string[],
+    } as Record<string, string[]>,
     aPartirDe: "a partir de",
     porMes: "/mês",
     franquiaLabel: "Franquia por mês",
