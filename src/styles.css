@@ -1234,3 +1234,6 @@ textarea.control { min-height: 110px; resize: vertical; }
 .home-links .section-link { margin-top: 0; }
 .plan-card-body .section-link { margin-top: 0; }
 .home-links .section-link, .plan-card-body .section-link { font-size: 16px; }
+}
+#lovable-badge {
+display: none !important;
