@@ -13,7 +13,7 @@
   "mcp": {
     "server": {
       "name": "site-continua",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Site Continua"
     },
     "tools": [
@@ -65,6 +65,102 @@
           "type": "object",
           "properties": {},
           "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_site_texts",
+        "title": "Listar textos do site",
+        "description": "Listar os textos editáveis do site (caminho, texto atual e se já foi editado). Filtre por início do caminho, ex.: 'home', 'condominios', 'faq'.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "prefix": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Início do caminho, ex.: 'home.hero' ou 'faq'. Vazio lista tudo."
+            },
+            "search": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Trecho do texto atual para procurar."
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Pular os primeiros N resultados."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_site_text",
+        "title": "Alterar texto do site",
+        "description": "Trocar um texto do site pelo caminho (veja list_site_texts). A mudança aparece no site na hora. Só administradores.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Caminho do texto, ex.: 'home.subtitle'."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000,
+              "description": "Novo texto completo."
+            }
+          },
+          "required": [
+            "path",
+            "text"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "reset_site_text",
+        "title": "Voltar texto ao original",
+        "description": "Desfazer a edição de um texto e voltar ao texto original do site. Só administradores.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Caminho do texto, ex.: 'home.subtitle'."
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
         },
         "outputSchema": null
       }

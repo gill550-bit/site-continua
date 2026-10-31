@@ -102,7 +102,7 @@ export const content = {
     sent: "Confira seu e-mail para continuar.", failure: "Não foi possível continuar. Tente novamente.",
     reset: "Definir nova senha", save: "Salvar senha", saved: "Senha atualizada.",
     connect: "Conectar", to: "à CONTÍNUA", client: "Aplicativo", approve: "Permitir conexão", deny: "Cancelar conexão",
-    summary: "Esta conexão permite consultar o conteúdo do site em seu nome, sem enviar pedidos ou alterar dados.",
+    summary: "Esta conexão permite consultar e, se sua conta for administradora, editar os textos do site em seu nome.",
     boundary: "As permissões da sua conta continuam valendo.", profile: "Compartilhar seu perfil básico", shareEmail: "Compartilhar seu e-mail",
     extra: "Permissão adicional solicitada:", invalid: "Solicitação inválida ou expirada. Inicie a conexão novamente no seu agente.",
     retry: "Tentar novamente", signOut: "Trocar conta", account: "Conta conectada", destination: "Destino da conexão",
