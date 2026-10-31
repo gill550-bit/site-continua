@@ -11,3 +11,5 @@
 - [x] SEO (metadados, JSON-LD, robots/sitemap dinâmicos), cookie banner, fontes self-hosted, hero WebP responsivo.
 - [x] Testes (vitest), axe 0 violações, Lighthouse A11y/SEO 100.
 - [ ] Pendentes: WhatsApp, e-mail, domínio, CNPJ, webhook de leads, sócio engenheiro (nome/fotos), revisão jurídica da privacidade, og:image, política de preços (flags).
+- [x] Claude pode editar textos do site (só administrador)
+- [ ] Dar papel de administrador à conta do dono (aguarda o dono criar conta)
