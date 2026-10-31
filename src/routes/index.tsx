@@ -12,6 +12,8 @@ import { InstagramFeed } from "@/components/instagram-feed";
 import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
 import hero1536 from "@/assets/condominio-1536.webp";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("/", [organizationJsonLd()]),
@@ -20,6 +22,11 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const h = content.home;
+  useWebMCP({
+    name: "read_home_services", description: "Consultar os serviços apresentados na página inicial da CONTÍNUA.",
+    annotations: { readOnlyHint: true },
+    execute: () => runWebMCPTool("read_home_services", () => `${content.brand}: ${h.subtitle}\n${h.cuidamos.itens.map(({ label }) => label).join(", ")}`),
+  });
 
   const trustItems = [
     {

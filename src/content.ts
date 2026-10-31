@@ -96,6 +96,17 @@ export const anchorRows = [
 
 export const content = {
   brand: "CONTÍNUA",
+  integrations: {
+    login: "Acesso para integrações", email: "E-mail", password: "Senha", signIn: "Entrar", signUp: "Criar conta",
+    google: "Continuar com Google", lovable: "Continue with Lovable", forgot: "Esqueci minha senha",
+    sent: "Confira seu e-mail para continuar.", failure: "Não foi possível continuar. Tente novamente.",
+    reset: "Definir nova senha", save: "Salvar senha", saved: "Senha atualizada.",
+    connect: "Conectar", to: "à CONTÍNUA", client: "Aplicativo", approve: "Permitir conexão", deny: "Cancelar conexão",
+    summary: "Esta conexão permite consultar o conteúdo do site em seu nome, sem enviar pedidos ou alterar dados.",
+    boundary: "As permissões da sua conta continuam valendo.", profile: "Compartilhar seu perfil básico", shareEmail: "Compartilhar seu e-mail",
+    extra: "Permissão adicional solicitada:", invalid: "Solicitação inválida ou expirada. Inicie a conexão novamente no seu agente.",
+    retry: "Tentar novamente", signOut: "Trocar conta", account: "Conta conectada", destination: "Destino da conexão",
+  },
   slogan: "Seu imóvel em dia. Todos os dias.",
   service: "Manutenção predial por assinatura",
   ctaTo: "/contato",
@@ -359,6 +370,9 @@ export const content = {
 
   // ── Páginas (título/descrição/metadados) ──────────────────────────────────
   pages: {
+    "/login": { title: "Acesso para integrações | CONTÍNUA", description: "Entre na sua conta para autorizar uma integração de agentes com a CONTÍNUA.", text: "" },
+    "/reset-password": { title: "Nova senha | CONTÍNUA", description: "Defina uma nova senha para sua conta de integrações da CONTÍNUA.", text: "" },
+    "/.lovable/oauth/consent": { title: "Autorizar integração | CONTÍNUA", description: "Revise e autorize o acesso de um agente às ferramentas da CONTÍNUA.", text: "" },
     "/condominios": {
       title: "Condomínios | CONTÍNUA",
       description:
