@@ -9,8 +9,8 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep all site copy, public links, contact placeholders and commercial configuration in `src/content.ts` so later content updates have one source of truth.
-- Keep remote MCP tools read-only with an explicit public-content allowlist and managed OAuth client-claim verification; this prevents hidden commercial configuration and account data from leaking.
+- Keep default site copy, public links, contact placeholders and commercial configuration in `src/content.ts`; runtime text edits live only as path-keyed overrides in `site_text_overrides`, applied by `src/lib/site-text.ts` in the root loader, so the code stays the single source of defaults.
+- Remote MCP tools may read public content and edit only allowlisted `content` text leaves via admin-gated RLS (`has_role`), with managed OAuth client-claim verification; commercial configuration, contacts and integration screens stay non-editable so they cannot leak or be altered.
 - Keep browser-local WebMCP registrations in the components owning their visible controls and use the shared telemetry wrapper; this preserves screen scope and avoids collecting user content.
 - Preserve canonical same-origin return paths across integration sign-in, signup and consent; this prevents open redirects and lost authorizations.
 - Use TanStack file routes with shared site chrome (`site-shell`) and shared section components (`sections.tsx`) so each URL has independent metadata (`pageHead`) and consistent navigation.
