@@ -50,7 +50,7 @@ function setPath(path: string, value: string) {
     if (!next || typeof next !== "object") return;
     node = next as Record<string, unknown>;
   }
-  const last = keys[keys.length - 1];
+  const last = keys[keys.length - 1] ?? "";
   if (typeof node[last] === "string") node[last] = value;
 }
 
