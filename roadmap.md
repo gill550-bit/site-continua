@@ -1,5 +1,6 @@
 # Base do site CONTÍNUA
-- [ ] Integrações de agentes MCP com acesso seguro e ferramentas de leitura do site.
+- [x] Integrações de agentes MCP com OAuth e três ferramentas de leitura; ferramentas locais WebMCP na Home e FAQ.
+- [ ] Verificação completa da autorização: depende da primeira conta confirmada e da republicação do site.
 - [x] Identidade visual e conteúdo centralizado.
 - [x] Navegação, páginas provisórias e metadados próprios.
 - [x] Home, rodapé e WhatsApp com contato provisório.
