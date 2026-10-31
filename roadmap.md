@@ -1,4 +1,5 @@
 # Base do site CONTÍNUA
+- [ ] Integrações de agentes MCP com acesso seguro e ferramentas de leitura do site.
 - [x] Identidade visual e conteúdo centralizado.
 - [x] Navegação, páginas provisórias e metadados próprios.
 - [x] Home, rodapé e WhatsApp com contato provisório.
