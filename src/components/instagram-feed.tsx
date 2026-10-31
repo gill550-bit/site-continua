@@ -29,6 +29,7 @@ export function InstagramFeed() {
               width={320}
               height={320}
               loading="lazy"
+              decoding="async"
               className="feed-image"
             />
             <div className="feed-overlay">

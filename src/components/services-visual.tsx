@@ -40,10 +40,19 @@ export function ServicesVisual({ items }: { items: readonly Service[] }) {
               width={960}
               height={720}
               loading="lazy"
+              decoding="async"
               className="service-image"
             />
             <span className="service-chip">
-              <img src={m.icon} alt="" aria-hidden="true" width={22} height={22} />
+              <img
+                src={m.icon}
+                alt=""
+                aria-hidden="true"
+                width={22}
+                height={22}
+                loading="lazy"
+                decoding="async"
+              />
             </span>
             <div className="service-overlay">
               <h3>{i.label}</h3>

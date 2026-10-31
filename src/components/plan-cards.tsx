@@ -51,6 +51,7 @@ export function PlanCards() {
                 width={960}
                 height={600}
                 loading="lazy"
+                decoding="async"
               />
             )}
             <div className="plan-card-body">

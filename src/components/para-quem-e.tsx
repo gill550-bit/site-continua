@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { DirectButton } from "@/components/direct";
 import { content } from "@/content";
 import perfilCondominio from "@/assets/perfil-condominio-960x640.webp";
@@ -24,10 +26,15 @@ export function ParaQuemE() {
             width={960}
             height={640}
             loading="lazy"
+            decoding="async"
           />
           <div className="plan-card-body">
             <h3>{p.title}</h3>
             <p className="plan-description">{p.text}</p>
+            <Link to={p.link.to} className="section-link">
+              {p.link.label}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
             <div className="plan-cta">
               <DirectButton message={p.message} />
             </div>

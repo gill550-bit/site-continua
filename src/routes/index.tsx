@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, CircleCheck } from "lucide-react";
-import { content, organizationJsonLd, pageHead } from "@/content";
+import { content, faqJsonLd, organizationJsonLd, pageHead } from "@/content";
 import { DirectButton } from "@/components/direct";
 import { CtaFinal, Section, SectionHead } from "@/components/sections";
 import { FaqList } from "@/components/faq-list";
@@ -16,7 +16,7 @@ import { useWebMCP } from "use-webmcp-tool";
 import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("/", [organizationJsonLd()]),
+  head: () => pageHead("/", [organizationJsonLd(), faqJsonLd(content.faq.slice(0, 3))]),
   component: Index,
 });
 
@@ -114,6 +114,16 @@ function Index() {
       <Section tone="alt" className="cf-curve cf-from-white">
         <SectionHead title={h.cuidamos.title} />
         <ServicesVisual items={h.cuidamos.itens} />
+        <p className="home-links">
+          <Link to="/check-up" className="section-link">
+            {h.linksInternos.checkup}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+          <Link to="/compromissos" className="section-link">
+            {h.linksInternos.compromissos}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </p>
       </Section>
 
       {/* 4. FAIXA DE CONFIANÇA (TÉCNICO + 3 ITEMS) */}

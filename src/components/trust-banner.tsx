@@ -28,6 +28,7 @@ export function TrustBanner({ items }: { items: readonly TrustItem[] }) {
             width={400}
             height={480}
             loading="lazy"
+            decoding="async"
             className="trust-image"
           />
         </div>

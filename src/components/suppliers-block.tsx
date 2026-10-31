@@ -27,10 +27,11 @@ export function SuppliersBlock({ items }: { items: readonly SupplierItem[] }) {
       <div className="suppliers-image">
         <img
           src={sintomaCausa}
-          alt="Sintoma vs. Causa"
+          alt="Ilustração que compara o sintoma de um problema no imóvel com a causa por trás dele"
           width={400}
           height={530}
           loading="lazy"
+          decoding="async"
           className="cause-image"
         />
       </div>

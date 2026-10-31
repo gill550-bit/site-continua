@@ -1228,3 +1228,9 @@ textarea.control { min-height: 110px; resize: vertical; }
 .plan-more[open] summary::after { content: "\2212"; }
 .plan-more summary:focus-visible { outline: 3px solid #4CAF7B; outline-offset: 3px; }
 .plan-more ul { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; color: #2E2E2E; }
+
+/* Links internos da home (SEO): linha de links abaixo de "O que cuidamos" */
+.home-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 28px 0 0; }
+.home-links .section-link { margin-top: 0; }
+.plan-card-body .section-link { margin-top: 0; }
+.home-links .section-link, .plan-card-body .section-link { font-size: 16px; }

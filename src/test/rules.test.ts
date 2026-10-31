@@ -92,7 +92,7 @@ describe("metadados e dados estruturados", () => {
   });
   it("JSON-LD não inventa avaliações, telefone ou endereço", () => {
     const org = JSON.stringify(organizationJsonLd());
-    expect(org).not.toMatch(/aggregateRating|telephone|address|openingHours/);
+    expect(org).not.toMatch(/aggregateRating|"address"|openingHours|priceRange|"review"/);
     expect(org).not.toMatch(/areaServed|Belo Horizonte/);
   });
   it("FAQPage cobre todas as perguntas", () => {

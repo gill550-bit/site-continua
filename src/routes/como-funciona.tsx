@@ -105,6 +105,7 @@ function Page() {
           width={1536}
           height={1024}
           loading="lazy"
+          decoding="async"
         />
         <div className="cf-cta-shade" />
         <img className="cf-cta-mark" src={simbolo} alt="" aria-hidden="true" />

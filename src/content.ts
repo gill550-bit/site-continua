@@ -297,6 +297,11 @@ export const content = {
         ],
       },
     },
+    /** Links internos da home (texto âncora descritivo). */
+    linksInternos: {
+      checkup: "Ver o que o check-up avalia",
+      compromissos: "Nossos compromissos",
+    },
     paraQuem: {
       title: "Para quem é",
       lead: "Veja onde você se encaixa.",
@@ -306,6 +311,7 @@ export const content = {
           title: "Condomínio",
           text: "Prestador que some, gasto sem previsibilidade e a memória do prédio que vai embora quando o síndico muda.",
           alt: "Técnico de camisa verde-escura anota em uma prancheta na casa de bombas de um condomínio, acompanhado pelo síndico.",
+          link: { to: "/condominios", label: "Manutenção para condomínios" },
           message:
             "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para o meu condomínio.",
         },
@@ -314,6 +320,7 @@ export const content = {
           title: "Administradora",
           text: "Muitos prédios e prestadores, sem padrão e sem prova do serviço para mostrar ao síndico.",
           alt: "Gerente de contratos analisa um relatório impresso com fotos de imóveis, em uma mesa de escritório com pastas organizadas.",
+          link: { to: "/condominios", label: "Manutenção para condomínios" },
           message:
             "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para os prédios da minha administradora.",
         },
@@ -322,6 +329,7 @@ export const content = {
           title: "Empresa",
           text: "Manutenção só quando quebra e operação parada por uma falha que dava para evitar.",
           alt: "Dois técnicos de capacete branco vistoriam um quadro elétrico industrial ao lado de câmaras frigoríficas, acompanhados por um gerente com prancheta.",
+          link: { to: "/empresas", label: "Manutenção para empresas" },
           message:
             "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para a minha empresa.",
         },
@@ -1311,15 +1319,50 @@ export function whatsappMessage(pageTitle?: string) {
 export const formatBRL = (value: number) =>
   value.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
-const siteUrl = (path: string) =>
-  isPlaceholder(DOMINIO) ? null : `${DOMINIO.replace(/\/$/, "")}${path === "/" ? "" : path}`;
+/** URL canônica da página. A home leva barra final; o mesmo valor vale para canonical, og:url e sitemap. */
+export const siteUrl = (path: string) =>
+  isPlaceholder(DOMINIO) ? null : `${DOMINIO.replace(/\/$/, "")}${path}`;
+
+const BREADCRUMB_NOMES: Record<string, string> = {
+  "/condominios": "Condomínios",
+  "/empresas": "Empresas",
+  "/como-funciona": "Como funciona",
+  "/check-up": "Check-up",
+  "/planos": "Soluções",
+  "/compromissos": "Compromissos",
+  "/quem-somos": "Quem somos",
+  "/perguntas-frequentes": "Perguntas frequentes",
+  "/contato": "Contato",
+  "/privacidade": "Privacidade",
+};
+
+/** BreadcrumbList das páginas internas: Início > Nome da página. */
+export function breadcrumbJsonLd(path: string) {
+  const home = siteUrl("/");
+  const url = siteUrl(path);
+  const nome = BREADCRUMB_NOMES[path];
+  if (!home || !url || !nome) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: content.ui.home, item: home },
+      { "@type": "ListItem", position: 2, name: nome, item: url },
+    ],
+  };
+}
+
+const OG_IMAGE_ALT = "CONTÍNUA: manutenção predial por assinatura";
 
 export function pageHead(path: PagePath | "/", jsonLd: readonly object[] = []) {
   const page = path === "/" ? content.home : content.pages[path];
   const title = page.title;
   const url = siteUrl(path);
+  const breadcrumb = path === "/" ? null : breadcrumbJsonLd(path);
+  const dados = breadcrumb ? [...jsonLd, breadcrumb] : jsonLd;
+  const imagem = `${DOMINIO.replace(/\/$/, "")}/og-image.png`;
   return {
-    scripts: jsonLd.map((data) => ({
+    scripts: dados.map((data) => ({
       type: "application/ld+json",
       children: JSON.stringify(data),
     })),
@@ -1333,41 +1376,57 @@ export function pageHead(path: PagePath | "/", jsonLd: readonly object[] = []) {
       ...(url ? [{ property: "og:url", content: url }] : []),
       ...(url
         ? [
-            {
-              property: "og:image",
-              content: `${DOMINIO.replace(/\/$/, "")}/og-image.png`,
-            },
-            {
-              name: "twitter:image",
-              content: `${DOMINIO.replace(/\/$/, "")}/og-image.png`,
-            },
+            { property: "og:image", content: imagem },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+            { property: "og:image:alt", content: OG_IMAGE_ALT },
+            { name: "twitter:image", content: imagem },
+            { name: "twitter:image:alt", content: OG_IMAGE_ALT },
           ]
         : []),
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: page.description },
     ],
     links: url ? [{ rel: "canonical", href: url }] : [],
   };
 }
 
+/** Home: Organization + LocalBusiness e WebSite. Sem endereço, avaliações, horário nem faixa de preço. */
 export function organizationJsonLd() {
   const url = siteUrl("/");
-  const instagramUrl = getInstagramUrl();
-  return {
-    "@context": "https://schema.org",
+  const base = DOMINIO.replace(/\/$/, "");
+  const sameAs = REDES_SOCIAIS.map((r) => r.url);
+  const organizacao = {
     "@type": ["Organization", "LocalBusiness"],
-    name: "CONTÍNUA | Manutenção predial",
+    ...(url ? { "@id": `${url}#organizacao` } : {}),
+    name: "CONTÍNUA",
     slogan: content.slogan,
     description: content.home.description,
-    ...(url ? { url } : {}),
-    ...(instagramUrl ? { sameAs: [instagramUrl] } : {}),
+    ...(url
+      ? { url, logo: `${base}/favicon.png`, image: `${base}/og-image.png` }
+      : {}),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: `+${WHATSAPP_NUMERO}`,
+      availableLanguage: "pt-BR",
+    },
+    sameAs,
   };
+  const site = {
+    "@type": "WebSite",
+    name: "CONTÍNUA",
+    ...(url ? { url } : {}),
+  };
+  return { "@context": "https://schema.org", "@graph": [organizacao, site] };
 }
 
-export function faqJsonLd() {
+export function faqJsonLd(items: readonly { q: string; a: string }[] = content.faq) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: content.faq.map((item) => ({
+    mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },

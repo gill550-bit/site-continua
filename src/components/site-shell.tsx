@@ -13,7 +13,13 @@ import logoHorizontalBranco from "@/assets/logo-horizontal-branco.png";
 export function Brand({ branco = false }: { branco?: boolean }) {
   return (
     <Link to="/" className="brand" aria-label={content.brand}>
-      <img src={branco ? logoHorizontalBranco : logoHorizontal} alt={content.brand} />
+      <img
+        src={branco ? logoHorizontalBranco : logoHorizontal}
+        alt={content.brand}
+        width={620}
+        height={117}
+        decoding="async"
+      />
     </Link>
   );
 }

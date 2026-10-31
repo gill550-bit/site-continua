@@ -9,7 +9,8 @@ export const Route = createFileRoute("/robots.txt")({
         const sitemap = isPlaceholder(DOMINIO)
           ? ""
           : `\nSitemap: ${DOMINIO.replace(/\/$/, "")}/sitemap.xml\n`;
-        return new Response(`User-agent: *\nAllow: /\n${sitemap}`, {
+        const bloqueios = "Disallow: /login\nDisallow: /reset-password\nDisallow: /.lovable/\n";
+        return new Response(`User-agent: *\nAllow: /\n${bloqueios}${sitemap}`, {
           headers: { "Content-Type": "text/plain; charset=utf-8" },
         });
       },
