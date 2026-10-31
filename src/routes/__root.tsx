@@ -16,6 +16,8 @@ import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { content } from "@/content";
 import { captureUtm } from "@/lib/tracking";
+import { applySiteTexts } from "@/lib/site-text";
+import { getSiteTexts } from "@/lib/site-text.functions";
 
 function NotFoundComponent() {
   return (
@@ -67,6 +69,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: async () => {
+    const siteTexts = await getSiteTexts();
+    applySiteTexts(siteTexts);
+    return { siteTexts };
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -107,6 +114,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Edições de texto salvas pelo agente valem antes de as páginas renderizarem.
+  applySiteTexts(Route.useLoaderData()?.siteTexts ?? []);
   useEffect(() => {
     captureUtm();
   }, []);
