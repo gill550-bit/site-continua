@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 export const Route = createFileRoute("/reset-password")({
   head: () => pageHead("/reset-password"),
-  validateSearch: (search: Record<string, unknown>) => ({ next: oauthReturnPath(search.next) }),
+  validateSearch: (search: Record<string, unknown>) => ({ next: oauthReturnPath(search["next"]) }),
   component: Reset,
 });
 function Reset() {

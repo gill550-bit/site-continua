@@ -8,7 +8,7 @@ import { oauthRedirect, record } from "@/lib/oauth-details";
 export const Route = createFileRoute("/.lovable/oauth/consent")({
   ssr: false,
   head: () => pageHead("/.lovable/oauth/consent"),
-  validateSearch: (search: Record<string, unknown>) => ({ authorization_id: typeof search.authorization_id === "string" ? search.authorization_id : "" }),
+  validateSearch: (search: Record<string, unknown>) => ({ authorization_id: typeof search["authorization_id"] === "string" ? search["authorization_id"] : "" }),
   beforeLoad: async ({ search, location }) => {
     if (!search.authorization_id) throw new Error(content.integrations.invalid);
     const { data, error } = await supabase.auth.getSession();

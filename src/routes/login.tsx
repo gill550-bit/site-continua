@@ -10,7 +10,7 @@ import "@lovable.dev/cloud-auth-js/styles.css";
 
 export const Route = createFileRoute("/login")({
   head: () => pageHead("/login"),
-  validateSearch: (search: Record<string, unknown>) => ({ next: oauthReturnPath(search.next) }),
+  validateSearch: (search: Record<string, unknown>) => ({ next: oauthReturnPath(search["next"]) }),
   component: Login,
 });
 

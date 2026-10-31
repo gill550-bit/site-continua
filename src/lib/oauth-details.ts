@@ -1,5 +1,6 @@
-export function record(value: unknown): Record<string, unknown> {
-  return typeof value === "object" && value !== null ? value as Record<string, unknown> : {};
+type OAuthDetails = { redirect_url?: unknown; redirect_to?: unknown; redirect_uri?: unknown; client?: unknown; name?: unknown; scopes?: unknown; scope?: unknown };
+export function record(value: unknown): OAuthDetails {
+  return typeof value === "object" && value !== null ? value as OAuthDetails : {};
 }
 export function oauthRedirect(value: unknown): string | null {
   const data = record(value);
