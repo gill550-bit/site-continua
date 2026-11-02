@@ -91,6 +91,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
+    // Metricool (análise do site). Carrega de forma assíncrona.
+    scripts: [
+      {
+        children:
+          'function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"c72ecb38672534242449d7dff5020a3c"})});',
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
