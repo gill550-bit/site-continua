@@ -210,7 +210,7 @@ export function ContactForm() {
           <>
             <p className="form-status error">{t.falha}</p>
             <div className="calc-actions">
-              <WhatsappButton variant="outlineLight" message={fallback} />
+              <WhatsappButton variant="outlineLight" message={fallback} label={content.ui.whatsapp} />
             </div>
           </>
         )}

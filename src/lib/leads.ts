@@ -41,7 +41,7 @@ export function buildPayload(values: z.output<typeof leadSchema>, origem: string
     ...resto,
     consentimentoLgpd: consentimento,
     origem,
-    utm: getUtm(),
+    utm: JSON.stringify(getUtm() ?? {}),
     enviadoEm: new Date().toISOString(),
   };
 }
@@ -60,8 +60,19 @@ export async function submitLead(
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(buildPayload(values, origem)),
     });
-    return res.ok ? "enviado" : "erro";
-  } catch {
+    if (!res.ok) {
+      console.error("Formulário: o destino respondeu com erro", res.status);
+      return "erro";
+    }
+    // FormSubmit responde 200 com success "false" quando recusa o envio (ex.: e-mail ainda não ativado).
+    const corpo = (await res.json?.().catch(() => null)) as { success?: unknown; message?: string } | null;
+    if (corpo && (corpo.success === false || corpo.success === "false")) {
+      console.error("Formulário: envio recusado:", corpo.message);
+      return "erro";
+    }
+    return "enviado";
+  } catch (err) {
+    console.error("Formulário: falha de rede ao enviar", err);
     return "erro";
   }
 }
