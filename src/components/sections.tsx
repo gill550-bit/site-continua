@@ -221,7 +221,7 @@ export function StepList({
 }
 
 /** Fecha todas as páginas: o único convite é agendar a visita técnica. */
-export function CtaFinal({ direct = false }: { direct?: boolean }) {
+export function CtaFinal({ direct = false, message }: { direct?: boolean; message?: string }) {
   const { ctaFinal } = content;
   return (
     <section className="cta-final">
@@ -230,10 +230,10 @@ export function CtaFinal({ direct = false }: { direct?: boolean }) {
         <p>{ctaFinal.text}</p>
         <div className="cta-actions">
           {direct ? (
-            <DirectButton />
+            <DirectButton {...(message ? { message } : {})} />
           ) : (
             <>
-              <DirectButton variant="hero" />
+              <DirectButton variant="hero" {...(message ? { message } : {})} />
               <Button asChild variant="heroOutline" size="cta">
                 <Link to="/como-funciona">{content.home.secondary}</Link>
               </Button>

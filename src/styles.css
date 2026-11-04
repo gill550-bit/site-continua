@@ -94,6 +94,15 @@
 .desktop-nav { display: flex; gap: 6px; align-items: center; }
 .desktop-nav a { position: relative; font-size: 15.5px; font-weight: 600; letter-spacing: -.005em; color: var(--foreground); transition: color 150ms, background-color 150ms; white-space: nowrap; padding: 10px 14px; border-radius: 10px; }
 .desktop-nav a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--primary); transform: scaleX(0); transform-origin: left; transition: transform 200ms ease; }
+/* Submenu de Soluções (abre ao passar o mouse ou ao focar pelo teclado) */
+.nav-group { position: relative; }
+.nav-group > a { display: inline-flex; align-items: center; gap: 4px; }
+.nav-sub { position: absolute; top: 100%; left: 0; min-width: 230px; display: none; flex-direction: column; gap: 2px; padding: 8px; background: var(--background); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 18px 30px rgba(7, 43, 36, 0.12); z-index: 60; }
+.nav-group:hover .nav-sub, .nav-group:focus-within .nav-sub { display: flex; }
+.desktop-nav .nav-sub a { padding: 10px 12px; }
+.desktop-nav .nav-sub a::after { display: none; }
+.mobile-nav .mobile-sub { padding-left: 24px; font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { .desktop-nav a, .desktop-nav a::after { transition: none; } }
 .desktop-nav a:hover { color: var(--brand-text); background: rgba(76,175,123,.10); }
 .desktop-nav a:hover::after, .desktop-nav .is-active::after { transform: scaleX(1); }
 .desktop-nav .is-active { color: var(--brand-text); font-weight: 700; }

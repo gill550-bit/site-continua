@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdequacoesRouteImport } from './routes/adequacoes'
 import { Route as CheckUpRouteImport } from './routes/check-up'
 import { Route as ComoFuncionaRouteImport } from './routes/como-funciona'
 import { Route as CompromissosRouteImport } from './routes/compromissos'
@@ -18,9 +19,11 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EmpresasRouteImport } from './routes/empresas'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as NovasImplantacoesRouteImport } from './routes/novas-implantacoes'
 import { Route as PerguntasFrequentesRouteImport } from './routes/perguntas-frequentes'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as ProjetosRouteImport } from './routes/projetos'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -31,6 +34,11 @@ import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdequacoesRoute = AdequacoesRouteImport.update({
+  id: '/adequacoes',
+  path: '/adequacoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckUpRoute = CheckUpRouteImport.update({
@@ -73,6 +81,11 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NovasImplantacoesRoute = NovasImplantacoesRouteImport.update({
+  id: '/novas-implantacoes',
+  path: '/novas-implantacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PerguntasFrequentesRoute = PerguntasFrequentesRouteImport.update({
   id: '/perguntas-frequentes',
   path: '/perguntas-frequentes',
@@ -86,6 +99,11 @@ const PlanosRoute = PlanosRouteImport.update({
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosRoute = ProjetosRouteImport.update({
+  id: '/projetos',
+  path: '/projetos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuemSomosRoute = QuemSomosRouteImport.update({
@@ -122,6 +140,7 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/adequacoes': typeof AdequacoesRoute
   '/check-up': typeof CheckUpRoute
   '/como-funciona': typeof ComoFuncionaRoute
   '/compromissos': typeof CompromissosRoute
@@ -130,9 +149,11 @@ export interface FileRoutesByFullPath {
   '/empresas': typeof EmpresasRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/novas-implantacoes': typeof NovasImplantacoesRoute
   '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/projetos': typeof ProjetosRoute
   '/quem-somos': typeof QuemSomosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -142,6 +163,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/adequacoes': typeof AdequacoesRoute
   '/check-up': typeof CheckUpRoute
   '/como-funciona': typeof ComoFuncionaRoute
   '/compromissos': typeof CompromissosRoute
@@ -150,9 +172,11 @@ export interface FileRoutesByTo {
   '/empresas': typeof EmpresasRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/novas-implantacoes': typeof NovasImplantacoesRoute
   '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/projetos': typeof ProjetosRoute
   '/quem-somos': typeof QuemSomosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -163,6 +187,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/adequacoes': typeof AdequacoesRoute
   '/check-up': typeof CheckUpRoute
   '/como-funciona': typeof ComoFuncionaRoute
   '/compromissos': typeof CompromissosRoute
@@ -171,9 +196,11 @@ export interface FileRoutesById {
   '/empresas': typeof EmpresasRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/novas-implantacoes': typeof NovasImplantacoesRoute
   '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/projetos': typeof ProjetosRoute
   '/quem-somos': typeof QuemSomosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -185,6 +212,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/adequacoes'
     | '/check-up'
     | '/como-funciona'
     | '/compromissos'
@@ -193,9 +221,11 @@ export interface FileRouteTypes {
     | '/empresas'
     | '/login'
     | '/mcp'
+    | '/novas-implantacoes'
     | '/perguntas-frequentes'
     | '/planos'
     | '/privacidade'
+    | '/projetos'
     | '/quem-somos'
     | '/reset-password'
     | '/robots.txt'
@@ -205,6 +235,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/adequacoes'
     | '/check-up'
     | '/como-funciona'
     | '/compromissos'
@@ -213,9 +244,11 @@ export interface FileRouteTypes {
     | '/empresas'
     | '/login'
     | '/mcp'
+    | '/novas-implantacoes'
     | '/perguntas-frequentes'
     | '/planos'
     | '/privacidade'
+    | '/projetos'
     | '/quem-somos'
     | '/reset-password'
     | '/robots.txt'
@@ -225,6 +258,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/adequacoes'
     | '/check-up'
     | '/como-funciona'
     | '/compromissos'
@@ -233,9 +267,11 @@ export interface FileRouteTypes {
     | '/empresas'
     | '/login'
     | '/mcp'
+    | '/novas-implantacoes'
     | '/perguntas-frequentes'
     | '/planos'
     | '/privacidade'
+    | '/projetos'
     | '/quem-somos'
     | '/reset-password'
     | '/robots.txt'
@@ -246,6 +282,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdequacoesRoute: typeof AdequacoesRoute
   CheckUpRoute: typeof CheckUpRoute
   ComoFuncionaRoute: typeof ComoFuncionaRoute
   CompromissosRoute: typeof CompromissosRoute
@@ -254,9 +291,11 @@ export interface RootRouteChildren {
   EmpresasRoute: typeof EmpresasRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
+  NovasImplantacoesRoute: typeof NovasImplantacoesRoute
   PerguntasFrequentesRoute: typeof PerguntasFrequentesRoute
   PlanosRoute: typeof PlanosRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  ProjetosRoute: typeof ProjetosRoute
   QuemSomosRoute: typeof QuemSomosRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -272,6 +311,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/adequacoes': {
+      id: '/adequacoes'
+      path: '/adequacoes'
+      fullPath: '/adequacoes'
+      preLoaderRoute: typeof AdequacoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/check-up': {
@@ -330,6 +376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/novas-implantacoes': {
+      id: '/novas-implantacoes'
+      path: '/novas-implantacoes'
+      fullPath: '/novas-implantacoes'
+      preLoaderRoute: typeof NovasImplantacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/perguntas-frequentes': {
       id: '/perguntas-frequentes'
       path: '/perguntas-frequentes'
@@ -349,6 +402,13 @@ declare module '@tanstack/react-router' {
       path: '/privacidade'
       fullPath: '/privacidade'
       preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos': {
+      id: '/projetos'
+      path: '/projetos'
+      fullPath: '/projetos'
+      preLoaderRoute: typeof ProjetosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quem-somos': {
@@ -398,6 +458,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdequacoesRoute: AdequacoesRoute,
   CheckUpRoute: CheckUpRoute,
   ComoFuncionaRoute: ComoFuncionaRoute,
   CompromissosRoute: CompromissosRoute,
@@ -406,9 +467,11 @@ const rootRouteChildren: RootRouteChildren = {
   EmpresasRoute: EmpresasRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
+  NovasImplantacoesRoute: NovasImplantacoesRoute,
   PerguntasFrequentesRoute: PerguntasFrequentesRoute,
   PlanosRoute: PlanosRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  ProjetosRoute: ProjetosRoute,
   QuemSomosRoute: QuemSomosRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,

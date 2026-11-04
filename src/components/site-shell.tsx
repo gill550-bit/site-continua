@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Instagram, Linkedin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AREA_CLIENTE, CNPJ, content, REDES_SOCIAIS } from "@/content";
 import { SafetyNotice } from "@/components/sections";
@@ -38,11 +38,27 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label={content.ui.nav}>
-            {content.nav.map((item) => (
-              <Link key={item.to} to={item.to} activeProps={{ className: "is-active" }}>
-                {item.label}
-              </Link>
-            ))}
+            {content.nav.map((item) =>
+              item.sub ? (
+                <div key={item.to} className="nav-group">
+                  <Link to={item.to} activeOptions={{ exact: true }} activeProps={{ className: "is-active" }}>
+                    {item.label}
+                    <ChevronDown size={14} aria-hidden="true" />
+                  </Link>
+                  <div className="nav-sub">
+                    {item.sub.map((sub) => (
+                      <Link key={sub.to} to={sub.to} activeProps={{ className: "is-active" }}>
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link key={item.to} to={item.to} activeProps={{ className: "is-active" }}>
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
           <div className="header-actions">
             <a
@@ -70,15 +86,29 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {menu && (
           <nav id="menu-mobile" className="mobile-nav" aria-label={content.ui.nav}>
             {content.nav.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={closeMenu}
-                activeProps={{ className: "is-active" }}
-              >
-                {item.label}
-                <ArrowUpRight size={16} />
-              </Link>
+              <div key={item.to} className="mobile-nav-item">
+                <Link
+                  to={item.to}
+                  onClick={closeMenu}
+                  activeOptions={{ exact: true }}
+                  activeProps={{ className: "is-active" }}
+                >
+                  {item.label}
+                  <ArrowUpRight size={16} />
+                </Link>
+                {item.sub?.map((sub) => (
+                  <Link
+                    key={sub.to}
+                    to={sub.to}
+                    className="mobile-sub"
+                    onClick={closeMenu}
+                    activeProps={{ className: "is-active" }}
+                  >
+                    {sub.label}
+                    <ArrowUpRight size={16} />
+                  </Link>
+                ))}
+              </div>
             ))}
             <a
               href={AREA_CLIENTE.url}

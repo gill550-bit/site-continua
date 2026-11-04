@@ -1,3 +1,4 @@
+import type { FileRouteTypes } from "@/routeTree.gen";
 // ─────────────────────────────────────────────────────────────────────────────
 // CONTÍNUA — única fonte de textos, contatos, links e chaves de configuração.
 // Edite aqui; os componentes não precisam ser tocados.
@@ -409,6 +410,24 @@ export const content = {
       title: "CONTÍNUA | Manutenção de ativos prediais por assinatura",
       description:
         "Um único contrato para cuidar dos ativos do seu imóvel. Facilities e field service em civil, elétrica, hidráulica, mecânica e ar condicionado.",
+      text: "",
+    },
+    "/adequacoes": {
+      title: "Adequações e laudos | CONTÍNUA",
+      description:
+        "Laudos SPDA, elétricos e civis, adequações e correção de pendências de vistorias em imóveis existentes.",
+      text: "",
+    },
+    "/novas-implantacoes": {
+      title: "Novas implantações | CONTÍNUA",
+      description:
+        "Instalações elétricas, subestação, SPDA, hidráulica, ar condicionado e adaptação de espaços, de pequenas a grandes implantações.",
+      text: "",
+    },
+    "/projetos": {
+      title: "Projetos de engenharia | CONTÍNUA",
+      description:
+        "Projetos elétricos, hidrossanitários e civis feitos pela equipe de engenharia da CONTÍNUA.",
       text: "",
     },
     "/compromissos": {
@@ -900,6 +919,82 @@ export const content = {
   },
 
   // ── Planos ────────────────────────────────────────────────────────────────
+  solucoes: {
+    comeca: { title: "Como começa", passos: [
+      { title: "Fale conosco", text: "Chame no WhatsApp e conte o que o imóvel precisa." },
+      { title: "Visita técnica", text: "Nossa equipe avalia o local e entende o escopo com você." },
+      {
+        title: "Proposta e aprovação",
+        text: "Você recebe a proposta. Nada é executado sem a sua aprovação.",
+      },
+    ] },
+    paraQuemTitle: "Para quem",
+    adequacoes: {
+      h1: "Adequações para imóveis existentes",
+      lead: "Regularize e atualize o seu imóvel. Laudos, adequações e correção de pendências em civil, elétrica e hidráulica.",
+      mensagem: "Olá! Vim pelo site da CONTÍNUA e quero saber mais sobre adequações e laudos.",
+      fazemosTitle: "O que fazemos",
+      fazemos: [
+        { title: "Laudo SPDA", text: "Avaliação do sistema de proteção contra descargas atmosféricas." },
+        { title: "Laudo de instalações elétricas", text: "Avaliação das instalações elétricas do imóvel." },
+        { title: "Laudo de instalações civis", text: "Avaliação das condições civis do imóvel." },
+        {
+          title: "Adequação elétrica, hidráulica e civil",
+          text: "Ajustes para atualizar e regularizar as instalações existentes.",
+        },
+        { title: "Adequação a normas", text: "Adaptação do imóvel às normas técnicas aplicáveis." },
+        {
+          title: "Correção de pendências",
+          text: "Execução dos itens apontados em laudos, vistorias e notificações.",
+        },
+      ],
+      paraQuem: [
+        "Condomínios e administradoras",
+        "Empresas e indústrias",
+        "Quem recebeu um apontamento ou notificação de vistoria",
+        "Quem quer se antecipar antes de uma vistoria",
+      ],
+    },
+    novasImplantacoes: {
+      h1: "Novas implantações",
+      lead: "Estruture um espaço ou sistema do zero, de pequenas implantações a obras maiores.",
+      mensagem: "Olá! Vim pelo site da CONTÍNUA e quero saber mais sobre novas implantações.",
+      fazemosTitle: "O que implantamos",
+      fazemos: [
+        { title: "Instalações elétricas", text: "Infraestrutura e instalações elétricas novas." },
+        { title: "Subestação", text: "Implantação de subestação." },
+        { title: "SPDA", text: "Sistema de proteção contra descargas atmosféricas." },
+        { title: "Instalações hidráulicas", text: "Redes e instalações hidráulicas novas." },
+        { title: "Ar condicionado", text: "Instalação de sistemas de ar condicionado." },
+        {
+          title: "Reformas e adaptações de espaços",
+          text: "Adaptação de salas, escritórios e áreas do imóvel.",
+        },
+      ],
+      paraQuem: [
+        "Condomínios e administradoras",
+        "Empresas e indústrias",
+        "Desde pequenas implantações",
+        "Obra completa ou só uma parte, conforme você preferir",
+      ],
+    },
+    projetos: {
+      h1: "Projetos de engenharia",
+      lead: "Projetos elétricos, hidrossanitários e civis, feitos pela nossa equipe de engenharia.",
+      mensagem: "Olá! Vim pelo site da CONTÍNUA e quero saber mais sobre projetos de engenharia.",
+      fazemosTitle: "Projetos que desenvolvemos",
+      fazemos: [
+        { title: "Projeto elétrico", text: "Dimensionamento e documentação das instalações elétricas." },
+        { title: "Projeto hidrossanitário", text: "Redes de água e esgoto do imóvel." },
+        { title: "Projeto civil", text: "Projeto civil para obras, reformas e adaptações." },
+      ],
+      paraQuem: [
+        "Quem vai implantar, reformar ou adequar um imóvel",
+        "Contratação só do projeto",
+        "Ou projeto junto com a execução da obra",
+      ],
+    },
+  },
   planosPagina: {
     h1: "Manutenção de ativos prediais por assinatura",
     cardsTitle: "Quatro soluções para o seu imóvel",
@@ -1264,17 +1359,36 @@ export const content = {
   },
   nav: [
     { label: "Como funciona", to: "/como-funciona" },
-    { label: "Soluções", to: "/planos" },
+    {
+      label: "Soluções",
+      to: "/planos",
+      sub: [
+        { label: "Facilities", to: "/planos" },
+        { label: "Adequações", to: "/adequacoes" },
+        { label: "Novas implantações", to: "/novas-implantacoes" },
+        { label: "Projetos", to: "/projetos" },
+      ],
+    },
     { label: "Quem somos", to: "/quem-somos" },
     { label: "Perguntas", to: "/perguntas-frequentes" },
-  ] as const,
+  ] as readonly NavItem[],
   footerLinks: [
     { label: "Como funciona", to: "/como-funciona" },
     { label: "Soluções", to: "/planos" },
+    { label: "Adequações", to: "/adequacoes" },
+    { label: "Novas implantações", to: "/novas-implantacoes" },
+    { label: "Projetos", to: "/projetos" },
     { label: "Quem somos", to: "/quem-somos" },
     { label: "Perguntas", to: "/perguntas-frequentes" },
     { label: "Privacidade", to: "/privacidade" },
   ] as const,
+};
+
+type RotaTo = FileRouteTypes["to"];
+export type NavItem = {
+  label: string;
+  to: RotaTo;
+  sub?: readonly { label: string; to: RotaTo }[];
 };
 
 export type PagePath = keyof typeof content.pages;
@@ -1329,6 +1443,9 @@ const BREADCRUMB_NOMES: Record<string, string> = {
   "/como-funciona": "Como funciona",
   "/check-up": "Check-up",
   "/planos": "Soluções",
+  "/adequacoes": "Adequações",
+  "/novas-implantacoes": "Novas implantações",
+  "/projetos": "Projetos",
   "/compromissos": "Compromissos",
   "/quem-somos": "Quem somos",
   "/perguntas-frequentes": "Perguntas frequentes",

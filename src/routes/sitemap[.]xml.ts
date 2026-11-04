@@ -10,7 +10,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           return new Response("Sitemap indisponível: configure DOMINIO em src/content.ts.", {
             status: 404,
           });
-        const paths = ["/", ...Object.keys(content.pages)];
+        const fora = ["/login", "/reset-password", "/.lovable/oauth/consent"]; // fora do índice (robots/noindex)
+        const paths = ["/", ...Object.keys(content.pages).filter((p) => !fora.includes(p))];
         const urls = paths
           .map((p) => `  <url><loc>${siteUrl(p)}</loc></url>`)
           .join("\n");
