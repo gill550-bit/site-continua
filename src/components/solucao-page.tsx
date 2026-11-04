@@ -58,6 +58,7 @@ export function SolucaoPagina({ chave }: { chave: Chave }) {
   const grupos = "grupos" in t ? (t.grupos as readonly { titulo: string; itens: readonly Item[] }[]) : null;
   const destaque = "destaque" in t ? (t.destaque as { texto: string; botao: string }) : null;
   const itens = t.fazemos as readonly Item[];
+  const faixaFoto = "faixaFoto" in t ? (t.faixaFoto as string) : null;
   const contratar =
     "comoContratar" in t
       ? (t.comoContratar as { title: string; tom: "claro" | "escuro"; itens: readonly { title: string; text: string }[] })
@@ -125,6 +126,21 @@ export function SolucaoPagina({ chave }: { chave: Chave }) {
           <ul className="sol-grid">{itens.map(card)}</ul>
         )}
       </Section>
+
+      {faixaFoto && (
+        <div className="sol-faixa-foto">
+          <img
+            src={topoAdequacoes}
+            alt={content.solucoes.adequacoes.fotoAlt}
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="sol-faixa-foto-shade" aria-hidden="true" />
+          <p>{faixaFoto}</p>
+        </div>
+      )}
 
       <Section tone="alt">
         <SectionHead title={s.paraQuemTitle} />

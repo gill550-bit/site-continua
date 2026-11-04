@@ -930,7 +930,7 @@ export const content = {
       },
     ] },
     paraQuemTitle: "Para quem",
-    fale: "Fale com a gente",
+    fale: "Fale conosco",
     checkupLink: "Ou comece pelo check-up do seu imóvel",
     adequacoes: {
       fotoAlt: "Técnico medindo com ponteira de teste as conexões de um quadro elétrico.",
@@ -983,7 +983,7 @@ export const content = {
       ],
       destaque: {
         texto: "Recebeu um apontamento ou notificação de vistoria? Fale com a gente.",
-        botao: "Fale com a gente",
+        botao: "Fale conosco",
       },
       faixa: {
         texto: "Precisa de projeto para a adequação?",
@@ -992,7 +992,7 @@ export const content = {
       fecho: {
         title: "Antecipe-se à próxima vistoria.",
         text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
-        botao: "Fale com a gente",
+        botao: "Fale conosco",
       },
       paraQuem: [
         "Condomínios e administradoras",
@@ -1019,6 +1019,7 @@ export const content = {
           text: "Adaptação de salas, escritórios e áreas do imóvel.",
         },
       ],
+      faixaFoto: "Do projeto à instalação, com a mesma equipe.",
       paraQuem: ["Condomínios e administradoras", "Empresas e indústrias"],
       comoContratar: {
         title: "Como contratar",
@@ -1038,7 +1039,7 @@ export const content = {
       fecho: {
         title: "Vai implantar algo novo? Conte o que você precisa.",
         text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
-        botao: "Fale com a gente",
+        botao: "Fale conosco",
       },
     },
     projetos: {
@@ -1078,7 +1079,7 @@ export const content = {
       fecho: {
         title: "Conte o que o seu imóvel precisa.",
         text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
-        botao: "Fale com a gente",
+        botao: "Fale conosco",
       },
     },
   },

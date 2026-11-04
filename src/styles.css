@@ -1345,3 +1345,10 @@ textarea.control { min-height: 110px; resize: vertical; }
   .sol-destaque p { flex: 1 1 calc(100% - 50px); }
   .sol-btn-sm { width: 100%; justify-content: center; }
 }
+
+/* Faixa com foto (Novas implantações) */
+.sol-faixa-foto { position: relative; height: 220px; overflow: hidden; display: flex; align-items: center; background: #0B3D33; }
+.sol-faixa-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.sol-faixa-foto-shade { position: absolute; inset: 0; background: rgba(11, 61, 51, 0.8); }
+.sol-faixa-foto p { position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); font-family: var(--font-display); font-size: 32px; line-height: 1.2; font-weight: 700; color: #FFFFFF; }
+@media (max-width: 640px) { .sol-faixa-foto p { font-size: 24px; } }
