@@ -1248,3 +1248,56 @@ textarea.control { min-height: 110px; resize: vertical; }
   display: none !important;
 }
 .form-grid + .contact-cta { margin-top: 28px; }
+
+/* ── Páginas de solução (Adequações, Novas implantações, Projetos) ───────── */
+.sol-topo { position: relative; overflow: hidden; background: #0B3D33; color: #FFFFFF; display: flex; align-items: center; min-height: 380px; }
+.sol-topo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.sol-topo-shade { position: absolute; inset: 0; background: rgba(11, 61, 51, 0.8); }
+.sol-topo-inner { position: relative; width: 100%; max-width: 1320px; margin: auto; padding: 40px var(--gutter) 48px; }
+.sol-back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #FFFFFF; opacity: .9; margin-bottom: 22px; }
+.sol-back:hover { opacity: 1; text-decoration: underline; }
+.sol-selo { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 15px; font-weight: 500; color: #FFFFFF; }
+.sol-selo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4CAF7B; }
+.sol-topo h1 { margin: 0; font-size: 46px; line-height: 1.08; color: #FFFFFF; max-width: 18ch; }
+.sol-lead { margin: 16px 0 26px; font-size: 19px; color: #FFFFFF; max-width: 40em; }
+.sol-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
+.sol-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 20px; padding: 26px; transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+.sol-card:hover { transform: translateY(-4px); border-color: #4CAF7B; box-shadow: 0 14px 28px rgba(11, 61, 51, 0.1); }
+.sol-ico { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(76, 175, 123, 0.18); color: #0B3D33; margin-bottom: 16px; }
+.sol-card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 700; }
+.sol-card p { margin: 0; font-size: 16px; color: var(--muted-foreground); }
+.sol-faixa { background: #E5E7E9; }
+.sol-faixa-inner { max-width: 1320px; margin: auto; padding: 18px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.sol-faixa p { margin: 0; font-size: 16px; color: #2E2E2E; }
+.sol-faixa a { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; color: #0B3D33; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.sol-fecho .cta-actions { margin-top: 28px; }
+.sol-fecho-link { display: inline-block; margin-top: 18px; font-size: 16px; color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; opacity: .92; }
+.sol-fecho-link:hover { opacity: 1; }
+.sol-topo :focus-visible, .sol-fecho :focus-visible { outline-color: #4CAF7B; }
+@media (min-width: 640px) { .sol-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .sol-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) {
+  .sol-topo { min-height: 300px; }
+  .sol-topo-inner { padding: 28px var(--gutter) 34px; }
+  .sol-back { margin-bottom: 16px; }
+  .sol-topo h1 { font-size: 32px; max-width: none; overflow-wrap: anywhere; }
+  .sol-lead { font-size: 17px; margin: 12px 0 20px; }
+  .sol-faixa-inner { flex-direction: column; align-items: flex-start; }
+}
+/* Entrada suave ao rolar: só CSS; sem suporte ou com movimento reduzido, tudo aparece normalmente */
+@keyframes sol-sobe { from { opacity: 0.6; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sol-card { animation: sol-sobe 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .sol-card { transition: none; } .sol-card:hover { transform: none; } }
+
+/* Nestas páginas, o conteúdo nunca fica invisível: a entrada parte de 60% de opacidade. */
+.sol-page .step-list p, .sol-page .check-list li { font-size: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sol-page .step-list li { animation: sol-sobe 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .sol-page .step-list li { animation: none; } }

@@ -13,18 +13,21 @@ export function DirectButton({
   onDone,
   variant = "default",
   message,
+  label,
 }: {
   className?: string;
   onDone?: () => void;
   variant?: "default" | "hero";
   /** Mensagem pronta do WhatsApp. Se omitida, usa a mensagem padrão. */
   message?: string;
+  /** Texto do botão. Se omitido, usa o padrão do site. */
+  label?: string;
 }) {
   const openContact = useOpenContact();
   const url = getWhatsappUrl(WHATSAPP_NUMERO, message ?? whatsappMessage());
   const inner = (
     <>
-      {content.ui.direct}
+      {label ?? content.ui.direct}
       <WhatsappIcon />
     </>
   );

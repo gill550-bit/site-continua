@@ -1,35 +1,136 @@
+import { Link } from "@tanstack/react-router";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BookCheck,
+  ClipboardCheck,
+  CloudLightning,
+  Droplets,
+  Factory,
+  HardHat,
+  ListChecks,
+  PaintRoller,
+  PlugZap,
+  Snowflake,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import { content } from "@/content";
-import { CheckList, CtaFinal, PageHeader, Section, SectionHead, StepList } from "@/components/sections";
+import { CheckList, CtaFinal, Section, SectionHead, StepList } from "@/components/sections";
+import { DirectButton } from "@/components/direct";
+import topoAdequacoes from "@/assets/topo-adequacoes.webp";
+import topoNovas from "@/assets/topo-novas-implantacoes.webp";
+import topoProjetos from "@/assets/topo-projetos.webp";
 
 type Chave = "adequacoes" | "novasImplantacoes" | "projetos";
+
+const fotos: Record<Chave, { src: string; w: number; h: number }> = {
+  adequacoes: { src: topoAdequacoes, w: 1600, h: 900 },
+  novasImplantacoes: { src: topoNovas, w: 1600, h: 900 },
+  projetos: { src: topoProjetos, w: 1376, h: 768 },
+};
+
+const icones = {
+  raio: Zap,
+  raios: CloudLightning,
+  plug: PlugZap,
+  prancheta: ClipboardCheck,
+  chave: Wrench,
+  livro: BookCheck,
+  lista: ListChecks,
+  fabrica: Factory,
+  gota: Droplets,
+  floco: Snowflake,
+  rolo: PaintRoller,
+  capacete: HardHat,
+} as const;
 
 /** Página de solução (Adequações, Novas implantações, Projetos): mesmo layout, textos no content.ts. */
 export function SolucaoPagina({ chave }: { chave: Chave }) {
   const s = content.solucoes;
   const t = s[chave];
+  const foto = fotos[chave];
+  const faixa = "faixa" in t ? (t.faixa as { texto: string; link: string; to: string }) : null;
+  const fecho = "fecho" in t ? (t.fecho as { title: string; text: string; botao: string }) : null;
   return (
-    <>
-      <PageHeader h1={t.h1} lead={t.lead} />
+    <div className="sol-page">
+      <header className="sol-topo">
+        <img
+          className="sol-topo-img"
+          src={foto.src}
+          alt={t.fotoAlt}
+          width={foto.w}
+          height={foto.h}
+          decoding="async"
+        />
+        <div className="sol-topo-shade" aria-hidden="true" />
+        <div className="sol-topo-inner">
+          <Link to="/" className="sol-back">
+            <ArrowLeft size={16} aria-hidden="true" />
+            {content.ui.back}
+          </Link>
+          <p className="sol-selo">{content.slogan}</p>
+          <h1>{t.h1}</h1>
+          <p className="sol-lead">{t.lead}</p>
+          <DirectButton variant="hero" message={t.mensagem} label={s.fale} />
+        </div>
+      </header>
+
       <Section>
         <SectionHead title={t.fazemosTitle} />
-        <ul className="card-grid" style={{ gap: 14 }}>
-          {t.fazemos.map((i) => (
-            <li key={i.title} className="note-card">
-              <h3>{i.title}</h3>
-              <p>{i.text}</p>
-            </li>
-          ))}
+        <ul className="sol-grid">
+          {t.fazemos.map((i) => {
+            const Ico = icones[i.icone as keyof typeof icones] ?? Wrench;
+            return (
+              <li key={i.title} className="sol-card">
+                <span className="sol-ico" aria-hidden="true">
+                  <Ico size={24} />
+                </span>
+                <h3>{i.title}</h3>
+                <p>{i.text}</p>
+              </li>
+            );
+          })}
         </ul>
       </Section>
-      <Section tone="alt">
+
+      {faixa && (
+        <div className="sol-faixa">
+          <div className="sol-faixa-inner">
+            <p>{faixa.texto}</p>
+            <Link to={faixa.to as "/"}>
+              {faixa.link}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      )}
+
+      <Section>
         <SectionHead title={s.paraQuemTitle} />
         <CheckList items={t.paraQuem} />
       </Section>
-      <Section>
+      <Section tone="alt">
         <SectionHead title={s.comeca.title} />
         <StepList items={s.comeca.passos} />
       </Section>
-      <CtaFinal direct message={t.mensagem} />
-    </>
+
+      {fecho ? (
+        <section className="cta-final sol-fecho">
+          <div className="section-inner">
+            <h2>{fecho.title}</h2>
+            <p>{fecho.text}</p>
+            <div className="cta-actions">
+              <DirectButton variant="hero" message={t.mensagem} label={fecho.botao} />
+            </div>
+            <Link to="/check-up" className="sol-fecho-link">
+              {s.checkupLink}
+            </Link>
+          </div>
+        </section>
+      ) : (
+        <CtaFinal direct message={t.mensagem} label={s.fale} />
+      )}
+    </div>
   );
 }
