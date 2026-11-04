@@ -979,12 +979,27 @@ export const content = {
           text: "Adaptação de salas, escritórios e áreas do imóvel.",
         },
       ],
-      paraQuem: [
-        "Condomínios e administradoras",
-        "Empresas e indústrias",
-        "Desde pequenas implantações",
-        "Obra completa ou só uma parte, conforme você preferir",
-      ],
+      paraQuem: ["Condomínios e administradoras", "Empresas e indústrias"],
+      comoContratar: {
+        title: "Como contratar",
+        tom: "claro",
+        itens: [
+          { title: "Do tamanho que você precisa", text: "De pequenas implantações a obras maiores." },
+          {
+            title: "Obra completa ou só uma parte",
+            text: "Você escolhe o que a Contínua executa.",
+          },
+        ],
+      },
+      faixa: {
+        texto: "Precisa do projeto antes da obra?",
+        links: [{ label: "Projetos", to: "/projetos" }],
+      },
+      fecho: {
+        title: "Vai implantar algo novo? Conte o que você precisa.",
+        text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
+        botao: "Fale com a gente",
+      },
     },
     projetos: {
       fotoAlt: "Mesa com projetos impressos, notebook, capacete de obra e trena em um escritório com vista para a cidade.",
@@ -1004,6 +1019,7 @@ export const content = {
       ],
       comoContratar: {
         title: "Como contratar",
+        tom: "escuro",
         itens: [
           { title: "Só o projeto", text: "Você contrata apenas o projeto." },
           {

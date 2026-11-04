@@ -55,7 +55,7 @@ export function SolucaoPagina({ chave }: { chave: Chave }) {
   const fecho = "fecho" in t ? (t.fecho as { title: string; text: string; botao: string }) : null;
   const contratar =
     "comoContratar" in t
-      ? (t.comoContratar as { title: string; itens: readonly { title: string; text: string }[] })
+      ? (t.comoContratar as { title: string; tom: "claro" | "escuro"; itens: readonly { title: string; text: string }[] })
       : null;
   return (
     <div className="sol-page">
@@ -104,9 +104,9 @@ export function SolucaoPagina({ chave }: { chave: Chave }) {
         <CheckList items={t.paraQuem} />
       </Section>
       {contratar && (
-        <Section tone="dark">
+        <Section tone={contratar.tom === "escuro" ? "dark" : "default"}>
           <SectionHead title={contratar.title} />
-          <ul className="sol-contrata">
+          <ul className={contratar.tom === "escuro" ? "sol-contrata" : "sol-contrata sol-contrata-claro"}>
             {contratar.itens.map((i) => (
               <li key={i.title}>
                 <h3>{i.title}</h3>
