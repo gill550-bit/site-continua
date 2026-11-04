@@ -1247,3 +1247,4 @@ textarea.control { min-height: 110px; resize: vertical; }
 #lovable-badge {
   display: none !important;
 }
+.form-grid + .contact-cta { margin-top: 28px; }

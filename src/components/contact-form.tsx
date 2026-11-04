@@ -6,10 +6,10 @@ import { WhatsappButton } from "@/components/whatsapp";
 import { leadSchema, maskWhatsapp, submitLead } from "@/lib/leads";
 import { track } from "@/lib/tracking";
 
-type Campo = "nome" | "whatsapp" | "voceE" | "local" | "email" | "consentimento";
+type Campo = "nome" | "whatsapp" | "voceE" | "motivo" | "email" | "consentimento";
 type Status = "idle" | "enviando" | "enviado" | "indisponivel" | "erro";
 
-const ordem: readonly Campo[] = ["nome", "whatsapp", "voceE", "local", "email", "consentimento"];
+const ordem: readonly Campo[] = ["nome", "whatsapp", "voceE", "motivo", "email", "consentimento"];
 
 /** Formulário de pedido de check-up. Nunca declara sucesso sem destino configurado. */
 export function ContactForm() {
@@ -19,7 +19,7 @@ export function ContactForm() {
     nome: "",
     whatsapp: "",
     voceE: "",
-    local: "",
+    motivo: "",
     email: "",
     mensagem: "",
     website: "",
@@ -71,7 +71,7 @@ export function ContactForm() {
     );
   }
 
-  const fallback = `Olá! Tentei agendar uma visita técnica pelo site da CONTÍNUA. Nome: ${v.nome}. Local: ${v.local}.`;
+  const fallback = `Olá! Tentei enviar uma mensagem pelo site da CONTÍNUA. Nome: ${v.nome}.`;
   const erro = (c: Campo) =>
     erros[c] ? { "aria-invalid": true as const, "aria-describedby": `erro-${c}` } : {};
   const msgErro = (c: Campo) =>
@@ -132,17 +132,23 @@ export function ContactForm() {
         {msgErro("voceE")}
       </div>
       <div className="field">
-        <label htmlFor="f-local">{f.local} *</label>
-        <input
-          id="f-local"
-          name="local"
+        <label htmlFor="f-motivo">{f.motivo} *</label>
+        <select
+          id="f-motivo"
+          name="motivo"
           className="control"
-          autoComplete="address-level2"
-          value={v.local}
-          onChange={set("local")}
-          {...erro("local")}
-        />
-        {msgErro("local")}
+          value={v.motivo}
+          onChange={set("motivo")}
+          {...erro("motivo")}
+        >
+          <option value="">Selecione…</option>
+          {f.motivos.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+        {msgErro("motivo")}
       </div>
       <div className="field full">
         <label htmlFor="f-email">{f.email}</label>

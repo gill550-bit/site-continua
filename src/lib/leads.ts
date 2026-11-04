@@ -10,7 +10,9 @@ export const leadSchema = z.object({
   voceE: z.enum(["sindico", "administradora", "empresa", "outro"], {
     errorMap: () => ({ message: e.voceE }),
   }),
-  local: z.string().trim().min(3, e.local),
+  motivo: z.enum(["facilities", "adequacoes", "novas-implantacoes", "projetos", "outro"], {
+    errorMap: () => ({ message: e.motivo }),
+  }),
   email: z.string().trim().email(e.email).or(z.literal("")),
   mensagem: z.string().trim().max(1000).optional().default(""),
   consentimento: z.literal(true, { errorMap: () => ({ message: e.consentimento }) }),
@@ -33,6 +35,9 @@ export type SubmitResult = "enviado" | "indisponivel" | "erro";
 export function buildPayload(values: z.output<typeof leadSchema>, origem: string) {
   const { website: _website, consentimento, ...resto } = values;
   return {
+    _subject: `Contato pelo site: ${values.motivo} (${values.nome})`,
+    _template: "table",
+    _captcha: "false",
     ...resto,
     consentimentoLgpd: consentimento,
     origem,
@@ -52,7 +57,7 @@ export async function submitLead(
   try {
     const res = await doFetch(webhook, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(buildPayload(values, origem)),
     });
     return res.ok ? "enviado" : "erro";

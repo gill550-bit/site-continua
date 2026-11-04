@@ -31,7 +31,7 @@ export const REDES_SOCIAIS = [
 ] as const;
 export const DOMINIO = "https://continuacorp.com.br"; // ex.: https://www.continua.com.br (liga canonical/og:url)
 export const CNPJ = ""; // só aparece no rodapé se preenchido
-export const WEBHOOK_LEADS = ""; // URL do CRM (POST JSON). Vazio = formulário não envia
+export const WEBHOOK_LEADS = "https://formsubmit.co/ajax/gilliard@continuacorp.com.br"; // Formulário de contato → e-mail (FormSubmit). Vazio = formulário não envia
 export const GA4_ID = ""; // vazio = sem rastreamento e sem banner de cookies
 export const META_PIXEL_ID = "";
 export const MOSTRAR_PRECOS = false; // true = "a partir de R$ …" nos planos
@@ -451,7 +451,7 @@ export const content = {
     "/contato": {
       title: "Contato | CONTÍNUA",
       description:
-        "Peça o check-up do seu imóvel. Um técnico especializado visita, avalia cada sistema e entrega o Relatório de Saúde em até 5 dias.",
+        "Fale com a CONTÍNUA: manutenção por assinatura, adequações, novas implantações e projetos. Envie sua mensagem ou chame no WhatsApp.",
       text: "",
     },
     "/privacidade": {
@@ -1230,8 +1230,8 @@ export const content = {
 
   // ── Contato / formulário ──────────────────────────────────────────────────
   contato: {
-    h1: "Peça o check-up do seu imóvel.",
-    lead: "Um técnico especializado visita o imóvel, avalia cada sistema com você e entrega o Relatório de Saúde em até 5 dias. Você decide depois.",
+    h1: "Fale conosco.",
+    lead: "Conte o que você precisa e a nossa equipe retorna o contato. Se preferir, chame direto no WhatsApp.",
     form: {
       nome: "Nome",
       whatsapp: "WhatsApp",
@@ -1239,22 +1239,29 @@ export const content = {
       opcoes: [
         { value: "sindico", label: "Síndico ou conselho" },
         { value: "administradora", label: "Administradora de condomínios" },
-        { value: "empresa", label: "Empresa" },
+        { value: "empresa", label: "Empresa ou indústria" },
         { value: "outro", label: "Outro" },
       ],
-      local: "Bairro e cidade",
+      motivo: "Motivo do contato",
+      motivos: [
+        { value: "facilities", label: "Facilities (manutenção por assinatura)" },
+        { value: "adequacoes", label: "Adequações e laudos" },
+        { value: "novas-implantacoes", label: "Novas implantações" },
+        { value: "projetos", label: "Projetos de engenharia" },
+        { value: "outro", label: "Outro assunto" },
+      ],
       email: "E-mail (opcional)",
       mensagem: "Mensagem (opcional)",
       consentimento:
-        "Concordo com o uso dos meus dados para contato sobre o check-up, conforme a Política de Privacidade.",
-      enviar: "Fale conosco",
+        "Concordo com o uso dos meus dados para contato sobre o meu pedido, conforme a Política de Privacidade.",
+      enviar: "Enviar mensagem",
       enviando: "Enviando…",
       obrigatorio: "Campo obrigatório",
       erros: {
         nome: "Informe seu nome.",
         whatsapp: "Informe um WhatsApp com DDD, ex.: (31) 99999-9999.",
         voceE: "Escolha uma opção.",
-        local: "Informe o bairro e a cidade.",
+        motivo: "Escolha o motivo do contato.",
         email: "Informe um e-mail válido.",
         consentimento: "Para continuar, marque o consentimento.",
       },
@@ -1263,12 +1270,12 @@ export const content = {
     falha:
       "Não foi possível enviar agora. Seus dados não foram perdidos: tente de novo em instantes ou fale com a gente pelo WhatsApp.",
     sucesso: {
-      title: "Recebemos o seu pedido.",
+      title: "Recebemos a sua mensagem.",
       agoraTitle: "O que acontece agora",
       passos: [
-        "Entramos em contato para agendar o check-up.",
-        "Um técnico especializado faz o check-up do imóvel com você.",
-        "Você recebe o Relatório de Saúde em até 5 dias.",
+        "Nossa equipe lê a sua mensagem.",
+        "Entramos em contato pelo WhatsApp ou e-mail informado.",
+        "Combinamos a visita técnica, se for o caso. Nada é executado sem a sua aprovação.",
       ],
     },
     laterais: { whatsapp: "WhatsApp", email: "E-mail" },
@@ -1282,7 +1289,7 @@ export const content = {
     secoes: [
       {
         title: "Quais dados coletamos",
-        text: "Nome, WhatsApp, e-mail, tipo de imóvel e localização aproximada, informados via Instagram Direct ou WhatsApp. Durante o atendimento, também fotos, vídeos e descrições do imóvel enviados por você ou feitos pela equipe. Se ativarmos ferramentas de análise, dados de navegação, somente com o seu consentimento.",
+        text: "Nome, WhatsApp, e-mail, tipo de cliente, motivo do contato e mensagem, informados pelo formulário do site, pelo Instagram Direct ou pelo WhatsApp. Durante o atendimento, também fotos, vídeos e descrições do imóvel enviados por você ou feitos pela equipe. Se ativarmos ferramentas de análise, dados de navegação, somente com o seu consentimento.",
       },
       {
         title: "Para que usamos",
@@ -1290,11 +1297,11 @@ export const content = {
       },
       {
         title: "Base legal",
-        text: "Consentimento (Instagram Direct, WhatsApp e cookies de análise), execução de contrato ou de procedimentos preliminares a ele (check-up e atendimento) e cumprimento de obrigação legal.",
+        text: "Consentimento (formulário do site, Instagram Direct, WhatsApp e cookies de análise), execução de contrato ou de procedimentos preliminares a ele (check-up e atendimento) e cumprimento de obrigação legal.",
       },
       {
         title: "Compartilhamento",
-        text: "Não vendemos dados. Podemos compartilhá-los com fornecedores que nos ajudam a prestar o serviço (como sistemas de atendimento e armazenamento), sob o dever de proteção, e com autoridades, quando a lei exigir.",
+        text: "Não vendemos dados. Podemos compartilhá-los com fornecedores que nos ajudam a prestar o serviço (como o serviço que entrega as mensagens do formulário do site ao nosso e-mail, sistemas de atendimento e armazenamento), sob o dever de proteção, e com autoridades, quando a lei exigir.",
       },
       {
         title: "Por quanto tempo guardamos",
@@ -1371,6 +1378,7 @@ export const content = {
     },
     { label: "Quem somos", to: "/quem-somos" },
     { label: "Perguntas", to: "/perguntas-frequentes" },
+    { label: "Contato", to: "/contato" },
   ] as readonly NavItem[],
   footerLinks: [
     { label: "Como funciona", to: "/como-funciona" },
@@ -1380,6 +1388,7 @@ export const content = {
     { label: "Projetos", to: "/projetos" },
     { label: "Quem somos", to: "/quem-somos" },
     { label: "Perguntas", to: "/perguntas-frequentes" },
+    { label: "Contato", to: "/contato" },
     { label: "Privacidade", to: "/privacidade" },
   ] as const,
 };

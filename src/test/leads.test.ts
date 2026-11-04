@@ -6,7 +6,7 @@ const valido = {
   nome: "Maria Souza",
   whatsapp: "(31) 99999-9999",
   voceE: "sindico" as const,
-  local: "Venda Nova, Belo Horizonte",
+  motivo: "facilities" as const,
   email: "",
   mensagem: "",
   consentimento: true as const,

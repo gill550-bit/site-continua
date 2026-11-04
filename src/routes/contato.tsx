@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { content, pageHead } from "@/content";
 import { PageHeader, Section } from "@/components/sections";
+import { ContactForm } from "@/components/contact-form";
 import { DirectButton } from "@/components/direct";
 
 export const Route = createFileRoute("/contato")({
@@ -14,10 +15,9 @@ function Page() {
     <>
       <PageHeader h1={c.h1} lead={c.lead} />
       <Section>
-        <div className="contact-simple">
-          <div className="contact-cta">
-            <DirectButton />
-          </div>
+        <ContactForm />
+        <div className="contact-cta">
+          <DirectButton />
         </div>
       </Section>
     </>
