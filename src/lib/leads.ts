@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { content, WEBHOOK_LEADS } from "@/content";
+import { content, FORM_ACCESS_KEY, WEBHOOK_LEADS } from "@/content";
 import { getUtm } from "@/lib/tracking";
 
 const e = content.contato.form.erros;
@@ -35,9 +35,9 @@ export type SubmitResult = "enviado" | "indisponivel" | "erro";
 export function buildPayload(values: z.output<typeof leadSchema>, origem: string) {
   const { website: _website, consentimento, ...resto } = values;
   return {
-    _subject: `Contato pelo site: ${values.motivo} (${values.nome})`,
-    _template: "table",
-    _captcha: "false",
+    ...(FORM_ACCESS_KEY ? { access_key: FORM_ACCESS_KEY } : {}),
+    subject: `Contato pelo site: ${values.motivo} (${values.nome})`,
+    from_name: "Site CONTÍNUA",
     ...resto,
     consentimentoLgpd: consentimento,
     origem,
@@ -53,7 +53,8 @@ export async function submitLead(
   doFetch: typeof fetch = fetch,
 ): Promise<SubmitResult> {
   if (values.website) return "enviado"; // robô: finge sucesso, não envia
-  if (!webhook) return "indisponivel"; // nunca declarar sucesso sem destino configurado
+  const semChave = webhook.includes("web3forms") && !FORM_ACCESS_KEY;
+  if (!webhook || semChave) return "indisponivel"; // nunca declarar sucesso sem destino configurado
   try {
     const res = await doFetch(webhook, {
       method: "POST",
@@ -64,7 +65,7 @@ export async function submitLead(
       console.error("Formulário: o destino respondeu com erro", res.status);
       return "erro";
     }
-    // FormSubmit responde 200 com success "false" quando recusa o envio (ex.: e-mail ainda não ativado).
+    // O serviço responde 200 com success false quando recusa o envio.
     const corpo = (await res.json?.().catch(() => null)) as { success?: unknown; message?: string } | null;
     if (corpo && (corpo.success === false || corpo.success === "false")) {
       console.error("Formulário: envio recusado:", corpo.message);

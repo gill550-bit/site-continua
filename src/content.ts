@@ -31,7 +31,8 @@ export const REDES_SOCIAIS = [
 ] as const;
 export const DOMINIO = "https://continuacorp.com.br"; // ex.: https://www.continua.com.br (liga canonical/og:url)
 export const CNPJ = ""; // só aparece no rodapé se preenchido
-export const WEBHOOK_LEADS = "https://formsubmit.co/ajax/gilliard@continuacorp.com.br"; // Formulário de contato → e-mail (FormSubmit). Vazio = formulário não envia
+export const WEBHOOK_LEADS = "https://api.web3forms.com/submit"; // Formulário de contato → e-mail (Web3Forms). Vazio = formulário não envia
+export const FORM_ACCESS_KEY = ""; // Chave pública do Web3Forms (recebida por e-mail em web3forms.com). Vazio = formulário não envia
 export const GA4_ID = ""; // vazio = sem rastreamento e sem banner de cookies
 export const META_PIXEL_ID = "";
 export const MOSTRAR_PRECOS = false; // true = "a partir de R$ …" nos planos

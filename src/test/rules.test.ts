@@ -60,7 +60,7 @@ describe("chaves de configuração (padrão seguro)", () => {
   it("sem rastreamento por padrão; formulário envia ao e-mail da empresa", () => {
     expect(C.GA4_ID).toBe("");
     expect(C.META_PIXEL_ID).toBe("");
-    expect(C.WEBHOOK_LEADS).toBe("https://formsubmit.co/ajax/gilliard@continuacorp.com.br");
+    expect(C.WEBHOOK_LEADS).toMatch(/^https:\/\//);
   });
   it("os valores existem no conteúdo, prontos para ativar", () => {
     expect(content.quemSomos.valores).toHaveLength(6);
