@@ -989,19 +989,41 @@ export const content = {
     projetos: {
       fotoAlt: "Mesa com projetos impressos, notebook, capacete de obra e trena em um escritório com vista para a cidade.",
       h1: "Projetos de engenharia",
-      lead: "Projetos elétricos, hidrossanitários e civis, feitos pela nossa equipe de engenharia.",
+      lead: "Projeto elétrico, hidrossanitário e civil, feito pela nossa equipe de engenharia.",
       mensagem: "Olá! Vim pelo site da CONTÍNUA e quero saber mais sobre projetos de engenharia.",
       fazemosTitle: "Projetos que desenvolvemos",
       fazemos: [
         { icone: "raio", title: "Projeto elétrico", text: "Dimensionamento e documentação das instalações elétricas." },
         { icone: "gota", title: "Projeto hidrossanitário", text: "Redes de água e esgoto do imóvel." },
-        { icone: "capacete", title: "Projeto civil", text: "Projeto civil para obras, reformas e adaptações." },
+        { icone: "capacete", title: "Projeto civil", text: "Projeto para obras, reformas e adaptações." },
       ],
       paraQuem: [
+        "Condomínios e administradoras",
+        "Empresas e indústrias",
         "Quem vai implantar, reformar ou adequar um imóvel",
-        "Contratação só do projeto",
-        "Ou projeto junto com a execução da obra",
       ],
+      comoContratar: {
+        title: "Como contratar",
+        itens: [
+          { title: "Só o projeto", text: "Você contrata apenas o projeto." },
+          {
+            title: "Projeto e obra",
+            text: "O projeto junto com a execução da obra, com a mesma equipe.",
+          },
+        ],
+      },
+      faixa: {
+        texto: "Já tem o projeto e precisa executar?",
+        links: [
+          { label: "Novas implantações", to: "/novas-implantacoes" },
+          { label: "Adequações", to: "/adequacoes" },
+        ],
+      },
+      fecho: {
+        title: "Conte o que o seu imóvel precisa.",
+        text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
+        botao: "Fale com a gente",
+      },
     },
   },
   planosPagina: {

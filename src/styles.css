@@ -1301,3 +1301,29 @@ textarea.control { min-height: 110px; resize: vertical; }
   }
 }
 @media (prefers-reduced-motion: reduce) { .sol-page .step-list li { animation: none; } }
+
+/* Como contratar (fundo verde escuro) */
+.sol-contrata { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.sol-contrata li { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 28px; color: #FFFFFF; }
+.sol-contrata h3 { margin: 0 0 8px; font-size: 21px; color: #FFFFFF; }
+.sol-contrata p { margin: 0; font-size: 17px; color: #FFFFFF; }
+.sol-faixa-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+/* Como começa: linha do tempo horizontal no desktop, vertical no celular */
+.sol-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.sol-steps li { position: relative; padding-top: 68px; }
+.sol-step-num { position: absolute; top: 0; left: 0; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #0B3D33; color: #FFFFFF; font-weight: 700; font-size: 19px; }
+.sol-steps li:not(:last-child)::after { content: ""; position: absolute; top: 23px; left: 48px; width: calc(100% + 28px - 48px); height: 2px; background: #4CAF7B; }
+.sol-steps h3 { margin: 0 0 6px; font-size: 19px; }
+.sol-steps p { margin: 0; font-size: 16px; color: var(--muted-foreground); }
+@media (max-width: 760px) {
+  .sol-contrata { grid-template-columns: 1fr; }
+  .sol-steps { grid-template-columns: 1fr; gap: 24px; }
+  .sol-steps li { padding: 0 0 0 68px; min-height: 48px; }
+  .sol-steps li:not(:last-child)::after { top: 48px; left: 23px; width: 2px; height: calc(100% + 24px - 48px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sol-contrata li, .sol-steps li { animation: sol-sobe 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .sol-contrata li, .sol-steps li { animation: none; } }

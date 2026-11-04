@@ -16,7 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 import { content } from "@/content";
-import { CheckList, CtaFinal, Section, SectionHead, StepList } from "@/components/sections";
+import { CheckList, CtaFinal, Section, SectionHead } from "@/components/sections";
 import { DirectButton } from "@/components/direct";
 import topoAdequacoes from "@/assets/topo-adequacoes.webp";
 import topoNovas from "@/assets/topo-novas-implantacoes.webp";
@@ -50,8 +50,13 @@ export function SolucaoPagina({ chave }: { chave: Chave }) {
   const s = content.solucoes;
   const t = s[chave];
   const foto = fotos[chave];
-  const faixa = "faixa" in t ? (t.faixa as { texto: string; link: string; to: string }) : null;
+  type Faixa = { texto: string; links: readonly { label: string; to: string }[] };
+  const faixa = "faixa" in t ? (t.faixa as Faixa) : null;
   const fecho = "fecho" in t ? (t.fecho as { title: string; text: string; botao: string }) : null;
+  const contratar =
+    "comoContratar" in t
+      ? (t.comoContratar as { title: string; itens: readonly { title: string; text: string }[] })
+      : null;
   return (
     <div className="sol-page">
       <header className="sol-topo">
@@ -94,25 +99,53 @@ export function SolucaoPagina({ chave }: { chave: Chave }) {
         </ul>
       </Section>
 
+      <Section tone="alt">
+        <SectionHead title={s.paraQuemTitle} />
+        <CheckList items={t.paraQuem} />
+      </Section>
+      {contratar && (
+        <Section tone="dark">
+          <SectionHead title={contratar.title} />
+          <ul className="sol-contrata">
+            {contratar.itens.map((i) => (
+              <li key={i.title}>
+                <h3>{i.title}</h3>
+                <p>{i.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       {faixa && (
         <div className="sol-faixa">
           <div className="sol-faixa-inner">
             <p>{faixa.texto}</p>
-            <Link to={faixa.to as "/"}>
-              {faixa.link}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
+            <div className="sol-faixa-links">
+              {faixa.links.map((l) => (
+                <Link key={l.to} to={l.to as "/"}>
+                  {l.label}
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       )}
 
       <Section>
-        <SectionHead title={s.paraQuemTitle} />
-        <CheckList items={t.paraQuem} />
-      </Section>
-      <Section tone="alt">
         <SectionHead title={s.comeca.title} />
-        <StepList items={s.comeca.passos} />
+        <ol className="sol-steps">
+          {s.comeca.passos.map((p, n) => (
+            <li key={p.title}>
+              <span className="sol-step-num" aria-hidden="true">
+                {n + 1}
+              </span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       {fecho ? (
