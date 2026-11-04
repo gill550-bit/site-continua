@@ -938,22 +938,62 @@ export const content = {
       lead: "Regularize e atualize o seu imóvel. Laudos, adequações e correção de pendências em civil, elétrica e hidráulica.",
       mensagem: "Olá! Vim pelo site da CONTÍNUA e quero saber mais sobre adequações e laudos.",
       fazemosTitle: "O que fazemos",
-      fazemos: [
-        { icone: "raios", title: "Laudo SPDA", text: "Avaliação do sistema de proteção contra descargas atmosféricas." },
-        { icone: "plug", title: "Laudo de instalações elétricas", text: "Avaliação das instalações elétricas do imóvel." },
-        { icone: "prancheta", title: "Laudo de instalações civis", text: "Avaliação das condições civis do imóvel." },
+      fazemos: [],
+      grupos: [
         {
-          icone: "chave",
-          title: "Adequação elétrica, hidráulica e civil",
-          text: "Ajustes para atualizar e regularizar as instalações existentes.",
+          titulo: "Laudos",
+          itens: [
+            {
+              icone: "raios",
+              title: "Laudo SPDA",
+              text: "Avaliação do sistema de proteção contra descargas atmosféricas.",
+            },
+            {
+              icone: "plug",
+              title: "Laudo de instalações elétricas",
+              text: "Avaliação das instalações elétricas do imóvel.",
+            },
+            {
+              icone: "prancheta",
+              title: "Laudo de instalações civis",
+              text: "Avaliação das condições civis do imóvel.",
+            },
+          ],
         },
-        { icone: "livro", title: "Adequação a normas", text: "Adaptação do imóvel às normas técnicas aplicáveis." },
         {
-          icone: "lista",
-          title: "Correção de pendências",
-          text: "Execução dos itens apontados em laudos, vistorias e notificações.",
+          titulo: "Adequações e correções",
+          itens: [
+            {
+              icone: "chave",
+              title: "Adequação elétrica, hidráulica e civil",
+              text: "Ajustes para atualizar e regularizar as instalações existentes.",
+            },
+            {
+              icone: "livro",
+              title: "Adequação a normas",
+              text: "Adaptação do imóvel às normas técnicas aplicáveis.",
+            },
+            {
+              icone: "lista",
+              title: "Correção de pendências",
+              text: "Execução dos itens apontados em laudos, vistorias e notificações.",
+            },
+          ],
         },
       ],
+      destaque: {
+        texto: "Recebeu um apontamento ou notificação de vistoria? Fale com a gente.",
+        botao: "Fale com a gente",
+      },
+      faixa: {
+        texto: "Precisa de projeto para a adequação?",
+        links: [{ label: "Projetos", to: "/projetos" }],
+      },
+      fecho: {
+        title: "Antecipe-se à próxima vistoria.",
+        text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
+        botao: "Fale com a gente",
+      },
       paraQuem: [
         "Condomínios e administradoras",
         "Empresas e indústrias",

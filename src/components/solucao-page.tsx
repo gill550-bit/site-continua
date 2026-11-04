@@ -11,6 +11,7 @@ import {
   ListChecks,
   PaintRoller,
   PlugZap,
+  TriangleAlert,
   Snowflake,
   Wrench,
   Zap,
@@ -53,10 +54,26 @@ export function SolucaoPagina({ chave }: { chave: Chave }) {
   type Faixa = { texto: string; links: readonly { label: string; to: string }[] };
   const faixa = "faixa" in t ? (t.faixa as Faixa) : null;
   const fecho = "fecho" in t ? (t.fecho as { title: string; text: string; botao: string }) : null;
+  type Item = { icone: string; title: string; text: string };
+  const grupos = "grupos" in t ? (t.grupos as readonly { titulo: string; itens: readonly Item[] }[]) : null;
+  const destaque = "destaque" in t ? (t.destaque as { texto: string; botao: string }) : null;
+  const itens = t.fazemos as readonly Item[];
   const contratar =
     "comoContratar" in t
       ? (t.comoContratar as { title: string; tom: "claro" | "escuro"; itens: readonly { title: string; text: string }[] })
       : null;
+  const card = (i: Item) => {
+    const Ico = icones[i.icone as keyof typeof icones] ?? Wrench;
+    return (
+      <li key={i.title} className="sol-card">
+        <span className="sol-ico" aria-hidden="true">
+          <Ico size={24} />
+        </span>
+        <h3>{i.title}</h3>
+        <p>{i.text}</p>
+      </li>
+    );
+  };
   return (
     <div className="sol-page">
       <header className="sol-topo">
@@ -81,22 +98,32 @@ export function SolucaoPagina({ chave }: { chave: Chave }) {
         </div>
       </header>
 
+      {destaque && (
+        <div className="sol-destaque">
+          <div className="sol-destaque-inner">
+            <TriangleAlert size={26} aria-hidden="true" />
+            <p>{destaque.texto}</p>
+            <DirectButton
+              className="sol-btn-sm"
+              message={t.mensagem}
+              label={destaque.botao}
+            />
+          </div>
+        </div>
+      )}
+
       <Section>
         <SectionHead title={t.fazemosTitle} />
-        <ul className="sol-grid">
-          {t.fazemos.map((i) => {
-            const Ico = icones[i.icone as keyof typeof icones] ?? Wrench;
-            return (
-              <li key={i.title} className="sol-card">
-                <span className="sol-ico" aria-hidden="true">
-                  <Ico size={24} />
-                </span>
-                <h3>{i.title}</h3>
-                <p>{i.text}</p>
-              </li>
-            );
-          })}
-        </ul>
+        {grupos ? (
+          grupos.map((g) => (
+            <div key={g.titulo} className="sol-grupo">
+              <h3 className="sol-grupo-titulo">{g.titulo}</h3>
+              <ul className="sol-grid">{g.itens.map(card)}</ul>
+            </div>
+          ))
+        ) : (
+          <ul className="sol-grid">{itens.map(card)}</ul>
+        )}
       </Section>
 
       <Section tone="alt">

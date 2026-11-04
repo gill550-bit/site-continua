@@ -1331,3 +1331,17 @@ textarea.control { min-height: 110px; resize: vertical; }
 .sol-contrata-claro li { background: #FFFFFF; border-color: var(--border); color: var(--foreground); }
 .sol-contrata-claro h3 { color: var(--foreground); }
 .sol-contrata-claro p { color: var(--muted-foreground); font-size: 16px; }
+
+/* Adequações: faixa de destaque e grupos de cartões */
+.sol-destaque { background: rgba(76, 175, 123, 0.16); border-left: 6px solid #0B3D33; }
+.sol-destaque-inner { max-width: 1320px; margin: auto; padding: 18px var(--gutter); display: flex; align-items: center; gap: 16px; }
+.sol-destaque svg { flex: none; color: #0B3D33; }
+.sol-destaque p { margin: 0; flex: 1; font-size: 17px; font-weight: 600; color: #2E2E2E; }
+.sol-btn-sm { min-height: 44px; padding: 0 18px; font-size: 16px; white-space: nowrap; }
+.sol-grupo + .sol-grupo { margin-top: 36px; }
+.sol-grupo-titulo { margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0B3D33; }
+@media (max-width: 640px) {
+  .sol-destaque-inner { flex-wrap: wrap; }
+  .sol-destaque p { flex: 1 1 calc(100% - 50px); }
+  .sol-btn-sm { width: 100%; justify-content: center; }
+}
