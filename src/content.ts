@@ -35,6 +35,7 @@ export const WEBHOOK_LEADS = "https://api.web3forms.com/submit"; // Formulário 
 export const FORM_ACCESS_KEY = "68cff70f-3e53-46cf-b16d-3d007225e28e"; // Chave pública do Web3Forms (recebida por e-mail em web3forms.com). Vazio = formulário não envia
 export const GA4_ID = ""; // vazio = sem rastreamento e sem banner de cookies
 export const META_PIXEL_ID = "";
+export const METRICOOL_HASH = "c72ecb38672534242449d7dff5020a3c"; // Análise do site (Metricool). Só carrega após consentimento de cookies.
 export const MOSTRAR_PRECOS = false; // true = "a partir de R$ …" nos planos
 export const MOSTRAR_ANCORA_PRECO = false; // true = tabela "Quanto custa comprar separado"
 export const MOSTRAR_VALORES = false; // valores da empresa: manter desligado por enquanto
@@ -1377,7 +1378,7 @@ export const content = {
     secoes: [
       {
         title: "Quais dados coletamos",
-        text: "Nome, WhatsApp, e-mail, tipo de cliente, motivo do contato e mensagem, informados pelo formulário do site, pelo Instagram Direct ou pelo WhatsApp. Durante o atendimento, também fotos, vídeos e descrições do imóvel enviados por você ou feitos pela equipe. Se ativarmos ferramentas de análise, dados de navegação, somente com o seu consentimento.",
+        text: "Nome, WhatsApp, e-mail, tipo de cliente, motivo do contato e mensagem, informados pelo formulário do site, pelo Instagram Direct ou pelo WhatsApp. Durante o atendimento, também fotos, vídeos e descrições do imóvel enviados por você ou feitos pela equipe. Se você aceitar os cookies de análise, dados de navegação do site, coletados por uma ferramenta de análise.",
       },
       {
         title: "Para que usamos",
@@ -1389,7 +1390,7 @@ export const content = {
       },
       {
         title: "Compartilhamento",
-        text: "Não vendemos dados. Podemos compartilhá-los com fornecedores que nos ajudam a prestar o serviço (como o serviço que entrega as mensagens do formulário do site ao nosso e-mail, sistemas de atendimento e armazenamento), sob o dever de proteção, e com autoridades, quando a lei exigir.",
+        text: "Não vendemos dados. Podemos compartilhá-los com fornecedores que nos ajudam a prestar o serviço (como o serviço que entrega as mensagens do formulário do site ao nosso e-mail, a ferramenta de análise do site, sistemas de atendimento e armazenamento), sob o dever de proteção, e com autoridades, quando a lei exigir.",
       },
       {
         title: "Por quanto tempo guardamos",

@@ -1,4 +1,4 @@
-import { GA4_ID, META_PIXEL_ID } from "@/content";
+import { GA4_ID, META_PIXEL_ID, METRICOOL_HASH } from "@/content";
 
 const CONSENT_KEY = "continua-consent";
 const UTM_KEY = "continua-utm";
@@ -9,7 +9,7 @@ export type Consent = "granted" | "denied" | null;
 let memoryUtm: Utm = {};
 let memoryConsent: Consent = null;
 
-export const trackingConfigured = () => Boolean(GA4_ID || META_PIXEL_ID);
+export const trackingConfigured = () => Boolean(GA4_ID || META_PIXEL_ID || METRICOOL_HASH);
 
 function read(key: string): string | null {
   try {
@@ -91,6 +91,13 @@ export function loadScripts() {
     } as Gtag;
     window.gtag("js", new Date());
     window.gtag("config", GA4_ID);
+  }
+  if (METRICOOL_HASH) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://tracker.metricool.com/resources/be.js";
+    s.onload = () => (window as unknown as { beTracker?: { t: (o: unknown) => void } }).beTracker?.t({ hash: METRICOOL_HASH });
+    document.head.appendChild(s);
   }
   if (META_PIXEL_ID) {
     const s = document.createElement("script");

@@ -51,7 +51,7 @@
   --brand-deep: #072B24;          /* fundos profundos */
   --brand-mid: #12493D;           /* cartões sobre fundo escuro */
   --footer: #052C27;              /* rodapé e blocos com a logo escura opaca */
-  --brand-text: #1F7A4D;          /* links e texto verde em fundo claro (4,9:1) */
+  --brand-text: #1A6B43;          /* links e texto verde em fundo claro (5,2:1 sobre #E5E7E9) */
   --brand-light: #7FD1A3;         /* texto verde em fundo escuro (6,7:1) */
   --hero-foreground: #FFFFFF;
   --hero-muted: #C9D9CE;
@@ -1285,7 +1285,7 @@ textarea.control { min-height: 110px; resize: vertical; }
   .sol-faixa-inner { flex-direction: column; align-items: flex-start; }
 }
 /* Entrada suave ao rolar: só CSS; sem suporte ou com movimento reduzido, tudo aparece normalmente */
-@keyframes sol-sobe { from { opacity: 0.6; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+@keyframes sol-sobe { from { opacity: 0.85; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .sol-card { animation: sol-sobe 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
