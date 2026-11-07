@@ -1409,7 +1409,7 @@ export const content = {
         text: "Para exercer seus direitos ou tirar dúvidas, escreva para",
       },
     ],
-    encarregado: "[EMAIL DO ENCARREGADO]",
+    encarregado: "administrativo@continuacorp.com.br",
     atualizacao: "Texto-base, sujeito a revisão jurídica antes da publicação.",
   },
 
