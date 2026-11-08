@@ -1616,6 +1616,7 @@ export function organizationJsonLd() {
     "@type": ["Organization", "LocalBusiness"],
     ...(url ? { "@id": `${url}#organizacao` } : {}),
     name: "CONTÍNUA",
+    alternateName: ["Continua", "Continua Corp", "ContinuaCorp"],
     slogan: content.slogan,
     description: content.home.description,
     ...(url
@@ -1632,6 +1633,7 @@ export function organizationJsonLd() {
   const site = {
     "@type": "WebSite",
     name: "CONTÍNUA",
+    alternateName: ["Continua Corp", "ContinuaCorp"],
     ...(url ? { url } : {}),
   };
   return { "@context": "https://schema.org", "@graph": [organizacao, site] };
