@@ -118,7 +118,7 @@ export const content = {
   home: {
     slogan: "Seu imóvel em dia. Todos os dias.",
     headingLines: ["Manutenção predial", "por assinatura para", "condomínios e", "empresas"],
-    title: "Manutenção predial por assinatura | CONTÍNUA",
+    title: "CONTÍNUA | Manutenção predial por assinatura",
     description:
       "Manutenção predial por assinatura: check-up mensal, técnico especializado e relatório do imóvel. Fale com a CONTÍNUA no WhatsApp.",
     subtitle:
