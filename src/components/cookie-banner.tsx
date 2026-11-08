@@ -25,7 +25,7 @@ export function CookieBanner() {
         {c.texto} <Link to="/privacidade">{c.politica}</Link>
       </p>
       <div>
-        <Button variant="outline" size="cta" onClick={() => escolher("denied")}>
+        <Button variant="outline" size="cta" className="cookie-recusar" onClick={() => escolher("denied")}>
           {c.recusar}
         </Button>
         <Button variant="hero" size="cta" onClick={() => escolher("granted")}>

@@ -391,10 +391,13 @@ textarea.control { min-height: 110px; resize: vertical; }
 /* ── WhatsApp flutuante e banner de cookies ───────────────────────────────── */
 .whatsapp-float { position: fixed; right: 25px; bottom: 25px; width: 56px; height: 56px; border-radius: 50%; z-index: 45; }
 .whatsapp-float svg { width: 28px; height: 28px; }
-.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; max-width: 780px; background: var(--brand-dark); color: #fff; border-radius: 16px; padding: 18px 20px; display: grid; gap: 14px; box-shadow: 0 14px 40px rgba(7, 43, 36, 0.35); font-size: 14px; }
+.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; max-width: 780px; background: var(--brand-dark); color: #fff; border-radius: 16px; padding: 18px 20px; display: grid; gap: 14px; box-shadow: 0 14px 40px rgba(7, 43, 36, 0.35); font-size: 16px; }
 .cookie-banner p { margin: 0; }
 .cookie-banner a { text-decoration: underline; text-underline-offset: 3px; color: var(--brand-light); }
 .cookie-banner > div { display: flex; gap: 10px; flex-wrap: wrap; }
+/* Recusar: cinza claro com texto verde escuro, bem distinto do fundo (mesmo tamanho e peso do Aceitar) */
+.cookie-banner .cookie-recusar { background: #E5E7E9; color: #0B3D33; border: 1px solid #E5E7E9; font-weight: 600; }
+.cookie-banner .cookie-recusar:hover { background: #FFFFFF; color: #0B3D33; }
 .contact-details { display: grid; gap: 7px; font-size: 14px; }
 .contact-details dt { color: var(--muted-foreground); margin-top: 12px; }
 .contact-details dd { margin: 0; overflow-wrap: anywhere; }
