@@ -60,12 +60,12 @@ export type IconKey =
 
 // ── Planos ───────────────────────────────────────────────────────────────────
 export const plans = [
-  { key: "start", name: "Start", franquia: "8 h", rollover: "até 2 h", mensal: 1350, anual: 16200 },
+  { key: "start", name: "Start", franquia: "8 h", rollover: "até 1,6 h", mensal: 1350, anual: 16200 },
   {
     key: "essencial",
     name: "Essencial",
     franquia: "16 h",
-    rollover: "até 4 h",
+    rollover: "até 3,2 h",
     mensal: 2450,
     anual: 29400,
   },
@@ -73,7 +73,7 @@ export const plans = [
     key: "operacao",
     name: "Operação",
     franquia: "32 h",
-    rollover: "até 8 h",
+    rollover: "até 6,4 h",
     mensal: 4370,
     anual: 52440,
   },
@@ -879,11 +879,11 @@ export const content = {
           achado: "Plano de manutenção desatualizado",
           ref: "NBR 5674",
           prior: "P4",
-          prazo: "programar",
+          prazo: "até 10 dias",
         },
       ],
       legendaPrioridades:
-        "P1 crítico, P2 alto, P3 normal, P4 programável. Prazos são regra da CONTÍNUA, não da norma.",
+        "P1 crítico, P2 alto, P3 normal, P4 programável (até 10 dias). Prazos são regra da CONTÍNUA, não da norma.",
       planoTitulo: "Plano de ação",
       colunasPlano: ["Horizonte", "O que fazer", "Tipo"],
       plano: [
@@ -1125,7 +1125,7 @@ export const content = {
         "Relatório mensal com Painel de Impacto",
       ],
     },
-    rolloverNota: "Até 25% da franquia não usada passa para o mês seguinte.",
+    rolloverNota: "Até 20% da franquia não usada passa para o mês seguinte.",
     fora: {
       title: "O que não está na mensalidade",
       itens: [
