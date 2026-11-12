@@ -16,10 +16,11 @@ export function MotionRoot() {
 
     const iniciar = async () => {
       try {
-        const [{ gsap }, { ScrollTrigger }, { revelar }] = await Promise.all([
+        const [{ gsap }, { ScrollTrigger }, { revelar }, { aplicarHome }] = await Promise.all([
           import("gsap"),
           import("gsap/ScrollTrigger"),
           import("@/lib/motion"),
+          import("@/lib/motion-home"),
         ]);
         if (cancelado) return;
         gsap.registerPlugin(ScrollTrigger);
@@ -31,6 +32,8 @@ export function MotionRoot() {
           if (!main) return;
           const fora = (el: Element) => Boolean(el.closest(NUNCA_ANIMAR));
           const usados = new Set<Element>();
+
+          aplicarHome(gsap, main, mobile);
 
           main.querySelectorAll(GRUPOS).forEach((g) => {
             if (fora(g)) return;
@@ -51,8 +54,8 @@ export function MotionRoot() {
           window.removeEventListener("load", refresh);
           mm.revert();
         };
-      } catch {
-        /* sem GSAP, o site segue igual */
+      } catch (e) {
+        if (import.meta.env.DEV) console.warn("[motion]", e);
       }
     };
     // Só depois da hidratação (a rota é carregada sob demanda): mexer antes causaria divergência com o HTML do servidor.
