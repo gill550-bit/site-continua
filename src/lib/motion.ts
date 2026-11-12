@@ -96,5 +96,5 @@ export const NUNCA_ANIMAR =
 
 // Grupos: seus filhos entram em sequência. Cabeçalhos de seção entram sozinhos.
 export const GRUPOS =
-  ".card-grid, .kpi-grid, .suppliers-cards, .service-grid-visual, .sol-grid, .plan-grid, .check-list, .step-list, .cf-open-steps, .cf-cycle-list, .sol-steps";
-export const ALVOS_SOLTOS = ".section-head, .section-text, .mock, .table-wrap, .prose-note, .cta-final .section-inner";
+  ".card-grid:not(.cols-4), .kpi-grid, .suppliers-cards, .service-grid-visual, .sol-grid, .plan-grid, .check-list, .step-list, .cf-open-steps, .cf-cycle-list, .sol-steps";
+export const ALVOS_SOLTOS = ".section-head, .section-text, .table-wrap, .prose-note, .cta-final .section-inner";

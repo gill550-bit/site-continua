@@ -1093,6 +1093,7 @@ textarea.control { min-height: 110px; resize: vertical; }
 .cf-cycle-back { position: absolute; right: 0; top: 76px; bottom: 28px; width: 22px; border: 2px dashed var(--cf-green); border-left: 0; border-radius: 0 22px 22px 0; opacity: 0.8; }
 .cf-cycle-back::after { content: ''; position: absolute; left: -2px; top: -7px; width: 10px; height: 10px; border-left: 2px solid var(--cf-green); border-bottom: 2px solid var(--cf-green); transform: rotate(45deg); }
 @media (min-width: 1024px) {
+  .cf-cycle-list::before { transform: scaleX(var(--linha, 1)); transform-origin: left; }
   .cf-cycle { padding-top: 64px; }
   .cf-cycle-tag { position: absolute; top: 16px; left: 50%; translate: -50% -50%; margin: 0; padding: 4px 16px; background: var(--cf-dark); z-index: 1; }
   .cf-cycle-back { top: 16px; left: 10%; right: 10%; bottom: auto; width: auto; height: 42px; border: 2px dashed var(--cf-green); border-bottom: 0; border-radius: 42px 42px 0 0; }
@@ -1171,7 +1172,10 @@ textarea.control { min-height: 110px; resize: vertical; }
 .cf-open-bridge { display: grid; justify-items: center; gap: 8px; margin-top: 28px; }
 .cf-open-bridge svg { color: #3E9D6B; }
 .cf-open-bridge p { margin: 0; font-size: 16px; font-weight: 600; color: #0B3D33; }
+/* Linhas dos passos: o GSAP anima --linha (0 a 1); sem JavaScript fica desenhada por inteiro */
+.cf-open-steps::before, .cf-cycle-list::before { transform: scaleY(var(--linha, 1)); transform-origin: top; }
 @media (min-width: 900px) {
+  .cf-open-steps::before { transform: scaleX(var(--linha, 1)); transform-origin: left; }
   .cf-open-steps { grid-template-columns: repeat(3, 1fr); gap: 0; text-align: center; }
   .cf-open-steps::before { left: 16.66%; right: 16.66%; top: 28px; bottom: auto; border-left: 0; border-top: 2px dashed #4CAF7B; }
   .cf-open-steps li { grid-template-columns: 1fr; justify-items: center; row-gap: 16px; padding: 0 16px; }
