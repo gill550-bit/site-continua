@@ -512,12 +512,7 @@ textarea.control { min-height: 110px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 /* Entrada suave ao rolar (só onde o navegador suporta; sem movimento se o usuário pediu) */
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@supports (animation-timeline: view()) {
-  .info-card, .note-card, .plan-card, .mock, .step-list li, .audience-card, .tab-panel, .calc-card, .mv-card {
-    animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%;
-  }
-}
+
 
 .qr-box { width: 100%; max-width: 220px; aspect-ratio: 1; border: 2px dashed var(--brand-text); border-radius: 16px; display: grid; place-items: center; text-align: center; padding: 16px; font-weight: 700; font-size: 14px; color: var(--brand-text); background: var(--background); margin-bottom: 20px; }
 .price-note { margin-top: 18px; font-size: 18px; font-weight: 700; color: var(--brand-dark); font-family: var(--font-display); }
@@ -1075,16 +1070,6 @@ textarea.control { min-height: 110px; resize: vertical; }
 }
 
 /* Entrada suave ao rolar: só CSS; sem suporte ou com movimento reduzido, tudo aparece normalmente */
-@keyframes cf-sobe { from { opacity: 0.55; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .cf-sec .section-head, .cf-sec .plan-card, .cf-sec .step-list li, .cf-sec .check-list li, .cf-sec .table-wrap, .cf-sec .prose-note {
-      animation: cf-sobe 400ms ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .plan-grid-3 .plan-card { transition: none; }
   .plan-grid-3 .plan-card:hover { translate: none; }
@@ -1117,12 +1102,6 @@ textarea.control { min-height: 110px; resize: vertical; }
   .cf-cycle-list li { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 20px; padding: 0 14px; }
   .cf-cycle-num { width: 64px; height: 64px; font-size: 28px; box-shadow: 0 0 0 8px var(--cf-dark); }
   .cf-cycle-body { justify-items: center; padding-top: 0; }
-}
-@keyframes cf-ciclo { from { opacity: 0.55; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .cf-cycle-list li { animation: cf-ciclo 400ms ease-out both; animation-timeline: view(); animation-range: entry calc(var(--i) * 8%) entry calc(30% + var(--i) * 8%); }
-  }
 }
 
 /* ── Prioridades dos chamados: cartões largos ─────────────────────────────── */
@@ -1172,12 +1151,6 @@ textarea.control { min-height: 110px; resize: vertical; }
 .cf-cta-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(80vw, 760px); height: auto; filter: brightness(0) invert(1); opacity: 0.06; pointer-events: none; user-select: none; }
 .cf-cta .cta-final { position: relative; z-index: 1; background: transparent; }
 .cf-cta::before { z-index: 2; }
-@keyframes cf-prio-sobe { from { opacity: 0.55; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .cf-prio-card, .cf-scope { animation: cf-prio-sobe 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-  }
-}
 
 /* ── Abertura: primeiro o diagnóstico, depois a rotina ────────────────────── */
 .cf-open-sec.section { padding-top: 88px; padding-bottom: 72px; }
@@ -1205,13 +1178,6 @@ textarea.control { min-height: 110px; resize: vertical; }
   .cf-open-body { padding-top: 0; }
 }
 @media (max-width: 640px) { .cf-open-card { padding: 28px 20px; } .cf-open-sec.section { padding-top: 72px; padding-bottom: 56px; } }
-@keyframes cf-abre { from { opacity: 0.55; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .cf-open-label, .cf-open h2, .cf-open-text, .cf-open-card, .cf-open-bridge { animation: cf-abre 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-    .cf-open-steps li { animation: cf-abre 400ms ease-out both; animation-timeline: view(); animation-range: entry calc(var(--i) * 8%) entry calc(30% + var(--i) * 8%); }
-  }
-}
 
 /* Capa do topo da aba Quem somos (PageHeader com foto de fundo) */
 .page-header.has-cover { position: relative; overflow: hidden; background: #0B3D33; border-bottom: 0; color: #FFFFFF; display: flex; align-items: center; min-height: clamp(420px, 34vw, 560px); }
@@ -1288,21 +1254,10 @@ textarea.control { min-height: 110px; resize: vertical; }
   .sol-faixa-inner { flex-direction: column; align-items: flex-start; }
 }
 /* Entrada suave ao rolar: só CSS; sem suporte ou com movimento reduzido, tudo aparece normalmente */
-@keyframes sol-sobe { from { opacity: 0.85; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .sol-card { animation: sol-sobe 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-  }
-}
 @media (prefers-reduced-motion: reduce) { .sol-card { transition: none; } .sol-card:hover { transform: none; } }
 
 /* Nestas páginas, o conteúdo nunca fica invisível: a entrada parte de 60% de opacidade. */
 .sol-page .step-list p, .sol-page .check-list li { font-size: 16px; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .sol-page .step-list li { animation: sol-sobe 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-  }
-}
 @media (prefers-reduced-motion: reduce) { .sol-page .step-list li { animation: none; } }
 
 /* Como contratar (fundo verde escuro) */
@@ -1323,11 +1278,6 @@ textarea.control { min-height: 110px; resize: vertical; }
   .sol-steps { grid-template-columns: 1fr; gap: 24px; }
   .sol-steps li { padding: 0 0 0 68px; min-height: 48px; }
   .sol-steps li:not(:last-child)::after { top: 48px; left: 23px; width: 2px; height: calc(100% + 24px - 48px); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .sol-contrata li, .sol-steps li { animation: sol-sobe 400ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-  }
 }
 @media (prefers-reduced-motion: reduce) { .sol-contrata li, .sol-steps li { animation: none; } }
 

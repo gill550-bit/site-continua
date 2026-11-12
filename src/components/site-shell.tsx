@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { MotionRoot } from "@/components/motion-root";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Instagram, Linkedin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -129,6 +130,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main id="conteudo" tabIndex={-1}>
         {children}
       </main>
+      <MotionRoot />
 
       <footer className="site-footer">
         <div className="footer-inner">
