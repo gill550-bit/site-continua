@@ -1,9 +1,15 @@
 import servicoEletrica from "@/assets/servico-eletrica-960x720.webp";
+import servicoEletricaP from "@/assets/servico-eletrica-640w.webp";
 import servicoHidraulica from "@/assets/servico-hidraulica-960x720.webp";
+import servicoHidraulicaP from "@/assets/servico-hidraulica-640w.webp";
 import servicoPintura from "@/assets/servico-pintura-960x720.webp";
+import servicoPinturaP from "@/assets/servico-pintura-640w.webp";
 import servicoCivil from "@/assets/servico-civil-960x720.webp";
+import servicoCivilP from "@/assets/servico-civil-640w.webp";
 import servicoGesso from "@/assets/servico-gesso-960x720.webp";
+import servicoGessoP from "@/assets/servico-gesso-640w.webp";
 import servicoDemais from "@/assets/servico-demais-960x720.webp";
+import servicoDemaisP from "@/assets/servico-demais-640w.webp";
 import iconEletrica from "@/assets/icons/eletrica.svg";
 import iconHidraulica from "@/assets/icons/hidraulica.svg";
 import iconPintura from "@/assets/icons/pintura.svg";
@@ -17,13 +23,13 @@ interface Service {
 }
 
 /** Foto 4:3 e ícone próprio de cada serviço. */
-const media: Record<string, { photo: string; icon: string }> = {
-  eletrica: { photo: servicoEletrica, icon: iconEletrica },
-  hidraulica: { photo: servicoHidraulica, icon: iconHidraulica },
-  pintura: { photo: servicoPintura, icon: iconPintura },
-  "civil-alvenaria": { photo: servicoCivil, icon: iconCivil },
-  "gesso-acabamentos": { photo: servicoGesso, icon: iconGesso },
-  "demais-servicos": { photo: servicoDemais, icon: iconDemais },
+const media: Record<string, { photo: string; small: string; icon: string }> = {
+  eletrica: { photo: servicoEletrica, small: servicoEletricaP, icon: iconEletrica },
+  hidraulica: { photo: servicoHidraulica, small: servicoHidraulicaP, icon: iconHidraulica },
+  pintura: { photo: servicoPintura, small: servicoPinturaP, icon: iconPintura },
+  "civil-alvenaria": { photo: servicoCivil, small: servicoCivilP, icon: iconCivil },
+  "gesso-acabamentos": { photo: servicoGesso, small: servicoGessoP, icon: iconGesso },
+  "demais-servicos": { photo: servicoDemais, small: servicoDemaisP, icon: iconDemais },
 };
 
 export function ServicesVisual({ items }: { items: readonly Service[] }) {
@@ -36,6 +42,8 @@ export function ServicesVisual({ items }: { items: readonly Service[] }) {
           <li key={i.key} className="service-card-visual">
             <img
               src={m.photo}
+              srcSet={`${m.small} 640w, ${m.photo} 960w`}
+              sizes="(max-width: 640px) 50vw, 400px"
               alt={i.label}
               width={960}
               height={720}

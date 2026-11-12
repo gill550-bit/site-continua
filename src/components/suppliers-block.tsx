@@ -1,6 +1,7 @@
 import { Icon } from "@/components/sections";
 import type { IconKey } from "@/content";
 import sintomaCausa from "@/assets/sintoma-x-causa-1080x1350.webp";
+import sintomaCausaP from "@/assets/sintoma-x-causa-720w.webp";
 
 interface SupplierItem {
   icon: IconKey;
@@ -27,6 +28,8 @@ export function SuppliersBlock({ items }: { items: readonly SupplierItem[] }) {
       <div className="suppliers-image">
         <img
           src={sintomaCausa}
+          srcSet={`${sintomaCausaP} 720w, ${sintomaCausa} 1080w`}
+          sizes="400px"
           alt="Ilustração que compara o sintoma de um problema no imóvel com a causa por trás dele"
           width={400}
           height={530}

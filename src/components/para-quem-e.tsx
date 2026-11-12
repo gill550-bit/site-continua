@@ -5,11 +5,20 @@ import { content } from "@/content";
 import perfilCondominio from "@/assets/perfil-condominio-960x640.webp";
 import perfilAdministradora from "@/assets/perfil-administradora-960x640.webp";
 import perfilEmpresa from "@/assets/perfil-empresa-960x640.webp";
+import perfilCondominioP from "@/assets/perfil-condominio-640w.webp";
+import perfilAdministradoraP from "@/assets/perfil-administradora-640w.webp";
+import perfilEmpresaP from "@/assets/perfil-empresa-640w.webp";
 
 const imagens: Record<string, string> = {
   condominio: perfilCondominio,
   administradora: perfilAdministradora,
   empresa: perfilEmpresa,
+};
+
+const pequenas: Record<string, string> = {
+  condominio: perfilCondominioP,
+  administradora: perfilAdministradoraP,
+  empresa: perfilEmpresaP,
 };
 
 /** "Para quem é": três perfis, uma frase sobre o problema de cada um e um botão de WhatsApp. */
@@ -22,6 +31,8 @@ export function ParaQuemE() {
           <img
             className="plan-card-img"
             src={imagens[p.key]}
+            srcSet={`${pequenas[p.key]} 640w, ${imagens[p.key]} 960w`}
+            sizes="(max-width: 700px) 100vw, 380px"
             alt={p.alt}
             width={960}
             height={640}
