@@ -16,7 +16,7 @@ export function MotionRoot() {
 
     const iniciar = async () => {
       try {
-        const [{ gsap }, { ScrollTrigger }, { revelar }, { aplicarHome }, { aplicarPaginas }] = await Promise.all([
+        const [{ gsap }, { ScrollTrigger }, { revelar }, { aplicarHome, simboloCta }, { aplicarPaginas }] = await Promise.all([
           import("gsap"),
           import("gsap/ScrollTrigger"),
           import("@/lib/motion"),
@@ -35,6 +35,7 @@ export function MotionRoot() {
           const usados = new Set<Element>();
 
           aplicarHome(gsap, main, mobile);
+          simboloCta(gsap, main);
           aplicarPaginas(gsap, main, mobile);
 
           main.querySelectorAll(GRUPOS).forEach((g) => {

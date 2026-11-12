@@ -54,3 +54,22 @@ export function aplicarHome(gsap: Gsap, main: HTMLElement, mobile: boolean) {
   hero(gsap, main, mobile);
   faixaConfianca(gsap, main, mobile);
 }
+
+/** 3.10 Símbolo do CTA final: é PNG (não tem traço), então só fade, sem redesenhar nem recolorir. */
+export function simboloCta(gsap: Gsap, main: HTMLElement) {
+  main.querySelectorAll<HTMLElement>(".cf-cta-mark").forEach((img) => {
+    const alvo = parseFloat(getComputedStyle(img).opacity);
+    if (img.getBoundingClientRect().top < window.innerHeight * 0.8) return;
+    gsap.fromTo(
+      img,
+      { opacity: 0 },
+      {
+        opacity: alvo,
+        duration: MOTION.duracao,
+        ease: MOTION.ease,
+        scrollTrigger: { trigger: img, start: MOTION.inicio, once: true },
+        onComplete: () => gsap.set(img, { clearProps: "opacity" }),
+      },
+    );
+  });
+}

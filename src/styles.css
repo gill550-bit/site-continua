@@ -152,7 +152,7 @@ main { padding-top: 88px; outline: none; }
 .audience-marker { width: 84px; height: auto; }
 .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 32px; }
 .audience-card { background: var(--secondary); border: 1px solid var(--border); border-radius: 16px; padding: 27px; display: grid; grid-template-columns: 48px 1fr 24px; align-items: center; gap: 18px; color: var(--foreground); transition: border-color 180ms, transform 180ms; }
-.audience-card:hover { border-color: var(--brand-text); transform: translateY(-3px); }
+.audience-card:hover { border-color: var(--brand-text); }
 .audience-card > svg { color: var(--brand-text); }
 .audience-card h3 { margin: 0 0 7px; font-size: 18px; }
 .audience-card p { margin: 0; color: var(--muted-foreground); font-size: 14px; line-height: 1.5; }
@@ -1309,3 +1309,11 @@ textarea.control { min-height: 110px; resize: vertical; }
 .sol-faixa-foto-shade { position: absolute; inset: 0; background: rgba(11, 61, 51, 0.8); }
 .sol-faixa-foto p { position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); font-family: var(--font-display); font-size: 32px; line-height: 1.2; font-weight: 700; color: #FFFFFF; }
 @media (max-width: 640px) { .sol-faixa-foto p { font-size: 24px; } }
+
+/* Microinterações (só com mouse; sem movimento se o usuário pediu para reduzir) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .info-card, .note-card, .audience-card { transition: transform 0.3s ease-out, border-color 0.3s ease-out; }
+  .info-card:hover, .info-card:focus-within, .note-card:hover, .note-card:focus-within, .audience-card:hover, .audience-card:focus-within { transform: translateY(-4px); }
+  .hero-actions a > svg, .cta-actions a > svg { transition: transform 0.3s ease-out; }
+  .hero-actions a:hover > svg, .hero-actions a:focus-visible > svg, .cta-actions a:hover > svg, .cta-actions a:focus-visible > svg { transform: translateX(4px); }
+}
