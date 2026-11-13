@@ -402,6 +402,11 @@ export const content = {
         "Do check-up inicial à rotina mensal: veja como funciona a manutenção predial por assinatura da CONTÍNUA e como abrir um chamado.",
       text: "",
     },
+    "/euler": {
+      title: "Euler | CONTÍNUA",
+      description: "Página em construção.",
+      text: "",
+    },
     "/check-up": {
       title: "Check-up do imóvel | CONTÍNUA",
       description:
@@ -1455,6 +1460,7 @@ export const content = {
   },
   nav: [
     { label: "Como funciona", to: "/como-funciona" },
+    { label: "Euler", to: "/euler" },
     {
       label: "Soluções",
       to: "/planos",
@@ -1540,6 +1546,7 @@ const BREADCRUMB_NOMES: Record<string, string> = {
   "/empresas": "Empresas",
   "/como-funciona": "Como funciona",
   "/check-up": "Check-up",
+  "/euler": "Euler",
   "/planos": "Soluções",
   "/adequacoes": "Adequações",
   "/novas-implantacoes": "Novas implantações",
