@@ -17,7 +17,6 @@ import { Route as CompromissosRouteImport } from './routes/compromissos'
 import { Route as CondominiosRouteImport } from './routes/condominios'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EmpresasRouteImport } from './routes/empresas'
-import { Route as EulerRouteImport } from './routes/euler'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NovasImplantacoesRouteImport } from './routes/novas-implantacoes'
@@ -70,11 +69,6 @@ const ContatoRoute = ContatoRouteImport.update({
 const EmpresasRoute = EmpresasRouteImport.update({
   id: '/empresas',
   path: '/empresas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EulerRoute = EulerRouteImport.update({
-  id: '/euler',
-  path: '/euler',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -153,7 +147,6 @@ export interface FileRoutesByFullPath {
   '/condominios': typeof CondominiosRoute
   '/contato': typeof ContatoRoute
   '/empresas': typeof EmpresasRoute
-  '/euler': typeof EulerRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/novas-implantacoes': typeof NovasImplantacoesRoute
@@ -177,7 +170,6 @@ export interface FileRoutesByTo {
   '/condominios': typeof CondominiosRoute
   '/contato': typeof ContatoRoute
   '/empresas': typeof EmpresasRoute
-  '/euler': typeof EulerRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/novas-implantacoes': typeof NovasImplantacoesRoute
@@ -202,7 +194,6 @@ export interface FileRoutesById {
   '/condominios': typeof CondominiosRoute
   '/contato': typeof ContatoRoute
   '/empresas': typeof EmpresasRoute
-  '/euler': typeof EulerRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/novas-implantacoes': typeof NovasImplantacoesRoute
@@ -228,7 +219,6 @@ export interface FileRouteTypes {
     | '/condominios'
     | '/contato'
     | '/empresas'
-    | '/euler'
     | '/login'
     | '/mcp'
     | '/novas-implantacoes'
@@ -252,7 +242,6 @@ export interface FileRouteTypes {
     | '/condominios'
     | '/contato'
     | '/empresas'
-    | '/euler'
     | '/login'
     | '/mcp'
     | '/novas-implantacoes'
@@ -276,7 +265,6 @@ export interface FileRouteTypes {
     | '/condominios'
     | '/contato'
     | '/empresas'
-    | '/euler'
     | '/login'
     | '/mcp'
     | '/novas-implantacoes'
@@ -301,7 +289,6 @@ export interface RootRouteChildren {
   CondominiosRoute: typeof CondominiosRoute
   ContatoRoute: typeof ContatoRoute
   EmpresasRoute: typeof EmpresasRoute
-  EulerRoute: typeof EulerRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
   NovasImplantacoesRoute: typeof NovasImplantacoesRoute
@@ -373,13 +360,6 @@ declare module '@tanstack/react-router' {
       path: '/empresas'
       fullPath: '/empresas'
       preLoaderRoute: typeof EmpresasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/euler': {
-      id: '/euler'
-      path: '/euler'
-      fullPath: '/euler'
-      preLoaderRoute: typeof EulerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -485,7 +465,6 @@ const rootRouteChildren: RootRouteChildren = {
   CondominiosRoute: CondominiosRoute,
   ContatoRoute: ContatoRoute,
   EmpresasRoute: EmpresasRoute,
-  EulerRoute: EulerRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
   NovasImplantacoesRoute: NovasImplantacoesRoute,

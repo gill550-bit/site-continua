@@ -428,8 +428,7 @@ textarea.control { min-height: 110px; resize: vertical; }
   .ladder li:nth-child(1) { border-radius: 16px 16px 0 0; }
   .ladder li:nth-child(3) { border-radius: 0 0 16px 16px; }
 }
-/* Menu de celular já a partir de 1023px (o menu ganhou um item e não cabe em telas médias) */
-@media (max-width: 1023px) {
+@media (max-width: 850px) {
   .desktop-nav { display: none; }
   .menu-toggle { display: inline-flex; }
   .site-header { height: 76px; }
@@ -438,8 +437,6 @@ textarea.control { min-height: 110px; resize: vertical; }
   .mobile-nav a { display: flex; justify-content: space-between; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--border); font-size: 16px; min-height: 48px; }
   .mobile-nav a.is-active { color: var(--brand-text); font-weight: 700; }
   .mobile-nav .mobile-nav-wa { margin-top: 16px; border: 0; }
-}
-@media (max-width: 850px) {
   .frentes-tabs { display: none; }
   .frentes-acc { display: block; }
 }
@@ -1319,13 +1316,4 @@ textarea.control { min-height: 110px; resize: vertical; }
   .info-card:hover, .info-card:focus-within, .note-card:hover, .note-card:focus-within, .audience-card:hover, .audience-card:focus-within { transform: translateY(-4px); }
   .hero-actions a > svg, .cta-actions a > svg { transition: transform 0.3s ease-out; }
   .hero-actions a:hover > svg, .hero-actions a:focus-visible > svg, .cta-actions a:hover > svg, .cta-actions a:focus-visible > svg { transform: translateX(4px); }
-}
-
-/* Cabeçalho: com o item extra no menu, aperta o espaçamento em telas médias para o botão não cortar */
-@media (min-width: 1024px) and (max-width: 1400px) {
-  .desktop-nav { gap: 0; }
-  .desktop-nav a { padding: 10px 9px; font-size: 15px; }
-  .desktop-nav a::after { left: 9px; right: 9px; }
-  .header-actions > a.client-link { padding: 10px 9px; font-size: 14.5px; }
-  .header-inner { gap: 14px; }
 }
