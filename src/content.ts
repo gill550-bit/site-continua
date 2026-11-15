@@ -14,7 +14,7 @@ export const INSTAGRAM_USUARIO = "continua.manutencao"; // usuário sem @; liga 
 /** Acesso à área do cliente (painel externo). */
 export const AREA_CLIENTE = {
   label: "Área do cliente",
-  url: "https://continuacorp.lovable.app/",
+  url: "https://painel.continuacorp.com.br/",
 };
 
 export const REDES_SOCIAIS = [
