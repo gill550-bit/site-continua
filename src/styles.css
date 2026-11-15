@@ -1317,3 +1317,13 @@ textarea.control { min-height: 110px; resize: vertical; }
   .hero-actions a > svg, .cta-actions a > svg { transition: transform 0.3s ease-out; }
   .hero-actions a:hover > svg, .hero-actions a:focus-visible > svg, .cta-actions a:hover > svg, .cta-actions a:focus-visible > svg { transform: translateX(4px); }
 }
+
+/* Plano da semana: linhas de apoio */
+.hero-cities { margin-top: 10px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.92); max-width: 56ch; }
+.solucoes-linha { margin-top: 20px; font-size: 16px; line-height: 1.6; color: var(--muted-foreground); max-width: 70ch; }
+.cta-escrever { margin-top: 16px; font-size: 16px; }
+.cta-escrever a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.footer-fone { margin: 0 0 12px; font-size: 16px; }
+.footer-fone a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.contact-fone { margin-top: 16px; font-size: 16px; }
+.contact-fone a { color: var(--brand-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

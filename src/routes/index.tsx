@@ -8,6 +8,7 @@ import { ParaQuemE } from "@/components/para-quem-e";
 import { SuppliersBlock } from "@/components/suppliers-block";
 import { ServicesVisual } from "@/components/services-visual";
 import { TrustBanner } from "@/components/trust-banner";
+import { HealthReport } from "@/components/health-report";
 import { InstagramFeed } from "@/components/instagram-feed";
 import heroFallback from "@/assets/condominio-1024.webp";
 import hero640 from "@/assets/condominio-640.webp";
@@ -32,17 +33,17 @@ function Index() {
     {
       icon: "search" as const,
       title: "Check-up feito por técnico especializado",
-      text: h.unico.cards[0]?.text ?? "",
+      text: "Um técnico especializado visita o imóvel e avalia cada sistema com você.",
     },
     {
       icon: "cpu" as const,
       title: "Engenharia por trás de cada intervenção",
-      text: h.unico.cards[1]?.text ?? "",
+      text: "Antes de agir, a equipe procura a causa do problema, para o reparo não ser refeito.",
     },
     {
       icon: "files" as const,
       title: "Relatório em até 5 dias",
-      text: h.unico.cards[2]?.text ?? "",
+      text: "Depois da visita, você recebe o Relatório de Saúde do Imóvel e só então decide.",
     },
   ];
 
@@ -84,8 +85,9 @@ function Index() {
             ))}
           </h1>
           <p className="hero-sub">{h.subtitle}</p>
+          <p className="hero-cities">{h.cidades}</p>
           <div className="hero-actions">
-            <DirectButton variant="hero" />
+            <DirectButton variant="hero" label={h.diagnostico.label} message={h.diagnostico.message} />
             <Link to="/como-funciona" className="hero-link">
               {h.verComoFunciona} <span aria-hidden="true">↓</span>
             </Link>
@@ -126,6 +128,39 @@ function Index() {
         </p>
       </Section>
 
+      {/* 3b. QUATRO SOLUÇÕES */}
+      <Section>
+        <SectionHead title={h.solucoes.title} text={h.solucoes.subtitle} />
+        <ul className="card-grid cols-4">
+          {h.solucoes.cards.map((c) => (
+            <li key={c.nome} className="note-card">
+              <h3>{c.nome}</h3>
+              <p>{c.texto}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="home-links">
+          <Link to="/planos" className="section-link">
+            {h.solucoes.botao}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </p>
+        <p className="solucoes-linha">{h.solucoes.linha}</p>
+      </Section>
+
+      {/* 3c. RELATÓRIO DE EXEMPLO */}
+      <Section tone="alt">
+        <SectionHead title={h.relatorio.title} text={h.relatorio.text} />
+        <HealthReport r={content.comoFunciona.prova.relatorio} />
+        <p className="solucoes-linha">{h.relatorio.aviso}</p>
+        <p className="home-links">
+          <Link to="/como-funciona" className="section-link">
+            {h.relatorio.botao}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </p>
+      </Section>
+
       {/* 4. FAIXA DE CONFIANÇA (TÉCNICO + 3 ITEMS) */}
       <TrustBanner items={trustItems} />
 
@@ -144,7 +179,7 @@ function Index() {
           <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </Section>
-      <CtaFinal direct />
+      <CtaFinal direct escrever />
     </>
   );
 }

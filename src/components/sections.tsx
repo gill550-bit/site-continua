@@ -225,12 +225,17 @@ export function CtaFinal({
   direct = false,
   message,
   label,
+  escrever = false,
 }: {
   direct?: boolean;
   message?: string;
   label?: string;
+  /** Linha "Prefere escrever?" com link para /contato (só na home). */
+  escrever?: boolean;
 }) {
   const { ctaFinal } = content;
+  message = message ?? ctaFinal.message;
+  label = label ?? ctaFinal.botao;
   return (
     <section className="cta-final">
       <div className="section-inner">
@@ -248,6 +253,11 @@ export function CtaFinal({
             </>
           )}
         </div>
+        {escrever && (
+          <p className="cta-escrever">
+            <Link to="/contato">{ctaFinal.escrever}</Link>
+          </p>
+        )}
       </div>
     </section>
   );

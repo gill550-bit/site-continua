@@ -6,9 +6,9 @@ const INSTAGRAM_URL = "https://www.instagram.com/continua.manutencao/";
 
 export function InstagramFeed() {
   const posts = [
-    { image: instagramPost1, alt: "Post sobre fornecedores" },
-    { image: instagramPost2, alt: "Post sobre infiltração" },
-    { image: instagramPost3, alt: "Post sobre check-up" },
+    { image: instagramPost1, alt: "Post sobre fornecedores", url: "https://www.instagram.com/p/DeZgZdAjb1H/" },
+    { image: instagramPost2, alt: "Post sobre infiltração", url: "https://www.instagram.com/p/Deep9rwCU4D/" },
+    { image: instagramPost3, alt: "Post sobre check-up", url: "https://www.instagram.com/p/DfH2ql2jWFo/" },
   ];
 
   return (
@@ -17,7 +17,7 @@ export function InstagramFeed() {
         {posts.map((post, idx) => (
           <a
             key={idx}
-            href={INSTAGRAM_URL}
+            href={post.url}
             target="_blank"
             rel="noopener noreferrer"
             className="feed-post"

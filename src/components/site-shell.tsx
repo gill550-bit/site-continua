@@ -3,7 +3,7 @@ import { MotionRoot } from "@/components/motion-root";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Instagram, Linkedin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AREA_CLIENTE, CNPJ, content, REDES_SOCIAIS } from "@/content";
+import { AREA_CLIENTE, CNPJ, content, REDES_SOCIAIS, WHATSAPP_NUMERO } from "@/content";
 import { SafetyNotice } from "@/components/sections";
 import { DirectButton } from "@/components/direct";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -155,6 +155,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 </li>
               ))}
             </ul>
+            <p className="footer-fone">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMERO}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {content.ui.telefone}
+              </a>
+            </p>
             <nav className="footer-mini" aria-label={content.ui.footerNav}>
               <a href={AREA_CLIENTE.url} target="_blank" rel="noopener noreferrer">
                 {AREA_CLIENTE.label}

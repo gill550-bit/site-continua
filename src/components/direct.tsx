@@ -39,7 +39,7 @@ export function DirectButton({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => {
-            track("clique_whatsapp", { posicao: "botao" });
+            track("clique_whatsapp", { posicao: "botao", botao: label ?? content.ui.direct });
             onDone?.();
           }}
         >

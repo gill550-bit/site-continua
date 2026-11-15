@@ -18,6 +18,7 @@ export function FaqList({ items }: { items: readonly { q: string; a: string }[] 
     <Accordion
       type="single"
       collapsible
+      {...(items[0] ? { defaultValue: items[0].q } : {})}
       className="faq"
       onValueChange={(v) => v && track("abrir_faq", { pergunta: v })}
     >

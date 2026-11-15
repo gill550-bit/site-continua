@@ -118,14 +118,19 @@ export const content = {
   home: {
     slogan: "Seu imóvel em dia. Todos os dias.",
     headingLines: ["Manutenção predial", "por assinatura para", "condomínios e", "empresas"],
-    title: "CONTÍNUA | Manutenção predial por assinatura",
+    title: "CONTÍNUA | Manutenção predial em Belo Horizonte",
     description:
-      "Manutenção predial por assinatura: check-up mensal, técnico especializado e relatório do imóvel. Fale com a CONTÍNUA no WhatsApp.",
+      "Manutenção predial por assinatura em Belo Horizonte: check-up mensal feito por técnico, um canal único e relatório todo mês do seu imóvel.",
     subtitle:
       "Check-up mensal feito por técnico especializado, um canal único de contato e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
     primary: "Fale conosco",
     secondary: "Ver como funciona ↓",
     micro: "Você vê o diagnóstico antes de decidir.",
+    cidades: "Em Belo Horizonte e também em outras cidades. Consulte a sua.",
+    diagnostico: {
+      label: "Quero o diagnóstico do meu imóvel",
+      message: "Olá! Vim pelo site da CONTÍNUA e quero o diagnóstico do meu imóvel.",
+    },
     verComoFunciona: "Ver como funciona",
     audienceLabel: "PARA O SEU IMÓVEL",
     audienceTitle: "Cada imóvel tem uma rotina.\nO cuidado precisa acompanhar.",
@@ -314,7 +319,8 @@ export const content = {
           title: "Condomínio",
           text: "Prestador que some, gasto sem previsibilidade e a memória do prédio que vai embora quando o síndico muda.",
           alt: "Técnico de camisa verde-escura anota em uma prancheta na casa de bombas de um condomínio, acompanhado pelo síndico.",
-          link: { to: "/condominios", label: "Manutenção para condomínios" },
+          botao: "Falar sobre o meu condomínio",
+          link: { to: "/condominios", label: "Ver manutenção para condomínios" },
           message:
             "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para o meu condomínio.",
         },
@@ -323,7 +329,8 @@ export const content = {
           title: "Administradora",
           text: "Muitos prédios e prestadores, sem padrão e sem prova do serviço para mostrar ao síndico.",
           alt: "Gerente de contratos analisa um relatório impresso com fotos de imóveis, em uma mesa de escritório com pastas organizadas.",
-          link: { to: "/condominios", label: "Manutenção para condomínios" },
+          botao: "Falar sobre os meus prédios",
+          link: { to: "/condominios", label: "Ver manutenção para administradoras" },
           message:
             "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para os prédios da minha administradora.",
         },
@@ -332,7 +339,8 @@ export const content = {
           title: "Empresa",
           text: "Manutenção só quando quebra e operação parada por uma falha que dava para evitar.",
           alt: "Dois técnicos de capacete branco vistoriam um quadro elétrico industrial ao lado de câmaras frigoríficas, acompanhados por um gerente com prancheta.",
-          link: { to: "/empresas", label: "Manutenção para empresas" },
+          botao: "Falar sobre a minha empresa",
+          link: { to: "/empresas", label: "Ver manutenção para empresas" },
           message:
             "Olá! Vim pelo site da CONTÍNUA e quero saber mais informações dos planos de manutenção para a minha empresa.",
         },
@@ -341,13 +349,43 @@ export const content = {
     cuidamos: {
       title: "O que cuidamos",
       itens: [
-        { key: "eletrica", label: "Elétrica" },
-        { key: "hidraulica", label: "Hidráulica" },
-        { key: "pintura", label: "Pintura" },
-        { key: "civil-alvenaria", label: "Civil e alvenaria" },
-        { key: "gesso-acabamentos", label: "Gesso e acabamentos" },
-        { key: "demais-servicos", label: "Demais serviços de manutenção predial" },
+        { key: "eletrica", label: "Elétrica", alt: "Técnico de manutenção verificando um quadro elétrico em um prédio" },
+        { key: "hidraulica", label: "Hidráulica", alt: "Técnico de manutenção inspecionando tubulação e registro de água" },
+        { key: "pintura", label: "Pintura", alt: "Técnico de manutenção pintando uma parede de prédio com rolo" },
+        { key: "civil-alvenaria", label: "Civil e alvenaria", alt: "Técnico de manutenção reparando a alvenaria de uma parede em um prédio" },
+        { key: "gesso-acabamentos", label: "Gesso e acabamentos", alt: "Técnico de manutenção instalando uma placa de gesso em uma parede de prédio" },
+        { key: "demais-servicos", label: "Demais serviços de manutenção predial", alt: "Técnico de manutenção predial caminhando com maleta de ferramentas por uma casa de máquinas" },
       ],
+    },
+    solucoes: {
+      title: "Quatro soluções, uma rotina",
+      subtitle:
+        "Você vê o diagnóstico antes de escolher. Depois, escolhe a solução que resolve o que o imóvel precisa.",
+      cards: [
+        {
+          nome: "Start",
+          texto:
+            "O cuidado com seu imóvel começa aqui. Um só contato, atendimento por prioridade e cada serviço registrado com fotos.",
+        },
+        { nome: "Essencial", texto: "Para imóveis com mais sistemas e chamados frequentes." },
+        {
+          nome: "Operação",
+          texto: "Para operações de maior porte, com atendimento ágil e prioridades bem definidas.",
+        },
+        {
+          nome: "Gestão",
+          texto: "Vários imóveis, uma gestão integrada, com escopo ajustado à sua rede.",
+        },
+      ],
+      botao: "Ver as soluções",
+      linha:
+        "Como pedir proposta: 1) peça o check-up; 2) receba o relatório em até 5 dias; 3) escolha a solução. Nenhum gasto sem a sua aprovação.",
+    },
+    relatorio: {
+      title: "Você não precisa acreditar. Você vê todo mês.",
+      text: "Todo mês, um relatório mostra o que está regular, o que pede atenção e o que é prioridade.",
+      aviso: "As telas são um exemplo, com dados fictícios.",
+      botao: "Ver como funciona",
     },
     faqTitle: "Perguntas frequentes",
     faqLink: "Ver todas as perguntas",
@@ -385,51 +423,51 @@ export const content = {
     "/reset-password": { title: "Nova senha | CONTÍNUA", description: "Defina uma nova senha para sua conta de integrações da CONTÍNUA.", text: "" },
     "/.lovable/oauth/consent": { title: "Autorizar integração | CONTÍNUA", description: "Revise e autorize o acesso de um agente às ferramentas da CONTÍNUA.", text: "" },
     "/condominios": {
-      title: "Condomínios | CONTÍNUA",
+      title: "CONTÍNUA | Manutenção para condomínios em BH",
       description:
-        "Manutenção para condomínios, com prestação de contas todo mês. Check-up, relatório e Painel de Impacto para síndicos e administradoras.",
+        "Manutenção para condomínios e administradoras em Belo Horizonte, com prestação de contas todo mês: check-up, relatório e Painel de Impacto.",
       text: "",
     },
     "/empresas": {
-      title: "Empresas | CONTÍNUA",
+      title: "CONTÍNUA | Manutenção predial para empresas em BH",
       description:
-        "Manutenção predial para empresas que não podem parar: clínicas, academias, escolas e escritórios.",
+        "Manutenção predial para empresas que não podem parar em Belo Horizonte: clínicas, academias, escolas e escritórios.",
       text: "",
     },
     "/como-funciona": {
-      title: "Como funciona | CONTÍNUA",
+      title: "CONTÍNUA | Como funciona a manutenção por assinatura",
       description:
-        "Do check-up inicial à rotina mensal: veja como funciona a manutenção predial por assinatura da CONTÍNUA e como abrir um chamado.",
+        "Do check-up inicial à rotina mensal: veja como a CONTÍNUA cuida do seu imóvel em Belo Horizonte e como abrir um chamado.",
       text: "",
     },
     "/check-up": {
-      title: "Check-up do imóvel | CONTÍNUA",
+      title: "CONTÍNUA | Check-up predial e Relatório de Saúde",
       description:
-        "O check-up avalia cada sistema do imóvel e gera o Relatório de Saúde em até 5 dias. Você vê o diagnóstico antes de decidir.",
+        "O check-up avalia cada sistema do imóvel em Belo Horizonte e gera o Relatório de Saúde em até 5 dias. Você vê o diagnóstico antes de decidir.",
       text: "",
     },
     "/planos": {
-      title: "CONTÍNUA | Manutenção de ativos prediais por assinatura",
+      title: "CONTÍNUA | Planos de manutenção predial por assinatura",
       description:
-        "Um único contrato para cuidar dos ativos do seu imóvel. Facilities e field service em civil, elétrica, hidráulica, mecânica e ar condicionado.",
+        "Conheça as soluções Start, Essencial, Operação e Gestão de manutenção predial em Belo Horizonte, com check-up mensal e relatório.",
       text: "",
     },
     "/adequacoes": {
-      title: "Adequações e laudos | CONTÍNUA",
+      title: "CONTÍNUA | Adequações e laudos prediais em BH",
       description:
-        "Laudos SPDA, elétricos e civis, adequações e correção de pendências de vistorias em imóveis existentes.",
+        "Laudos SPDA, elétricos e civis, adequações e correção de pendências de vistorias em imóveis existentes de Belo Horizonte.",
       text: "",
     },
     "/novas-implantacoes": {
-      title: "Novas implantações | CONTÍNUA",
+      title: "CONTÍNUA | Novas implantações prediais em BH",
       description:
-        "Instalações elétricas, subestação, SPDA, hidráulica, ar condicionado e adaptação de espaços, de pequenas a grandes implantações.",
+        "Instalações elétricas, subestação, SPDA, hidráulica, ar condicionado e adaptação de espaços em Belo Horizonte, de pequenas a grandes implantações.",
       text: "",
     },
     "/projetos": {
-      title: "Projetos de engenharia | CONTÍNUA",
+      title: "CONTÍNUA | Projetos elétricos e hidrossanitários em BH",
       description:
-        "Projetos elétricos, hidrossanitários e civis feitos pela equipe de engenharia da CONTÍNUA.",
+        "Projetos elétricos, hidrossanitários e civis feitos pela equipe de engenharia da CONTÍNUA, para imóveis de Belo Horizonte.",
       text: "",
     },
     "/compromissos": {
@@ -439,21 +477,21 @@ export const content = {
       text: "",
     },
     "/quem-somos": {
-      title: "Quem somos | CONTÍNUA",
+      title: "CONTÍNUA Manutenção Predial | Quem somos",
       description:
-        "Conheça a CONTÍNUA e quem está por trás: cuidamos do seu imóvel para que ele não vire problema.",
+        "Conheça a CONTÍNUA, empresa de manutenção predial de Belo Horizonte: cuidamos do seu imóvel para que ele não vire problema.",
       text: "",
     },
     "/perguntas-frequentes": {
-      title: "Perguntas frequentes | CONTÍNUA",
+      title: "CONTÍNUA | Perguntas frequentes sobre manutenção predial",
       description:
-        "Dúvidas sobre o check-up, materiais, prazos de atendimento e como abrir um chamado.",
+        "Dúvidas sobre o check-up, materiais, prazos de atendimento e como abrir um chamado de manutenção predial em Belo Horizonte.",
       text: "",
     },
     "/contato": {
-      title: "Contato | CONTÍNUA",
+      title: "CONTÍNUA Belo Horizonte | Contato e WhatsApp",
       description:
-        "Fale com a CONTÍNUA: manutenção por assinatura, adequações, novas implantações e projetos. Envie sua mensagem ou chame no WhatsApp.",
+        "Fale com a CONTÍNUA em Belo Horizonte: manutenção por assinatura, adequações, implantações e projetos. Envie a mensagem ou chame no WhatsApp.",
       text: "",
     },
     "/privacidade": {
@@ -1310,6 +1348,14 @@ export const content = {
       a: "É o prazo para iniciar o atendimento, que varia por prioridade e plano. A solução pode depender de peça, especialista, acesso ou autorização.",
     },
     {
+      q: "Em quanto tempo recebo o relatório?",
+      a: "Em até 5 dias depois da visita técnica.",
+    },
+    {
+      q: "Vocês atendem só em Belo Horizonte?",
+      a: "Atendemos Belo Horizonte e também outras cidades. Conte onde fica o imóvel e confirmamos.",
+    },
+    {
       q: "Como abro um chamado?",
       a: "Pelo QR Code do imóvel, que abre o WhatsApp oficial com uma mensagem pronta. Em risco imediato, ligue 193 ou 192.",
     },
@@ -1343,7 +1389,7 @@ export const content = {
       mensagem: "Mensagem (opcional)",
       consentimento:
         "Concordo com o uso dos meus dados para contato sobre o meu pedido, conforme a Política de Privacidade.",
-      enviar: "Enviar mensagem",
+      enviar: "Enviar mensagem e receber retorno",
       enviando: "Enviando…",
       obrigatorio: "Campo obrigatório",
       erros: {
@@ -1359,7 +1405,7 @@ export const content = {
     falha:
       "Não foi possível enviar agora. Seus dados não foram perdidos: tente de novo em instantes ou fale com a gente pelo WhatsApp.",
     sucesso: {
-      title: "Recebemos a sua mensagem.",
+      title: "Recebemos a sua mensagem. Vamos retornar pelo WhatsApp que você informou.",
       agoraTitle: "O que acontece agora",
       passos: [
         "Nossa equipe lê a sua mensagem.",
@@ -1417,6 +1463,9 @@ export const content = {
   ctaFinal: {
     title: "Veja o diagnóstico do seu imóvel antes de decidir.",
     text: "Um técnico especializado visita, avalia cada sistema com você e entrega o relatório em até 5 dias.",
+    botao: "Agendar o meu check-up",
+    message: "Olá! Vim pelo site da CONTÍNUA e quero agendar o check-up do meu imóvel.",
+    escrever: "Prefere escrever? Envie uma mensagem",
   },
 
   // ── Interface ─────────────────────────────────────────────────────────────
@@ -1425,6 +1474,7 @@ export const content = {
     direct: "Fale conosco",
     contactInstagram: "Instagram",
     footerContact: "Contato",
+    telefone: "WhatsApp (31) 98330-7272",
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
     nav: "Navegação principal",
@@ -1618,7 +1668,8 @@ export function organizationJsonLd() {
     name: "CONTÍNUA",
     alternateName: ["Continua", "Continua Corp", "ContinuaCorp"],
     slogan: content.slogan,
-    description: content.home.description,
+    description:
+      "Manutenção predial por assinatura: check-up mensal, técnico especializado e relatório do imóvel.", // sem cidade nem área de atuação (regra dos dados estruturados)
     ...(url
       ? { url, logo: `${base}/favicon.png`, image: `${base}/og-image.png` }
       : {}),

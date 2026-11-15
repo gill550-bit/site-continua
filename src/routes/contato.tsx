@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { content, pageHead } from "@/content";
+import { content, pageHead, WHATSAPP_NUMERO } from "@/content";
 import { PageHeader, Section } from "@/components/sections";
 import { ContactForm } from "@/components/contact-form";
 import { DirectButton } from "@/components/direct";
@@ -18,6 +18,11 @@ function Page() {
         <ContactForm />
         <div className="contact-cta">
           <DirectButton />
+          <p className="contact-fone">
+            <a href={`https://wa.me/${WHATSAPP_NUMERO}`} target="_blank" rel="noopener noreferrer">
+              {content.ui.telefone}
+            </a>
+          </p>
         </div>
       </Section>
     </>

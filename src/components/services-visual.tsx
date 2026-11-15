@@ -18,6 +18,7 @@ import iconGesso from "@/assets/icons/gesso-acabamentos.svg";
 import iconDemais from "@/assets/icons/demais-servicos.svg";
 
 interface Service {
+  alt: string;
   key: string;
   label: string;
 }
@@ -44,7 +45,7 @@ export function ServicesVisual({ items }: { items: readonly Service[] }) {
               src={m.photo}
               srcSet={`${m.small} 640w, ${m.photo} 960w`}
               sizes="(max-width: 640px) 50vw, 400px"
-              alt={i.label}
+              alt={i.alt}
               width={960}
               height={720}
               loading="lazy"

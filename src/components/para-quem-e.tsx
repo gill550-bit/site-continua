@@ -47,7 +47,7 @@ export function ParaQuemE() {
               <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
             <div className="plan-cta">
-              <DirectButton message={p.message} />
+              <DirectButton message={p.message} label={p.botao} />
             </div>
           </div>
         </li>
