@@ -33,7 +33,7 @@ export const DOMINIO = "https://continuacorp.com.br"; // ex.: https://www.contin
 export const CNPJ = ""; // só aparece no rodapé se preenchido
 export const WEBHOOK_LEADS = "https://api.web3forms.com/submit"; // Formulário de contato → e-mail (Web3Forms). Vazio = formulário não envia
 export const FORM_ACCESS_KEY = "68cff70f-3e53-46cf-b16d-3d007225e28e"; // Chave pública do Web3Forms (recebida por e-mail em web3forms.com). Vazio = formulário não envia
-export const GA4_ID = ""; // vazio = sem rastreamento e sem banner de cookies
+export const GA4_ID = "G-VJMZ77CCYK"; // GA4: só carrega depois do consentimento de cookies
 export const META_PIXEL_ID = "";
 export const METRICOOL_HASH = "c72ecb38672534242449d7dff5020a3c"; // Análise do site (Metricool). Só carrega após consentimento de cookies.
 export const MOSTRAR_PRECOS = false; // true = "a partir de R$ …" nos planos

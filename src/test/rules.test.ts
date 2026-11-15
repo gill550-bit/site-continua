@@ -57,8 +57,8 @@ describe("chaves de configuração (padrão seguro)", () => {
     expect(C.MOSTRAR_ANCORA_PRECO).toBe(false);
     expect(C.MOSTRAR_VALORES).toBe(false);
   });
-  it("sem rastreamento por padrão; formulário envia ao e-mail da empresa", () => {
-    expect(C.GA4_ID).toBe("");
+  it("GA4 configurado (só carrega com consentimento); sem Pixel; formulário envia ao e-mail da empresa", () => {
+    expect(C.GA4_ID).toMatch(/^G-[A-Z0-9]+$/);
     expect(C.META_PIXEL_ID).toBe("");
     expect(C.WEBHOOK_LEADS).toMatch(/^https:\/\//);
   });
