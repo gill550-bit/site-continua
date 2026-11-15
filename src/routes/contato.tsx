@@ -22,6 +22,8 @@ function Page() {
             <a href={`https://wa.me/${WHATSAPP_NUMERO}`} target="_blank" rel="noopener noreferrer">
               {content.ui.telefone}
             </a>
+            <br />
+            <a href={`mailto:${content.ui.email}`}>{content.ui.email}</a>
           </p>
         </div>
       </Section>

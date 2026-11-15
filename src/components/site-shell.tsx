@@ -163,6 +163,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
               >
                 {content.ui.telefone}
               </a>
+              <br />
+              <a href={`mailto:${content.ui.email}`}>{content.ui.email}</a>
             </p>
             <nav className="footer-mini" aria-label={content.ui.footerNav}>
               <a href={AREA_CLIENTE.url} target="_blank" rel="noopener noreferrer">

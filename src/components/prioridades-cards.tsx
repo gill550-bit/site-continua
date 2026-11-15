@@ -21,6 +21,12 @@ export function PrioridadesCards() {
             <p className="cf-prio-label">{c.prioridadesCols[2]}</p>
             <p>{r.ex}</p>
           </div>
+          <div className="cf-prio-col">
+            <p className="cf-prio-label">{c.prioridadesCols[3]}</p>
+            <p>
+              <strong>{r.prazo}</strong>
+            </p>
+          </div>
         </li>
       ))}
     </ul>

@@ -126,7 +126,7 @@ export const content = {
     primary: "Fale conosco",
     secondary: "Ver como funciona ↓",
     micro: "Você vê o diagnóstico antes de decidir.",
-    cidades: "Em Belo Horizonte e também em outras cidades. Consulte a sua.",
+    cidades: "Planos em Belo Horizonte e Grande BH. Obras, adequações e implantações em todo o estado de Minas Gerais.",
     diagnostico: {
       label: "Quero o diagnóstico do meu imóvel",
       message: "Olá! Vim pelo site da CONTÍNUA e quero o diagnóstico do meu imóvel.",
@@ -437,7 +437,7 @@ export const content = {
     "/como-funciona": {
       title: "CONTÍNUA | Como funciona a manutenção por assinatura",
       description:
-        "Do check-up inicial à rotina mensal: veja como a CONTÍNUA cuida do seu imóvel em Belo Horizonte e como abrir um chamado.",
+        "Do check-up inicial à rotina mensal: veja como a CONTÍNUA cuida do seu imóvel em Belo Horizonte e Grande BH e como abrir um chamado.",
       text: "",
     },
     "/check-up": {
@@ -449,19 +449,19 @@ export const content = {
     "/planos": {
       title: "CONTÍNUA | Planos de manutenção predial por assinatura",
       description:
-        "Conheça as soluções Start, Essencial, Operação e Gestão de manutenção predial em Belo Horizonte, com check-up mensal e relatório.",
+        "Conheça as soluções Start, Essencial, Operação e Gestão de manutenção predial em Belo Horizonte e Grande BH, com check-up mensal e relatório.",
       text: "",
     },
     "/adequacoes": {
-      title: "CONTÍNUA | Adequações e laudos prediais em BH",
+      title: "CONTÍNUA | Adequações e laudos prediais em Minas Gerais",
       description:
-        "Laudos SPDA, elétricos e civis, adequações e correção de pendências de vistorias em imóveis existentes de Belo Horizonte.",
+        "Laudos SPDA, elétricos e civis, adequações e correção de pendências de vistorias em imóveis existentes, em todo o estado de Minas Gerais.",
       text: "",
     },
     "/novas-implantacoes": {
-      title: "CONTÍNUA | Novas implantações prediais em BH",
+      title: "CONTÍNUA | Novas implantações prediais em Minas Gerais",
       description:
-        "Instalações elétricas, subestação, SPDA, hidráulica, ar condicionado e adaptação de espaços em Belo Horizonte, de pequenas a grandes implantações.",
+        "Instalações elétricas, subestação, SPDA, hidráulica, ar condicionado e adaptação de espaços em todo o estado de Minas Gerais, de pequenas a grandes obras.",
       text: "",
     },
     "/projetos": {
@@ -489,9 +489,9 @@ export const content = {
       text: "",
     },
     "/contato": {
-      title: "CONTÍNUA Belo Horizonte | Contato e WhatsApp",
+      title: "CONTÍNUA | Contato e WhatsApp em Belo Horizonte e MG",
       description:
-        "Fale com a CONTÍNUA em Belo Horizonte: manutenção por assinatura, adequações, implantações e projetos. Envie a mensagem ou chame no WhatsApp.",
+        "Fale com a CONTÍNUA (Belo Horizonte e Minas Gerais): manutenção por assinatura, adequações, implantações e projetos. Envie a mensagem ou chame no WhatsApp.",
       text: "",
     },
     "/privacidade": {
@@ -652,7 +652,7 @@ export const content = {
       { title: "Atendimento de chamados", text: "Pelo canal oficial, com prioridade de P1 a P4." },
       {
         title: "Execução",
-        text: "Equipe técnica identificada, com foto antes e depois, descrição do serviço e tempo registrado.",
+        text: "Equipe técnica identificada, com foto antes e depois, descrição do serviço e registro no relatório.",
       },
       {
         title: "Relatório mensal e Painel de Impacto",
@@ -726,35 +726,39 @@ export const content = {
       },
     },
     prioridadesTitle: "Prioridades dos chamados",
-    prioridadesCols: ["Nível", "Quando", "Exemplos"],
+    prioridadesCols: ["Nível", "Quando", "Exemplos", "Prazo para iniciar"],
     prioridades: [
       {
         nivel: "P1",
         nome: "Crítico",
+        prazo: "até 3 horas",
         quando: "Risco relevante, dano progressivo ou interrupção essencial.",
         ex: "Cheiro de gás, curto-circuito, vazamento grande.",
       },
       {
         nivel: "P2",
         nome: "Alto",
+        prazo: "até 5 horas",
         quando: "Impacto importante, sem ser P1.",
         ex: "Vazamento ativo, porta de acesso que não tranca.",
       },
       {
         nivel: "P3",
         nome: "Normal",
+        prazo: "até 5 dias úteis",
         quando: "Reparo necessário que pode ser programado.",
         ex: "Torneira pingando, luminária queimada.",
       },
       {
         nivel: "P4",
         nome: "Programável",
+        prazo: "até 10 dias úteis",
         quando: "Estética, melhoria, preventiva ou item que pode ser agrupado.",
         ex: "Pintura localizada, pequenos ajustes.",
       },
     ],
     prioridadesNota:
-      "Os prazos são de início do atendimento e variam por prioridade e plano. A solução pode depender de peça, especialista, acesso ou autorização.",
+      "Os prazos são de início do atendimento: P1 até 3 horas, P2 até 5 horas, P3 até 5 dias úteis e P4 até 10 dias úteis. A solução pode depender de peça, especialista, acesso ou autorização.",
     foraEscopo: {
       title: "Serviços fora do escopo do plano",
       text: "Quando a demanda passa do escopo do plano, ela vira um orçamento separado, com escopo, preço e prazo próprios. Nada é feito sem a sua aprovação.",
@@ -1345,7 +1349,7 @@ export const content = {
     },
     {
       q: "Qual é o prazo de atendimento?",
-      a: "É o prazo para iniciar o atendimento, que varia por prioridade e plano. A solução pode depender de peça, especialista, acesso ou autorização.",
+      a: "É o prazo para iniciar o atendimento: P1 até 3 horas, P2 até 5 horas, P3 até 5 dias úteis e P4 até 10 dias úteis. A solução pode depender de peça, especialista, acesso ou autorização.",
     },
     {
       q: "Em quanto tempo recebo o relatório?",
@@ -1353,7 +1357,7 @@ export const content = {
     },
     {
       q: "Vocês atendem só em Belo Horizonte?",
-      a: "Atendemos Belo Horizonte e também outras cidades. Conte onde fica o imóvel e confirmamos.",
+      a: "Os planos de manutenção são em Belo Horizonte e Grande BH. Obras, adequações e implantações atendemos em todo o estado de Minas Gerais. Conte onde fica o imóvel e confirmamos.",
     },
     {
       q: "Como abro um chamado?",
@@ -1475,6 +1479,7 @@ export const content = {
     contactInstagram: "Instagram",
     footerContact: "Contato",
     telefone: "WhatsApp (31) 98330-7272",
+    email: "comercial@continuacorp.com.br",
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
     nav: "Navegação principal",
