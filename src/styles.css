@@ -961,12 +961,14 @@ textarea.control { min-height: 110px; resize: vertical; }
 
 .supplier-number {
   position: absolute;
-  top: -8px;
-  left: 24px;
-  font-size: 32px;
+  top: 12px;
+  right: 20px;
+  font-size: 40px;
+  line-height: 1;
   font-weight: 800;
-  color: rgba(76, 175, 123, 0.15);
+  color: rgba(76, 175, 123, 0.22);
   font-family: var(--font-display);
+  pointer-events: none;
 }
 
 .supplier-icon {
@@ -979,12 +981,14 @@ textarea.control { min-height: 110px; resize: vertical; }
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 8px;
+  margin-top: 0;
 }
+
+.supplier-body { flex: 1; min-width: 0; }
 
 .supplier-card h3 {
   font-size: 18px;
-  margin: 8px 0;
+  margin: 0 40px 8px 0;
   color: var(--brand-dark);
 }
 
@@ -1015,8 +1019,8 @@ textarea.control { min-height: 110px; resize: vertical; }
 @media (max-width: 600px) {
   .suppliers-grid { gap: 32px; }
   .supplier-card { padding: 20px; }
-  .supplier-card h3 { font-size: 16px; }
-  .supplier-card p { font-size: 13px; }
+  .supplier-card h3 { font-size: 18px; }
+  .supplier-card p { font-size: 16px; }
 }
 
 /* ── /como-funciona: hero, ritmo dos fundos e cartões "Para quem é" ───────── */

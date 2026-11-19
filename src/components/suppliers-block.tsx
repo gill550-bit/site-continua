@@ -19,8 +19,10 @@ export function SuppliersBlock({ items }: { items: readonly SupplierItem[] }) {
             <span className="supplier-icon">
               <Icon name={item.icon} size={32} />
             </span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
+            <div className="supplier-body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
           </div>
         ))}
       </div>
