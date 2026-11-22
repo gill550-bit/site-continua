@@ -1112,10 +1112,11 @@ export const content = {
         nome: "Elétrica",
         fotoAlt: "Eletricista organiza os cabos de um painel elétrico novo, com cadeado de bloqueio, ao lado de cubículos de média tensão, em obra elétrica.",
         fazemos: [
+          "Projeto elétrico de baixa e média tensão",
           "Instalações em baixa e média tensão",
           "Ampliação de carga",
           "Subestação",
-          "SPDA (proteção contra descargas atmosféricas)",
+          "Projeto, laudo e instalação de SPDA (proteção contra descargas atmosféricas)",
         ],
         quando: [
           "Novos equipamentos e a carga elétrica atual não comporta.",
