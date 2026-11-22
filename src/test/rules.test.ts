@@ -18,7 +18,8 @@ describe("o que não prometer (briefing, seção 12)", () => {
     ["atendimento 24 h", /24\s?h\b|24 horas|24x7/],
     ["prazo fixo de solução", /resolvemos.{0,20}(48|24|72)/],
     ["garantia", /garantia/],
-    ["ART/RRT", /\bart\b|rrt/],
+    // ART liberada em 22/11/2026: todo projeto é entregue com ART (confirmado pelo fundador).
+    ["RRT", /\brrt\b/],
     ["seguro (produto)", /\bseguro\b/],
     ["carência", /carência/],
     ["taxa de adesão", /taxa de adesão|adesão/],

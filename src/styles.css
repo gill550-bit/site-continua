@@ -1408,3 +1408,33 @@ textarea.control { min-height: 110px; resize: vertical; }
   .obr-frente h2 { font-size: 26px; }
   .obr-frente-texto > a { width: 100%; justify-content: center; }
 }
+
+/* ── Projetos de engenharia (/projetos) — celular primeiro ───────────────── */
+.prj-tag-topo { position: static; display: inline-block; margin: 0 0 14px; }
+.prj-link-obra { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; font-size: 16px; font-weight: 700; color: #0B3D33; text-decoration: underline; text-underline-offset: 3px; }
+.prj-recebe { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.prj-recebe li { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; font-size: 17px; font-weight: 600; color: #2E2E2E; }
+.prj-recebe .sol-ico { flex: none; width: 44px; height: 44px; margin: 0; }
+.prj-steps li .prj-link-obra { margin-top: 6px; }
+.prj-diferencial { background: #0B3D33; }
+.prj-diferencial p { max-width: 1320px; margin: 0 auto; padding: 44px var(--gutter); font-family: var(--font-display); font-size: 22px; line-height: 1.35; font-weight: 700; color: #FFFFFF; }
+.prj-par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.prj-par figure { margin: 0; }
+.prj-par img, .prj-par-foto { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: flex; }
+.prj-par-foto { min-height: 0; font-size: 13px; padding: 8px; }
+.prj-par figcaption { margin-top: 6px; font-size: 14px; font-weight: 700; color: #0B3D33; text-align: center; }
+@media (min-width: 700px) {
+  .prj-recebe { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 761px) {
+  .prj-steps li:nth-child(3n)::after { display: none; }
+}
+@media (min-width: 1024px) {
+  .prj-recebe { grid-template-columns: repeat(3, 1fr); }
+  .prj-diferencial p { font-size: 30px; padding: 64px var(--gutter); max-width: 1320px; }
+  .prj-paraquem { grid-template-columns: repeat(3, 1fr); }
+}
+/* Botões longos quebram linha em vez de alargar a coluna (sem rolagem lateral no celular) */
+.obr-frente-inner { grid-template-columns: minmax(0, 1fr); }
+.obr-frente-texto > a { white-space: normal; text-align: center; height: auto; min-height: 48px; }
+@media (min-width: 900px) { .obr-frente-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

@@ -461,7 +461,7 @@ export const content = {
     "/projetos": {
       title: "CONTÍNUA | Projetos de engenharia em Minas Gerais",
       description:
-        "Projetos elétricos, hidrossanitários e civis feitos pela equipe de engenharia da CONTÍNUA, para imóveis em todo o estado de Minas Gerais.",
+        "Projetos elétricos, hidrossanitários, civis e de estrutura metálica, com planta, memorial, lista de materiais e ART, em todo o estado de Minas Gerais.",
       text: "",
     },
     "/compromissos": {
@@ -958,53 +958,189 @@ export const content = {
 
   // ── Planos ────────────────────────────────────────────────────────────────
   solucoes: {
-    comeca: { title: "Como começa", passos: [
-      { title: "Fale conosco", text: "Chame no WhatsApp e conte o que o imóvel precisa." },
-      { title: "Visita técnica", text: "Nossa equipe avalia o local e entende o escopo com você." },
-      {
-        title: "Proposta e aprovação",
-        text: "Você recebe a proposta. Nada é executado sem a sua aprovação.",
-      },
-    ] },
-    paraQuemTitle: "Para quem",
     fale: "Fale conosco",
     checkupLink: "Ou comece pelo check-up do seu imóvel",
-    projetos: {
-      fotoAlt: "Mesa com projetos impressos, notebook, capacete de obra e trena em um escritório com vista para a cidade.",
-      h1: "Projetos de engenharia",
-      lead: "Projeto elétrico, hidrossanitário e civil, feito pela nossa equipe de engenharia.",
-      mensagem: "Olá! Vim pelo site da CONTÍNUA e quero saber mais sobre projetos de engenharia.",
-      fazemosTitle: "Projetos que desenvolvemos",
-      fazemos: [
-        { icone: "raio", title: "Projeto elétrico", text: "Dimensionamento e documentação das instalações elétricas." },
-        { icone: "gota", title: "Projeto hidrossanitário", text: "Redes de água e esgoto do imóvel." },
-        { icone: "capacete", title: "Projeto civil", text: "Projeto para obras, reformas e adaptações." },
-      ],
-      paraQuem: [
-        "Condomínios e administradoras",
-        "Empresas e indústrias",
-        "Quem vai implantar, reformar ou adequar um imóvel",
-      ],
-      comoContratar: {
-        title: "Como contratar",
-        tom: "escuro",
-        itens: [
-          { title: "Só o projeto", text: "Você contrata apenas o projeto." },
-          {
-            title: "Projeto e obra",
-            text: "O projeto junto com a execução da obra, com a mesma equipe.",
-          },
+  },
+  // ── Projetos de engenharia (/projetos) ───────────────────────────────────
+  // Rascunho: itens marcados [CONFIRMAR] precisam de resposta antes de publicar.
+  projetosPagina: {
+    fotoAlt: "Mesa com projetos impressos, notebook, capacete de obra e trena em um escritório de engenharia.",
+    h1: "Projetos de engenharia em todo o estado de Minas Gerais",
+    lead: "Elétrico, hidrossanitário, civil e estrutura metálica. Projetamos e, se você quiser, executamos com a mesma equipe.",
+    mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre um projeto de engenharia.",
+    botao: "Fale conosco",
+    botaoRealizados: "Ver projetos realizados",
+    atalhosLabel: "Disciplinas de projeto",
+    incluiTitulo: "O que inclui",
+    quandoTitulo: "Quando você precisa",
+    disciplinas: [
+      {
+        id: "eletrico",
+        nome: "Elétrico",
+        fotoAlt: "Projeto elétrico: engenheiro analisa o diagrama de um quadro elétrico.",
+        inclui: [
+          "Projetos em baixa e média tensão",
+          "Instalações elétricas",
+          "Ampliação de carga",
+          "Subestação",
+          "Projeto de SPDA (proteção contra descargas atmosféricas)",
         ],
+        quando: [
+          "Vai aumentar a carga elétrica do imóvel.",
+          "Vai instalar novos equipamentos.",
+          "Vai implantar ou reformar uma subestação.",
+        ],
+        mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre um projeto elétrico.",
+        botao: "Falar sobre projeto elétrico",
+        obra: { label: "Ver obras de elétrica", hash: "eletrica" },
       },
-      faixa: {
-        texto: "Já tem o projeto e precisa executar?",
-        links: [{ label: "Obras e adequações", to: "/obras" }],
+      {
+        id: "hidrossanitario",
+        nome: "Hidrossanitário",
+        fotoAlt: "Projeto hidrossanitário: planta com redes de água fria e esgoto.",
+        inclui: ["Água fria", "Esgoto", "Drenagem"],
+        quando: [
+          "Precisa de um novo ponto de água ou esgoto.",
+          "Tem problema de drenagem em garagem, subsolo ou área externa.",
+          "Vai fazer uma reforma que mexe em tubulação.",
+        ],
+        mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre um projeto hidrossanitário.",
+        botao: "Falar sobre projeto hidrossanitário",
+        obra: { label: "Ver obras de hidráulica", hash: "hidraulica" },
       },
-      fecho: {
-        title: "Conte o que o seu imóvel precisa.",
-        text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
-        botao: "Fale conosco",
+      {
+        id: "civil",
+        nome: "Civil",
+        fotoAlt: "Projeto civil: planta de adaptação de layout de um espaço comercial.",
+        inclui: ["Adaptação de espaços", "Adequações"],
+        quando: [
+          "Vai mudar o layout do espaço.",
+          "Precisa dividir ou abrir ambientes.",
+          "Recebeu uma pendência civil apontada em vistoria.",
+        ],
+        mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre um projeto civil.",
+        botao: "Falar sobre projeto civil",
+        obra: { label: "Ver obras de alvenaria e civil", hash: "alvenaria" },
       },
+      {
+        id: "estrutura-metalica",
+        nome: "Estrutura metálica",
+        fotoAlt: "Projeto de estrutura metálica: desenho de um mezanino com escada e guarda-corpo.",
+        inclui: ["Coberturas", "Mezaninos", "Escadas", "Passarelas", "Guarda-corpos"],
+        quando: [
+          "Vai cobrir uma área.",
+          "Quer ganhar espaço com um mezanino.",
+          "Precisa de acesso com segurança por escada, passarela ou guarda-corpo.",
+        ],
+        mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre um projeto de estrutura metálica.",
+        botao: "Falar sobre projeto de estrutura metálica",
+        obra: { label: "Ver obras de estrutura metálica", hash: "estrutura-metalica" },
+      },
+    ],
+    porque: {
+      titulo: "Por que projetar antes",
+      itens: [
+        { icone: "regularizar", title: "Regularização do imóvel", text: "O projeto é a base para regularizar o imóvel." },
+        {
+          icone: "vistoria",
+          title: "Correção de pendências de vistoria",
+          text: "Com o projeto, as pendências apontadas em vistorias são corrigidas do jeito certo.",
+        },
+        { icone: "retrabalho", title: "Menos retrabalho na obra", text: "A obra segue o que foi projetado, com menos refação." },
+      ],
+    },
+    recebe: {
+      titulo: "O que você recebe",
+      itens: [
+        { icone: "planta", text: "Planta" },
+        { icone: "memorial", text: "Memorial descritivo" },
+        { icone: "lista", text: "Lista de materiais e quantitativos" },
+        { icone: "art", text: "ART (Anotação de Responsabilidade Técnica)" },
+        { icone: "arquivos", text: "Arquivos em PDF e DWG" },
+      ],
+    },
+    comoFunciona: {
+      titulo: "Como funciona",
+      passos: [
+        { title: "Visita técnica", text: "Nossa equipe vai ao imóvel." },
+        { title: "Entendimento da necessidade", text: "Entendemos com você o que precisa ser projetado." },
+        { title: "Projeto", text: "Nossa equipe de engenharia desenvolve o projeto." },
+        { title: "Revisão com você", text: "Revisamos o projeto junto com você." },
+        {
+          title: "Entrega",
+          text: "Com planta, memorial descritivo, lista de materiais, ART e arquivos em PDF e DWG.",
+        },
+        { title: "Execução, se você quiser", text: "A obra pode ser feita pela mesma equipe.", link: "Ver obras e adequações" },
+      ],
+    },
+    diferencial:
+      "Elétrico, hidrossanitário, civil e estrutura metálica feitos pela mesma equipe: um projeto conversa com o outro, e a obra segue o que foi projetado.",
+    realizados: {
+      titulo: "Projetos realizados",
+      texto: "Projeto e obra pronta, lado a lado. Plantas com dados do cliente e do responsável técnico borrados.",
+      projeto: "Projeto",
+      obra: "Obra pronta",
+      rotulos: { tipo: "Imóvel", regiao: "Região", disciplina: "Disciplina", problema: "Problema resolvido" },
+      casos: [
+        {
+          tipo: "[CONFIRMAR tipo de imóvel]",
+          regiao: "[CONFIRMAR região]",
+          disciplina: "[CONFIRMAR disciplina]",
+          problema: "[CONFIRMAR problema resolvido]",
+        },
+        {
+          tipo: "[CONFIRMAR tipo de imóvel]",
+          regiao: "[CONFIRMAR região]",
+          disciplina: "[CONFIRMAR disciplina]",
+          problema: "[CONFIRMAR problema resolvido]",
+        },
+        {
+          tipo: "[CONFIRMAR tipo de imóvel]",
+          regiao: "[CONFIRMAR região]",
+          disciplina: "[CONFIRMAR disciplina]",
+          problema: "[CONFIRMAR problema resolvido]",
+        },
+      ] as { tipo: string; regiao: string; disciplina: string; problema: string }[],
+    },
+    paraQuem: {
+      titulo: "Para quem",
+      itens: [
+        {
+          title: "Condomínios e administradoras",
+          exemplo: "Ex.: projeto para corrigir uma pendência apontada na vistoria do prédio.",
+        },
+        {
+          title: "Empresas e indústrias",
+          exemplo: "Ex.: projeto elétrico para ampliar a carga e instalar novos equipamentos.",
+        },
+        {
+          title: "Quem vai implantar, reformar ou adequar um imóvel",
+          exemplo: "Ex.: projeto para mudar o layout de uma loja e transformá-la em escritório.",
+        },
+      ],
+    },
+    faqTitulo: "Perguntas sobre projetos",
+    faq: [
+      {
+        q: "Posso contratar só o projeto?",
+        a: "Sim. Você pode contratar só o projeto ou projeto e obra com a mesma equipe.",
+      },
+      { q: "Vocês emitem ART?", a: "Sim. Todo projeto é entregue com ART." },
+      {
+        q: "Em que formato recebo o projeto?",
+        a: "Em PDF e DWG, com planta, memorial descritivo e lista de materiais e quantitativos.",
+      },
+      {
+        q: "O projeto ajuda a resolver uma pendência de vistoria?",
+        a: "Sim. O projeto é a base para regularizar o imóvel e corrigir pendências apontadas em vistorias.",
+      },
+      { q: "Vocês atendem fora de Belo Horizonte?", a: "Sim. Atendemos todo o estado de Minas Gerais." },
+      { q: "Preciso do projeto antes de pedir o orçamento da obra?", a: "[CONFIRMAR]" },
+    ],
+    fecho: {
+      title: "Conte o que você precisa projetar",
+      text: "Marcamos uma visita técnica, entendemos a necessidade com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
+      botao: "Fale conosco",
     },
   },
   // ── Obras e adequações (/obras; /adequacoes e /novas-implantacoes redirecionam) ────────────────────────────
