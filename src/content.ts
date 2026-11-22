@@ -459,15 +459,15 @@ export const content = {
       text: "",
     },
     "/novas-implantacoes": {
-      title: "CONTÍNUA | Novas implantações prediais em Minas Gerais",
+      title: "CONTÍNUA | Obras e implantações em Minas Gerais",
       description:
-        "Instalações elétricas, subestação, SPDA, hidráulica, ar condicionado e adaptação de espaços em todo o estado de Minas Gerais, de pequenas a grandes obras.",
+        "Obras de elétrica, hidráulica, alvenaria, estrutura metálica e terraplanagem em todo o estado de Minas Gerais, do projeto à execução com a mesma equipe.",
       text: "",
     },
     "/projetos": {
-      title: "CONTÍNUA | Projetos elétricos e hidrossanitários em BH",
+      title: "CONTÍNUA | Projetos de engenharia em Minas Gerais",
       description:
-        "Projetos elétricos, hidrossanitários e civis feitos pela equipe de engenharia da CONTÍNUA, para imóveis de Belo Horizonte.",
+        "Projetos elétricos, hidrossanitários e civis feitos pela equipe de engenharia da CONTÍNUA, para imóveis em todo o estado de Minas Gerais.",
       text: "",
     },
     "/compromissos": {
@@ -1017,6 +1017,11 @@ export const content = {
               text: "Adaptação do imóvel às normas técnicas aplicáveis.",
             },
             {
+              icone: "capacete",
+              title: "Alvenaria e estrutura metálica",
+              text: "Adaptação de ambientes e manutenção de estruturas metálicas existentes, como coberturas, escadas e guarda-corpos.",
+            },
+            {
               icone: "lista",
               title: "Correção de pendências",
               text: "Execução dos itens apontados em laudos, vistorias e notificações.",
@@ -1029,8 +1034,12 @@ export const content = {
         botao: "Fale conosco",
       },
       faixa: {
-        texto: "Precisa de projeto para a adequação?",
-        links: [{ label: "Projetos", to: "/projetos" }],
+        texto: "Precisa de projeto ou de obra junto com a adequação?",
+        links: [
+          { label: "Projetos", to: "/projetos" },
+          { label: "Alvenaria e civil", to: "/novas-implantacoes", hash: "alvenaria" },
+          { label: "Estrutura metálica", to: "/novas-implantacoes", hash: "estrutura-metalica" },
+        ],
       },
       fecho: {
         title: "Antecipe-se à próxima vistoria.",
@@ -1043,47 +1052,6 @@ export const content = {
         "Quem recebeu um apontamento ou notificação de vistoria",
         "Quem quer se antecipar antes de uma vistoria",
       ],
-    },
-    novasImplantacoes: {
-      fotoAlt: "Tubulações industriais pintadas de bege, presas ao teto por abraçadeiras.",
-      h1: "Novas implantações",
-      lead: "Estruture um espaço ou sistema do zero, de pequenas implantações a obras maiores.",
-      mensagem: "Olá! Vim pelo site da CONTÍNUA e quero saber mais sobre novas implantações.",
-      fazemosTitle: "O que implantamos",
-      fazemos: [
-        { icone: "raio", title: "Instalações elétricas", text: "Infraestrutura e instalações elétricas novas." },
-        { icone: "fabrica", title: "Subestação", text: "Implantação de subestação." },
-        { icone: "raios", title: "SPDA", text: "Sistema de proteção contra descargas atmosféricas." },
-        { icone: "gota", title: "Instalações hidráulicas", text: "Redes e instalações hidráulicas novas." },
-        { icone: "floco", title: "Ar condicionado", text: "Instalação de sistemas de ar condicionado." },
-        {
-          icone: "rolo",
-          title: "Reformas e adaptações de espaços",
-          text: "Adaptação de salas, escritórios e áreas do imóvel.",
-        },
-      ],
-      faixaFoto: "Do projeto à instalação, com a mesma equipe.",
-      paraQuem: ["Condomínios e administradoras", "Empresas e indústrias"],
-      comoContratar: {
-        title: "Como contratar",
-        tom: "claro",
-        itens: [
-          { title: "Do tamanho que você precisa", text: "De pequenas implantações a obras maiores." },
-          {
-            title: "Obra completa ou só uma parte",
-            text: "Você escolhe o que a Contínua executa.",
-          },
-        ],
-      },
-      faixa: {
-        texto: "Precisa do projeto antes da obra?",
-        links: [{ label: "Projetos", to: "/projetos" }],
-      },
-      fecho: {
-        title: "Vai implantar algo novo? Conte o que você precisa.",
-        text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
-        botao: "Fale conosco",
-      },
     },
     projetos: {
       fotoAlt: "Mesa com projetos impressos, notebook, capacete de obra e trena em um escritório com vista para a cidade.",
@@ -1124,6 +1092,184 @@ export const content = {
         text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
         botao: "Fale conosco",
       },
+    },
+  },
+  // ── Obras e implantações (/novas-implantacoes) ────────────────────────────
+  // Rascunho: tudo marcado [CONFIRMAR] precisa de resposta antes de publicar.
+  obras: {
+    fotoAlt: "Tubulações novas presas ao teto por abraçadeiras, em obra de implantação hidráulica.",
+    h1: "Obras e implantações em todo o estado de Minas Gerais",
+    lead: "Do projeto à execução, com a mesma equipe de engenharia.",
+    mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre uma obra.",
+    botao: "Fale conosco",
+    botaoObras: "Ver obras realizadas",
+    atalhosLabel: "Frentes de obra",
+    fazemosTitulo: "O que fazemos",
+    quandoTitulo: "Quando você precisa",
+    frentes: [
+      {
+        id: "eletrica",
+        nome: "Elétrica",
+        fotoAlt: "Técnico de capacete e luvas trabalhando em um quadro elétrico, em obra de instalação elétrica.",
+        fazemos: [
+          "Instalações em baixa e média tensão",
+          "Ampliação de carga",
+          "Subestação",
+          "SPDA (proteção contra descargas atmosféricas)",
+        ],
+        quando: [
+          "Novos equipamentos e a carga elétrica atual não comporta.",
+          "Ampliação ou novo espaço que precisa de instalação elétrica.",
+          "Imóvel que precisa de subestação ou de SPDA.",
+        ],
+        mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre uma obra de elétrica.",
+        botao: "Falar sobre elétrica",
+      },
+      {
+        id: "hidraulica",
+        nome: "Hidráulica",
+        fotoAlt: "Técnico manobrando registros de uma tubulação de água em casa de máquinas, em obra hidráulica.",
+        fazemos: ["Água fria", "Esgoto", "Drenagem"],
+        quando: [
+          "Novo ambiente que precisa de pontos de água e esgoto.",
+          "Água de chuva que acumula ou escoa para onde não deve.",
+          "Rede antiga que precisa ser refeita.",
+        ],
+        mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre uma obra de hidráulica.",
+        botao: "Falar sobre hidráulica",
+      },
+      {
+        id: "alvenaria",
+        nome: "Alvenaria e civil",
+        fotoAlt: "Pedreiro aplicando argamassa em uma parede, em obra de alvenaria e civil.",
+        fazemos: ["Divisão de ambientes", "Abertura de ambientes", "Adaptação de espaços"],
+        quando: [
+          "Precisa separar uma sala ou criar um ambiente novo.",
+          "Quer integrar ambientes abrindo uma parede.",
+          "O espaço vai mudar de uso, como uma loja que vira escritório.",
+        ],
+        mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre uma obra de alvenaria e civil.",
+        botao: "Falar sobre alvenaria e civil",
+      },
+      {
+        id: "estrutura-metalica",
+        nome: "Estrutura metálica",
+        fotoAlt: "Montagem de estrutura metálica de mezanino dentro de um galpão.",
+        fazemos: [
+          "Coberturas",
+          "Mezaninos",
+          "Escadas e passarelas",
+          "Guarda-corpos",
+          "Serralheria",
+          "Manutenção de estruturas existentes",
+        ],
+        quando: [
+          "Precisa ganhar área com um mezanino.",
+          "Garagem ou área externa que precisa de cobertura.",
+          "Estrutura existente com ferrugem ou guarda-corpo danificado.",
+        ],
+        mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre uma obra de estrutura metálica.",
+        botao: "Falar sobre estrutura metálica",
+      },
+      {
+        id: "terraplanagem",
+        nome: "Terraplanagem",
+        fotoAlt: "Máquina nivelando um terreno, em obra de terraplanagem.",
+        fazemos: ["[CONFIRMAR o que entra em terraplanagem]"],
+        quando: ["[CONFIRMAR situação 1]", "[CONFIRMAR situação 2]"],
+        mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre terraplanagem.",
+        botao: "Falar sobre terraplanagem",
+      },
+    ],
+    projetos: {
+      id: "projetos",
+      nome: "Projetos",
+      texto:
+        "Projeto elétrico, hidrossanitário e civil, feito pela nossa equipe de engenharia. Você contrata só o projeto ou o projeto junto com a obra.",
+      link: "Ver projetos de engenharia",
+    },
+    faixa: "Do projeto à execução, com a mesma equipe.",
+    realizadas: {
+      titulo: "Obras realizadas",
+      texto: "Antes e depois de obras da CONTÍNUA, sem identificação do cliente.",
+      arraste: "Arraste para comparar o antes e o depois",
+      antes: "Antes",
+      depois: "Depois",
+      rotulos: { tipo: "Imóvel", regiao: "Região", escopo: "Escopo" },
+      casos: [
+        { tipo: "[CONFIRMAR tipo de imóvel]", regiao: "[CONFIRMAR região]", escopo: "[CONFIRMAR escopo]" },
+        { tipo: "[CONFIRMAR tipo de imóvel]", regiao: "[CONFIRMAR região]", escopo: "[CONFIRMAR escopo]" },
+        { tipo: "[CONFIRMAR tipo de imóvel]", regiao: "[CONFIRMAR região]", escopo: "[CONFIRMAR escopo]" },
+      ],
+    },
+    comoFunciona: {
+      titulo: "Como funciona a obra",
+      passos: [
+        { title: "Visita técnica", text: "Nossa equipe vai ao imóvel e entende o que precisa ser feito." },
+        { title: "Projeto, se necessário", text: "Quando a obra pede projeto, a nossa engenharia desenvolve." },
+        { title: "Orçamento aprovado", text: "Você recebe escopo e preço. A obra só começa com a sua aprovação." },
+        { title: "Execução", text: "A mesma equipe do projeto executa a obra." },
+        { title: "Entrega", text: "Obra entregue com [CONFIRMAR documentos entregues]." },
+      ],
+    },
+    diferenciais: {
+      titulo: "Por que fazer a obra com a CONTÍNUA",
+      itens: [
+        {
+          icone: "capacete",
+          title: "Mesma equipe no projeto e na obra",
+          text: "Quem faz o projeto é a mesma equipe que executa a obra.",
+        },
+        {
+          icone: "prancheta",
+          title: "Engenharia própria",
+          text: "Projetos elétricos, hidrossanitários e civis feitos pela nossa equipe de engenharia.",
+        },
+        {
+          icone: "aprovado",
+          title: "Nada começa sem orçamento aprovado",
+          text: "Você recebe escopo e preço antes. A obra só começa com o seu sim.",
+        },
+        {
+          icone: "mapa",
+          title: "Todo o estado de Minas Gerais",
+          text: "Obras, adequações e implantações em todo o estado de Minas Gerais.",
+        },
+      ],
+    },
+    paraQuem: {
+      titulo: "Para quem",
+      itens: [
+        {
+          title: "Condomínios e administradoras",
+          exemplo: "Ex.: construir a cobertura metálica da garagem ou adaptar um espaço comum.",
+        },
+        {
+          title: "Empresas e indústrias",
+          exemplo: "Ex.: ampliar a carga elétrica para novos equipamentos ou montar um mezanino no galpão.",
+        },
+      ],
+    },
+    faqTitulo: "Perguntas sobre obras",
+    faq: [
+      {
+        q: "Vocês fazem só uma parte da obra?",
+        a: "Sim. Você escolhe se a CONTÍNUA executa a obra completa ou só uma parte.",
+      },
+      {
+        q: "Vocês atendem fora de Belo Horizonte?",
+        a: "Sim. Obras, adequações e implantações atendemos em todo o estado de Minas Gerais.",
+      },
+      { q: "Dá para fazer a obra com o imóvel em uso?", a: "[CONFIRMAR]" },
+      {
+        q: "Como é o orçamento?",
+        a: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
+      },
+    ],
+    fecho: {
+      title: "Conte o que seu imóvel precisa",
+      text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
+      botao: "Fale conosco",
     },
   },
   planosPagina: {

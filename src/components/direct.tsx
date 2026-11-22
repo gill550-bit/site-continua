@@ -14,6 +14,8 @@ export function DirectButton({
   variant = "default",
   message,
   label,
+  botao,
+  posicao = "botao",
 }: {
   className?: string;
   onDone?: () => void;
@@ -22,6 +24,10 @@ export function DirectButton({
   message?: string;
   /** Texto do botão. Se omitido, usa o padrão do site. */
   label?: string;
+  /** Nome do botão no evento clique_whatsapp, quando difere do texto visível. */
+  botao?: string;
+  /** Posição no evento clique_whatsapp. Padrão: "botao". */
+  posicao?: string;
 }) {
   const openContact = useOpenContact();
   const url = getWhatsappUrl(WHATSAPP_NUMERO, message ?? whatsappMessage());
@@ -39,7 +45,7 @@ export function DirectButton({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => {
-            track("clique_whatsapp", { posicao: "botao", botao: label ?? content.ui.direct });
+            track("clique_whatsapp", { posicao, botao: botao ?? label ?? content.ui.direct });
             onDone?.();
           }}
         >

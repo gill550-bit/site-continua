@@ -1331,3 +1331,82 @@ textarea.control { min-height: 110px; resize: vertical; }
 .footer-fone a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .contact-fone { margin-top: 16px; font-size: 16px; }
 .contact-fone a { color: var(--brand-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Obras e implantações (/novas-implantacoes) — celular primeiro ───────── */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.obr-frente, .obr-ancora { scroll-margin-top: 84px; }
+.obr-topo-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.obr-topo-acoes > a { justify-content: center; }
+@media (max-width: 640px) { .obr-topo-acoes > a { width: 100%; } }
+
+.obr-atalhos { background: #FFFFFF; border-bottom: 1px solid var(--border); }
+.obr-atalhos ul { list-style: none; margin: 0 auto; max-width: 1320px; padding: 16px var(--gutter); display: flex; flex-wrap: wrap; gap: 10px; }
+.obr-atalhos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #4CAF7B; border-radius: 999px; font-size: 16px; font-weight: 600; color: #0B3D33; background: rgba(76, 175, 123, 0.08); }
+.obr-atalhos a:hover { background: rgba(76, 175, 123, 0.2); }
+
+.obr-frente { background: #F4F5F2; }
+.obr-frente-alt { background: #FFFFFF; }
+.obr-frente-inner { max-width: 1320px; margin: auto; padding: 48px var(--gutter); display: grid; gap: 20px; }
+.obr-frente h2 { margin: 0; font-size: 30px; color: #0B3D33; }
+.obr-frente h3 { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A6470; }
+.obr-frente-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.obr-frente-texto > ul + h3 { margin-top: 16px; }
+.obr-frente-texto > a { margin-top: 18px; }
+.obr-lista, .obr-quando { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.obr-lista li { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; font-weight: 600; color: #2E2E2E; }
+.obr-lista svg { flex: none; margin-top: 4px; color: #4CAF7B; }
+.obr-quando li { position: relative; padding-left: 18px; font-size: 16px; color: #2E2E2E; }
+.obr-quando li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: #0B3D33; }
+
+.obr-foto { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: #E5E7E9; }
+.obr-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.obr-foto-pendente { display: flex; align-items: center; justify-content: center; border: 2px dashed #5A6470; padding: 16px; text-align: center; font-size: 15px; font-weight: 700; color: #5A6470; }
+.obr-tag-provisoria { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 8px; background: #F2B705; color: #2E2E2E; font-size: 13px; font-weight: 700; }
+
+.obr-projetos { background: #E5E7E9; }
+.obr-projetos p { color: #2E2E2E; }
+.obr-projetos p { margin: 0; font-size: 17px; max-width: 46em; }
+.obr-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 17px; font-weight: 700; color: #0B3D33; text-decoration: underline; text-underline-offset: 3px; }
+
+.obr-faixa { height: auto; min-height: 140px; padding: 32px 0; }
+
+.obr-casos { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.obr-caso { background: #FFFFFF; border: 1px solid var(--border); border-radius: 20px; padding: 14px; }
+.obr-caso dl { margin: 14px 4px 4px; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 16px; }
+.obr-caso dt { font-weight: 700; color: #0B3D33; }
+.obr-caso dd { margin: 0; color: #2E2E2E; }
+.obr-ad { --pos: 50%; position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #E5E7E9; }
+.obr-ad img, .obr-ad-vazio { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.obr-ad-antes { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.obr-ad-vazio { display: flex; align-items: center; justify-content: flex-start; padding: 0 14px; font-size: 15px; font-weight: 700; color: #5A6470; background: #D9DDE0; }
+.obr-ad-vazio-depois { justify-content: flex-end; background: #EEF6F1; color: #0B3D33; }
+.obr-ad-linha { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; transform: translateX(-50%); background: #FFFFFF; box-shadow: 0 0 6px rgba(0, 0, 0, .35); }
+.obr-ad-rotulo { position: absolute; bottom: 10px; padding: 3px 10px; border-radius: 8px; background: rgba(11, 61, 51, .85); color: #FFFFFF; font-size: 13px; font-weight: 700; }
+.obr-ad-rotulo-antes { left: 10px; }
+.obr-ad-rotulo-depois { right: 10px; }
+.obr-ad-range { display: block; width: 100%; height: 44px; margin: 6px 0 0; accent-color: #0B3D33; cursor: ew-resize; }
+
+.obr-steps li:not(:last-child)::after { display: block; }
+.obr-difs { grid-template-columns: 1fr; }
+
+@media (min-width: 700px) {
+  .obr-casos { grid-template-columns: repeat(2, 1fr); }
+  .obr-difs { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .obr-frente-inner { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center; padding: 72px var(--gutter); }
+  .obr-frente-inner > h2 { grid-column: 1 / -1; font-size: 36px; }
+  .obr-frente-alt .obr-foto { order: 2; }
+  .obr-projetos-inner { grid-template-columns: 1fr; padding: 56px var(--gutter); }
+}
+@media (min-width: 1024px) {
+  .obr-casos { grid-template-columns: repeat(3, 1fr); }
+  .obr-difs { grid-template-columns: repeat(4, 1fr); }
+  .obr-steps { grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 761px) and (max-width: 1023px) { .obr-steps { grid-template-columns: 1fr; gap: 24px; } .obr-steps li { padding: 0 0 0 68px; min-height: 48px; } .obr-steps li:not(:last-child)::after { top: 48px; left: 23px; width: 2px; height: calc(100% + 24px - 48px); } }
+@media (max-width: 640px) {
+  .obr-frente-inner { padding: 40px var(--gutter); }
+  .obr-frente h2 { font-size: 26px; }
+  .obr-frente-texto > a { width: 100%; justify-content: center; }
+}

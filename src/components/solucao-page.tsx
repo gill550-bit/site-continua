@@ -20,14 +20,12 @@ import { content } from "@/content";
 import { CheckList, CtaFinal, Section, SectionHead } from "@/components/sections";
 import { DirectButton } from "@/components/direct";
 import topoAdequacoes from "@/assets/topo-adequacoes.webp";
-import topoNovas from "@/assets/topo-novas-implantacoes.webp";
 import topoProjetos from "@/assets/topo-projetos.webp";
 
-type Chave = "adequacoes" | "novasImplantacoes" | "projetos";
+type Chave = "adequacoes" | "projetos";
 
 const fotos: Record<Chave, { src: string; w: number; h: number }> = {
   adequacoes: { src: topoAdequacoes, w: 1600, h: 900 },
-  novasImplantacoes: { src: topoNovas, w: 1600, h: 900 },
   projetos: { src: topoProjetos, w: 1376, h: 768 },
 };
 
@@ -46,19 +44,18 @@ const icones = {
   capacete: HardHat,
 } as const;
 
-/** Página de solução (Adequações, Novas implantações, Projetos): mesmo layout, textos no content.ts. */
+/** Página de solução (Adequações, Projetos): mesmo layout, textos no content.ts. */
 export function SolucaoPagina({ chave }: { chave: Chave }) {
   const s = content.solucoes;
   const t = s[chave];
   const foto = fotos[chave];
-  type Faixa = { texto: string; links: readonly { label: string; to: string }[] };
+  type Faixa = { texto: string; links: readonly { label: string; to: string; hash?: string }[] };
   const faixa = "faixa" in t ? (t.faixa as Faixa) : null;
   const fecho = "fecho" in t ? (t.fecho as { title: string; text: string; botao: string }) : null;
   type Item = { icone: string; title: string; text: string };
   const grupos = "grupos" in t ? (t.grupos as readonly { titulo: string; itens: readonly Item[] }[]) : null;
   const destaque = "destaque" in t ? (t.destaque as { texto: string; botao: string }) : null;
   const itens = t.fazemos as readonly Item[];
-  const faixaFoto = "faixaFoto" in t ? (t.faixaFoto as string) : null;
   const contratar =
     "comoContratar" in t
       ? (t.comoContratar as { title: string; tom: "claro" | "escuro"; itens: readonly { title: string; text: string }[] })
@@ -127,21 +124,6 @@ export function SolucaoPagina({ chave }: { chave: Chave }) {
         )}
       </Section>
 
-      {faixaFoto && (
-        <div className="sol-faixa-foto">
-          <img
-            src={topoAdequacoes}
-            alt={content.solucoes.adequacoes.fotoAlt}
-            width={1600}
-            height={900}
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="sol-faixa-foto-shade" aria-hidden="true" />
-          <p>{faixaFoto}</p>
-        </div>
-      )}
-
       <Section tone="alt">
         <SectionHead title={s.paraQuemTitle} />
         <CheckList items={t.paraQuem} />
@@ -166,7 +148,7 @@ export function SolucaoPagina({ chave }: { chave: Chave }) {
             <p>{faixa.texto}</p>
             <div className="sol-faixa-links">
               {faixa.links.map((l) => (
-                <Link key={l.to} to={l.to as "/"}>
+                <Link key={l.label} to={l.to as "/"} {...(l.hash ? { hash: l.hash } : {})}>
                   {l.label}
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </Link>
