@@ -7,29 +7,31 @@ import { DirectButton } from "@/components/direct";
 import { FaqList } from "@/components/faq-list";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/tracking";
-import topoObras from "@/assets/topo-novas-implantacoes.webp";
-import eletrica640 from "@/assets/servico-eletrica-640w.webp";
-import eletrica960 from "@/assets/servico-eletrica-960x720.webp";
-import hidraulica640 from "@/assets/servico-hidraulica-640w.webp";
-import hidraulica960 from "@/assets/servico-hidraulica-960x720.webp";
-import civil640 from "@/assets/servico-civil-640w.webp";
-import civil960 from "@/assets/servico-civil-960x720.webp";
+import topo1376 from "@/assets/obras-topo-1376w.webp";
+import topo768 from "@/assets/obras-topo-768w.webp";
+import faixa1376 from "@/assets/obras-faixa-1376w.webp";
+import faixa768 from "@/assets/obras-faixa-768w.webp";
+import eletrica640 from "@/assets/obras-eletrica-640w.webp";
+import eletrica960 from "@/assets/obras-eletrica-960w.webp";
+import hidraulica640 from "@/assets/obras-hidraulica-640w.webp";
+import hidraulica960 from "@/assets/obras-hidraulica-960w.webp";
+import alvenaria640 from "@/assets/obras-alvenaria-640w.webp";
+import alvenaria960 from "@/assets/obras-alvenaria-960w.webp";
+import estrutura640 from "@/assets/obras-estrutura-metalica-640w.webp";
+import estrutura960 from "@/assets/obras-estrutura-metalica-960w.webp";
+import terra640 from "@/assets/obras-terraplanagem-640w.webp";
+import terra960 from "@/assets/obras-terraplanagem-960w.webp";
 
 type Foto = { src: string; srcSet?: string; w: number; h: number; provisoria?: boolean };
 
-/** Fotos de cada frente. null = foto ainda não enviada (aparece o aviso no rascunho). */
+/** Fotos de cada frente (4:3, 640 e 960 px). null = foto ainda não enviada. */
+const foto = (p: string, g: string): Foto => ({ src: g, srcSet: `${p} 640w, ${g} 960w`, w: 960, h: 720 });
 const fotosFrentes: Record<string, Foto | null> = {
-  eletrica: { src: eletrica960, srcSet: `${eletrica640} 640w, ${eletrica960} 960w`, w: 960, h: 720, provisoria: true },
-  hidraulica: {
-    src: hidraulica960,
-    srcSet: `${hidraulica640} 640w, ${hidraulica960} 960w`,
-    w: 960,
-    h: 720,
-    provisoria: true,
-  },
-  alvenaria: { src: civil960, srcSet: `${civil640} 640w, ${civil960} 960w`, w: 960, h: 720, provisoria: true },
-  "estrutura-metalica": null,
-  terraplanagem: null,
+  eletrica: foto(eletrica640, eletrica960),
+  hidraulica: foto(hidraulica640, hidraulica960),
+  alvenaria: foto(alvenaria640, alvenaria960),
+  "estrutura-metalica": foto(estrutura640, estrutura960),
+  terraplanagem: foto(terra640, terra960),
 };
 
 /** Antes e depois de cada obra realizada (fotos reais). null = ainda não enviadas. */
@@ -113,7 +115,17 @@ export function ObrasPagina() {
   return (
     <div className="sol-page obr-page">
       <header className="sol-topo">
-        <img className="sol-topo-img" src={topoObras} alt={o.fotoAlt} width={1600} height={900} decoding="async" />
+        <img
+          className="sol-topo-img obr-topo-img"
+          src={topo1376}
+          srcSet={`${topo768} 768w, ${topo1376} 1376w`}
+          sizes="100vw"
+          alt={o.fotoAlt}
+          width={1376}
+          height={768}
+          decoding="async"
+          fetchPriority="high"
+        />
         <div className="sol-topo-shade" aria-hidden="true" />
         <div className="sol-topo-inner">
           <Link to="/" className="sol-back">
@@ -181,6 +193,17 @@ export function ObrasPagina() {
       </section>
 
       <div className="sol-faixa-foto obr-faixa">
+        <img
+          src={faixa1376}
+          srcSet={`${faixa768} 768w, ${faixa1376} 1376w`}
+          sizes="100vw"
+          alt={o.faixaAlt}
+          width={1376}
+          height={768}
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="sol-faixa-foto-shade" aria-hidden="true" />
         <p>{o.faixa}</p>
       </div>
 

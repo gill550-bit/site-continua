@@ -1097,7 +1097,7 @@ export const content = {
   // ── Obras e implantações (/novas-implantacoes) ────────────────────────────
   // Rascunho: tudo marcado [CONFIRMAR] precisa de resposta antes de publicar.
   obras: {
-    fotoAlt: "Tubulações novas presas ao teto por abraçadeiras, em obra de implantação hidráulica.",
+    fotoAlt: "Engenheiro com tablet conversa com dois técnicos em um galpão com mezanino metálico e eletrocalhas recém-instaladas, em obra de implantação.",
     h1: "Obras e implantações em todo o estado de Minas Gerais",
     lead: "Do projeto à execução, com a mesma equipe de engenharia.",
     mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre uma obra.",
@@ -1110,7 +1110,7 @@ export const content = {
       {
         id: "eletrica",
         nome: "Elétrica",
-        fotoAlt: "Técnico de capacete e luvas trabalhando em um quadro elétrico, em obra de instalação elétrica.",
+        fotoAlt: "Eletricista organiza os cabos de um painel elétrico novo, com cadeado de bloqueio, ao lado de cubículos de média tensão, em obra elétrica.",
         fazemos: [
           "Instalações em baixa e média tensão",
           "Ampliação de carga",
@@ -1128,7 +1128,7 @@ export const content = {
       {
         id: "hidraulica",
         nome: "Hidráulica",
-        fotoAlt: "Técnico manobrando registros de uma tubulação de água em casa de máquinas, em obra hidráulica.",
+        fotoAlt: "Encanador fixa tubulações de PVC em um shaft de prédio em construção, em obra hidráulica.",
         fazemos: ["Água fria", "Esgoto", "Drenagem"],
         quando: [
           "Novo ambiente que precisa de pontos de água e esgoto.",
@@ -1141,7 +1141,7 @@ export const content = {
       {
         id: "alvenaria",
         nome: "Alvenaria e civil",
-        fotoAlt: "Pedreiro aplicando argamassa em uma parede, em obra de alvenaria e civil.",
+        fotoAlt: "Pedreiro assenta blocos de concreto guiado por linha de nylon para dividir uma sala comercial, em obra de alvenaria e civil.",
         fazemos: ["Divisão de ambientes", "Abertura de ambientes", "Adaptação de espaços"],
         quando: [
           "Precisa separar uma sala ou criar um ambiente novo.",
@@ -1154,7 +1154,7 @@ export const content = {
       {
         id: "estrutura-metalica",
         nome: "Estrutura metálica",
-        fotoAlt: "Montagem de estrutura metálica de mezanino dentro de um galpão.",
+        fotoAlt: "Montadores com cinto de segurança fixam as vigas de um mezanino metálico com escada e guarda-corpo, em obra de estrutura metálica.",
         fazemos: [
           "Coberturas",
           "Mezaninos",
@@ -1174,7 +1174,7 @@ export const content = {
       {
         id: "terraplanagem",
         nome: "Terraplanagem",
-        fotoAlt: "Máquina nivelando um terreno, em obra de terraplanagem.",
+        fotoAlt: "Minicarregadeira nivela um terreno de terra vermelha com estacas de marcação, acompanhada por um técnico, em obra de terraplanagem.",
         fazemos: ["[CONFIRMAR o que entra em terraplanagem]"],
         quando: ["[CONFIRMAR situação 1]", "[CONFIRMAR situação 2]"],
         mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre terraplanagem.",
@@ -1189,6 +1189,7 @@ export const content = {
       link: "Ver projetos de engenharia",
     },
     faixa: "Do projeto à execução, com a mesma equipe.",
+    faixaAlt: "Engenheiro confere o projeto impresso diante de eletrocalhas e tubulações instaladas no teto, em obra de implantação.",
     realizadas: {
       titulo: "Obras realizadas",
       texto: "Antes e depois de obras da CONTÍNUA, sem identificação do cliente.",
