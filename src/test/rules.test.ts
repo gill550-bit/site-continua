@@ -32,6 +32,10 @@ describe("o que não prometer (briefing, seção 12)", () => {
     expect(texto).not.toMatch(regex);
   });
 
+  it("nenhum texto marcado [CONFIRMAR] vai para o site", () => {
+    expect(texto).not.toMatch(/\[confirmar/);
+  });
+
   it("nenhuma outra empresa dos sócios (Megawatt) é citada no site", () => {
     expect(texto).not.toMatch(/megawatt/);
   });

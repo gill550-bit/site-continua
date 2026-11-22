@@ -1175,8 +1175,10 @@ export const content = {
         id: "terraplanagem",
         nome: "Terraplanagem",
         fotoAlt: "Minicarregadeira nivela um terreno de terra vermelha com estacas de marcação, acompanhada por um técnico, em obra de terraplanagem.",
-        fazemos: ["[CONFIRMAR o que entra em terraplanagem]"],
-        quando: ["[CONFIRMAR situação 1]", "[CONFIRMAR situação 2]"],
+        // [CONFIRMAR] o que entra em terraplanagem e quando o cliente precisa. Vazio = não aparece.
+        fazemos: [] as string[],
+        quando: [] as string[],
+        chamada: "Conte o que o terreno precisa. Nossa equipe avalia o local e envia a proposta.",
         mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre terraplanagem.",
         botao: "Falar sobre terraplanagem",
       },
@@ -1197,11 +1199,8 @@ export const content = {
       antes: "Antes",
       depois: "Depois",
       rotulos: { tipo: "Imóvel", regiao: "Região", escopo: "Escopo" },
-      casos: [
-        { tipo: "[CONFIRMAR tipo de imóvel]", regiao: "[CONFIRMAR região]", escopo: "[CONFIRMAR escopo]" },
-        { tipo: "[CONFIRMAR tipo de imóvel]", regiao: "[CONFIRMAR região]", escopo: "[CONFIRMAR escopo]" },
-        { tipo: "[CONFIRMAR tipo de imóvel]", regiao: "[CONFIRMAR região]", escopo: "[CONFIRMAR escopo]" },
-      ],
+      // Obras reais (antes/depois), sem nome de cliente. Vazio = a seção e o botão "Ver obras realizadas" não aparecem.
+      casos: [] as { tipo: string; regiao: string; escopo: string }[],
     },
     comoFunciona: {
       titulo: "Como funciona a obra",
@@ -1210,7 +1209,7 @@ export const content = {
         { title: "Projeto, se necessário", text: "Quando a obra pede projeto, a nossa engenharia desenvolve." },
         { title: "Orçamento aprovado", text: "Você recebe escopo e preço. A obra só começa com a sua aprovação." },
         { title: "Execução", text: "A mesma equipe do projeto executa a obra." },
-        { title: "Entrega", text: "Obra entregue com [CONFIRMAR documentos entregues]." },
+        { title: "Entrega", text: "Obra concluída e entregue a você." },
       ],
     },
     diferenciais: {
@@ -1251,6 +1250,8 @@ export const content = {
         },
       ],
     },
+    /** FAQ de obras guardado: falta confirmar respostas (imóvel em uso, ART). */
+    mostrarFaq: false,
     faqTitulo: "Perguntas sobre obras",
     faq: [
       {
@@ -1261,7 +1262,6 @@ export const content = {
         q: "Vocês atendem fora de Belo Horizonte?",
         a: "Sim. Obras, adequações e implantações atendemos em todo o estado de Minas Gerais.",
       },
-      { q: "Dá para fazer a obra com o imóvel em uso?", a: "[CONFIRMAR]" },
       {
         q: "Como é o orçamento?",
         a: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",

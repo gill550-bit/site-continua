@@ -1352,6 +1352,7 @@ textarea.control { min-height: 110px; resize: vertical; }
 .obr-frente-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .obr-frente-texto > ul + h3 { margin-top: 16px; }
 .obr-frente-texto > a { margin-top: 18px; }
+.obr-chamada { margin: 0; font-size: 17px; color: #2E2E2E; }
 .obr-lista, .obr-quando { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .obr-lista li { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; font-weight: 600; color: #2E2E2E; }
 .obr-lista svg { flex: none; margin-top: 4px; color: #4CAF7B; }

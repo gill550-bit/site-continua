@@ -1,6 +1,14 @@
 import { useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, BadgeCheck, Check, ClipboardCheck, HardHat, MapPin } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BadgeCheck,
+  Check,
+  ClipboardCheck,
+  HardHat,
+  MapPin,
+} from "lucide-react";
 import { content } from "@/content";
 import { Section, SectionHead } from "@/components/sections";
 import { DirectButton } from "@/components/direct";
@@ -25,7 +33,12 @@ import terra960 from "@/assets/obras-terraplanagem-960w.webp";
 type Foto = { src: string; srcSet?: string; w: number; h: number; provisoria?: boolean };
 
 /** Fotos de cada frente (4:3, 640 e 960 px). null = foto ainda não enviada. */
-const foto = (p: string, g: string): Foto => ({ src: g, srcSet: `${p} 640w, ${g} 960w`, w: 960, h: 720 });
+const foto = (p: string, g: string): Foto => ({
+  src: g,
+  srcSet: `${p} 640w, ${g} 960w`,
+  w: 960,
+  h: 720,
+});
 const fotosFrentes: Record<string, Foto | null> = {
   eletrica: foto(eletrica640, eletrica960),
   hidraulica: foto(hidraulica640, hidraulica960),
@@ -35,9 +48,14 @@ const fotosFrentes: Record<string, Foto | null> = {
 };
 
 /** Antes e depois de cada obra realizada (fotos reais). null = ainda não enviadas. */
-const fotosCasos: ReadonlyArray<{ antes: Foto; depois: Foto } | null> = [null, null, null];
+const fotosCasos: ReadonlyArray<{ antes: Foto; depois: Foto } | null> = [];
 
-const icones = { capacete: HardHat, prancheta: ClipboardCheck, aprovado: BadgeCheck, mapa: MapPin } as const;
+const icones = {
+  capacete: HardHat,
+  prancheta: ClipboardCheck,
+  aprovado: BadgeCheck,
+  mapa: MapPin,
+} as const;
 
 function FotoPendente({ nome }: { nome: string }) {
   return (
@@ -75,13 +93,23 @@ function AntesDepois({ indice }: { indice: number }) {
     <div className="obr-ad-wrap">
       <div className="obr-ad" style={{ "--pos": `${pos}%` } as CSSProperties}>
         {fotos ? (
-          <img src={fotos.depois.src} alt={`${r.depois}: ${r.casos[indice]?.escopo ?? ""}`} loading="lazy" decoding="async" />
+          <img
+            src={fotos.depois.src}
+            alt={`${r.depois}: ${r.casos[indice]?.escopo ?? ""}`}
+            loading="lazy"
+            decoding="async"
+          />
         ) : (
           <div className="obr-ad-vazio obr-ad-vazio-depois">[FOTO DEPOIS]</div>
         )}
         <div className="obr-ad-antes">
           {fotos ? (
-            <img src={fotos.antes.src} alt={`${r.antes}: ${r.casos[indice]?.escopo ?? ""}`} loading="lazy" decoding="async" />
+            <img
+              src={fotos.antes.src}
+              alt={`${r.antes}: ${r.casos[indice]?.escopo ?? ""}`}
+              loading="lazy"
+              decoding="async"
+            />
           ) : (
             <div className="obr-ad-vazio">[FOTO ANTES]</div>
           )}
@@ -111,7 +139,11 @@ function AntesDepois({ indice }: { indice: number }) {
 export function ObrasPagina() {
   const o = content.obras;
   const fale = content.solucoes.fale;
-  const atalhos = [...o.frentes.map((f) => ({ id: f.id, nome: f.nome })), { id: o.projetos.id, nome: o.projetos.nome }];
+  const temCasos = o.realizadas.casos.length > 0;
+  const atalhos = [
+    ...o.frentes.map((f) => ({ id: f.id, nome: f.nome })),
+    { id: o.projetos.id, nome: o.projetos.nome },
+  ];
   return (
     <div className="sol-page obr-page">
       <header className="sol-topo">
@@ -136,10 +168,17 @@ export function ObrasPagina() {
           <h1>{o.h1}</h1>
           <p className="sol-lead">{o.lead}</p>
           <div className="obr-topo-acoes">
-            <DirectButton variant="hero" message={o.mensagem} label={o.botao} botao={`${fale} - Topo obras`} />
-            <Button asChild variant="heroOutline" size="cta">
-              <a href="#obras-realizadas">{o.botaoObras}</a>
-            </Button>
+            <DirectButton
+              variant="hero"
+              message={o.mensagem}
+              label={o.botao}
+              botao={`${fale} - Topo obras`}
+            />
+            {temCasos && (
+              <Button asChild variant="heroOutline" size="cta">
+                <a href="#obras-realizadas">{o.botaoObras}</a>
+              </Button>
+            )}
           </div>
         </div>
       </header>
@@ -160,21 +199,30 @@ export function ObrasPagina() {
             <h2>{f.nome}</h2>
             <FotoFrente id={f.id} alt={f.fotoAlt} />
             <div className="obr-frente-texto">
-              <h3>{o.fazemosTitulo}</h3>
-              <ul className="obr-lista">
-                {f.fazemos.map((x) => (
-                  <li key={x}>
-                    <Check size={18} aria-hidden="true" />
-                    {x}
-                  </li>
-                ))}
-              </ul>
-              <h3>{o.quandoTitulo}</h3>
-              <ul className="obr-quando">
-                {f.quando.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
+              {f.fazemos.length > 0 && (
+                <>
+                  <h3>{o.fazemosTitulo}</h3>
+                  <ul className="obr-lista">
+                    {f.fazemos.map((x) => (
+                      <li key={x}>
+                        <Check size={18} aria-hidden="true" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {f.quando.length > 0 && (
+                <>
+                  <h3>{o.quandoTitulo}</h3>
+                  <ul className="obr-quando">
+                    {f.quando.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {"chamada" in f && <p className="obr-chamada">{f.chamada}</p>}
               <DirectButton message={f.mensagem} label={f.botao} botao={`${fale} - ${f.nome}`} />
             </div>
           </div>
@@ -207,24 +255,26 @@ export function ObrasPagina() {
         <p>{o.faixa}</p>
       </div>
 
-      <Section id="obras-realizadas" className="obr-ancora">
-        <SectionHead title={o.realizadas.titulo} text={o.realizadas.texto} />
-        <ul className="obr-casos">
-          {o.realizadas.casos.map((c, i) => (
-            <li key={i} className="obr-caso">
-              <AntesDepois indice={i} />
-              <dl>
-                <dt>{o.realizadas.rotulos.tipo}</dt>
-                <dd>{c.tipo}</dd>
-                <dt>{o.realizadas.rotulos.regiao}</dt>
-                <dd>{c.regiao}</dd>
-                <dt>{o.realizadas.rotulos.escopo}</dt>
-                <dd>{c.escopo}</dd>
-              </dl>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {temCasos && (
+        <Section id="obras-realizadas" className="obr-ancora">
+          <SectionHead title={o.realizadas.titulo} text={o.realizadas.texto} />
+          <ul className="obr-casos">
+            {o.realizadas.casos.map((c, i) => (
+              <li key={i} className="obr-caso">
+                <AntesDepois indice={i} />
+                <dl>
+                  <dt>{o.realizadas.rotulos.tipo}</dt>
+                  <dd>{c.tipo}</dd>
+                  <dt>{o.realizadas.rotulos.regiao}</dt>
+                  <dd>{c.regiao}</dd>
+                  <dt>{o.realizadas.rotulos.escopo}</dt>
+                  <dd>{c.escopo}</dd>
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <Section tone="alt">
         <SectionHead title={o.comoFunciona.titulo} />
@@ -271,17 +321,24 @@ export function ObrasPagina() {
         </ul>
       </Section>
 
-      <Section>
-        <SectionHead title={o.faqTitulo} />
-        <FaqList items={o.faq} />
-      </Section>
+      {o.mostrarFaq && (
+        <Section>
+          <SectionHead title={o.faqTitulo} />
+          <FaqList items={o.faq} />
+        </Section>
+      )}
 
       <section className="cta-final sol-fecho">
         <div className="section-inner">
           <h2>{o.fecho.title}</h2>
           <p>{o.fecho.text}</p>
           <div className="cta-actions">
-            <DirectButton variant="hero" message={o.mensagem} label={o.fecho.botao} botao={`${fale} - Fecho obras`} />
+            <DirectButton
+              variant="hero"
+              message={o.mensagem}
+              label={o.fecho.botao}
+              botao={`${fale} - Fecho obras`}
+            />
           </div>
           <Link
             to="/check-up"
