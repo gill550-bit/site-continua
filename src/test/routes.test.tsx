@@ -12,6 +12,7 @@ const paths = [
   "/planos",
   "/adequacoes",
   "/novas-implantacoes",
+  "/obras",
   "/projetos",
   "/compromissos",
   "/quem-somos",

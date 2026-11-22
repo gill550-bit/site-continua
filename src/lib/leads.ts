@@ -10,7 +10,7 @@ export const leadSchema = z.object({
   voceE: z.enum(["sindico", "administradora", "empresa", "outro"], {
     errorMap: () => ({ message: e.voceE }),
   }),
-  motivo: z.enum(["facilities", "adequacoes", "novas-implantacoes", "projetos", "outro"], {
+  motivo: z.enum(["facilities", "obras", "projetos", "outro"], {
     errorMap: () => ({ message: e.motivo }),
   }),
   email: z.string().trim().email(e.email).or(z.literal("")),

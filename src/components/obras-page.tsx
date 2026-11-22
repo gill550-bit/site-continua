@@ -8,6 +8,7 @@ import {
   ClipboardCheck,
   HardHat,
   MapPin,
+  TriangleAlert,
 } from "lucide-react";
 import { content } from "@/content";
 import { Section, SectionHead } from "@/components/sections";
@@ -29,6 +30,8 @@ import estrutura640 from "@/assets/obras-estrutura-metalica-640w.webp";
 import estrutura960 from "@/assets/obras-estrutura-metalica-960w.webp";
 import terra640 from "@/assets/obras-terraplanagem-640w.webp";
 import terra960 from "@/assets/obras-terraplanagem-960w.webp";
+import laudos640 from "@/assets/obras-laudos-adequacoes-640w.webp";
+import laudos960 from "@/assets/obras-laudos-adequacoes-960w.webp";
 
 type Foto = { src: string; srcSet?: string; w: number; h: number; provisoria?: boolean };
 
@@ -45,6 +48,7 @@ const fotosFrentes: Record<string, Foto | null> = {
   alvenaria: foto(alvenaria640, alvenaria960),
   "estrutura-metalica": foto(estrutura640, estrutura960),
   terraplanagem: foto(terra640, terra960),
+  "laudos-adequacoes": foto(laudos640, laudos960),
 };
 
 /** Antes e depois de cada obra realizada (fotos reais). null = ainda não enviadas. */
@@ -135,7 +139,7 @@ function AntesDepois({ indice }: { indice: number }) {
   );
 }
 
-/** Página central de obras (/novas-implantacoes). Textos em content.obras. */
+/** Página central de obras, laudos e adequações (/obras). Textos em content.obras. */
 export function ObrasPagina() {
   const o = content.obras;
   const fale = content.solucoes.fale;
@@ -182,6 +186,19 @@ export function ObrasPagina() {
           </div>
         </div>
       </header>
+
+      <div className="sol-destaque">
+        <div className="sol-destaque-inner">
+          <TriangleAlert size={26} aria-hidden="true" />
+          <p>{o.destaque.texto}</p>
+          <DirectButton
+            className="sol-btn-sm"
+            message={o.destaque.mensagem}
+            label={o.destaque.botao}
+            botao={`${fale} - Vistoria`}
+          />
+        </div>
+      </div>
 
       <nav className="obr-atalhos" aria-label={o.atalhosLabel}>
         <ul>

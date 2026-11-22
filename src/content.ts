@@ -452,16 +452,10 @@ export const content = {
         "Conheça as soluções Start, Essencial, Operação e Gestão de manutenção predial em Belo Horizonte e Grande BH, com check-up mensal e relatório.",
       text: "",
     },
-    "/adequacoes": {
-      title: "CONTÍNUA | Adequações e laudos prediais em Minas Gerais",
+    "/obras": {
+      title: "CONTÍNUA | Obras, laudos e adequações em Minas Gerais",
       description:
-        "Laudos SPDA, elétricos e civis, adequações e correção de pendências de vistorias em imóveis existentes, em todo o estado de Minas Gerais.",
-      text: "",
-    },
-    "/novas-implantacoes": {
-      title: "CONTÍNUA | Obras e implantações em Minas Gerais",
-      description:
-        "Obras de elétrica, hidráulica, alvenaria, estrutura metálica e terraplanagem em todo o estado de Minas Gerais, do projeto à execução com a mesma equipe.",
+        "Obras elétricas, hidráulicas, civis, de estrutura metálica e terraplanagem, laudos e adequações em todo o estado de Minas Gerais, com a mesma equipe.",
       text: "",
     },
     "/projetos": {
@@ -975,84 +969,6 @@ export const content = {
     paraQuemTitle: "Para quem",
     fale: "Fale conosco",
     checkupLink: "Ou comece pelo check-up do seu imóvel",
-    adequacoes: {
-      fotoAlt: "Técnico medindo com ponteira de teste as conexões de um quadro elétrico.",
-      h1: "Adequações para imóveis existentes",
-      lead: "Regularize e atualize o seu imóvel. Laudos, adequações e correção de pendências em civil, elétrica e hidráulica.",
-      mensagem: "Olá! Vim pelo site da CONTÍNUA e quero saber mais sobre adequações e laudos.",
-      fazemosTitle: "O que fazemos",
-      fazemos: [],
-      grupos: [
-        {
-          titulo: "Laudos",
-          itens: [
-            {
-              icone: "raios",
-              title: "Laudo SPDA",
-              text: "Avaliação do sistema de proteção contra descargas atmosféricas.",
-            },
-            {
-              icone: "plug",
-              title: "Laudo de instalações elétricas",
-              text: "Avaliação das instalações elétricas do imóvel.",
-            },
-            {
-              icone: "prancheta",
-              title: "Laudo de instalações civis",
-              text: "Avaliação das condições civis do imóvel.",
-            },
-          ],
-        },
-        {
-          titulo: "Adequações e correções",
-          itens: [
-            {
-              icone: "chave",
-              title: "Adequação elétrica, hidráulica e civil",
-              text: "Ajustes para atualizar e regularizar as instalações existentes.",
-            },
-            {
-              icone: "livro",
-              title: "Adequação a normas",
-              text: "Adaptação do imóvel às normas técnicas aplicáveis.",
-            },
-            {
-              icone: "capacete",
-              title: "Alvenaria e estrutura metálica",
-              text: "Adaptação de ambientes e manutenção de estruturas metálicas existentes, como coberturas, escadas e guarda-corpos.",
-            },
-            {
-              icone: "lista",
-              title: "Correção de pendências",
-              text: "Execução dos itens apontados em laudos, vistorias e notificações.",
-            },
-          ],
-        },
-      ],
-      destaque: {
-        texto: "Recebeu um apontamento ou notificação de vistoria? Fale com a gente.",
-        botao: "Fale conosco",
-      },
-      faixa: {
-        texto: "Precisa de projeto ou de obra junto com a adequação?",
-        links: [
-          { label: "Projetos", to: "/projetos" },
-          { label: "Alvenaria e civil", to: "/novas-implantacoes", hash: "alvenaria" },
-          { label: "Estrutura metálica", to: "/novas-implantacoes", hash: "estrutura-metalica" },
-        ],
-      },
-      fecho: {
-        title: "Antecipe-se à próxima vistoria.",
-        text: "Marcamos uma visita técnica, entendemos o escopo com você e enviamos a proposta. Nada é executado sem a sua aprovação.",
-        botao: "Fale conosco",
-      },
-      paraQuem: [
-        "Condomínios e administradoras",
-        "Empresas e indústrias",
-        "Quem recebeu um apontamento ou notificação de vistoria",
-        "Quem quer se antecipar antes de uma vistoria",
-      ],
-    },
     projetos: {
       fotoAlt: "Mesa com projetos impressos, notebook, capacete de obra e trena em um escritório com vista para a cidade.",
       h1: "Projetos de engenharia",
@@ -1082,10 +998,7 @@ export const content = {
       },
       faixa: {
         texto: "Já tem o projeto e precisa executar?",
-        links: [
-          { label: "Novas implantações", to: "/novas-implantacoes" },
-          { label: "Adequações", to: "/adequacoes" },
-        ],
+        links: [{ label: "Obras e adequações", to: "/obras" }],
       },
       fecho: {
         title: "Conte o que o seu imóvel precisa.",
@@ -1094,15 +1007,20 @@ export const content = {
       },
     },
   },
-  // ── Obras e implantações (/novas-implantacoes) ────────────────────────────
+  // ── Obras e adequações (/obras; /adequacoes e /novas-implantacoes redirecionam) ────────────────────────────
   // Rascunho: tudo marcado [CONFIRMAR] precisa de resposta antes de publicar.
   obras: {
     fotoAlt: "Engenheiro com tablet conversa com dois técnicos em um galpão com mezanino metálico e eletrocalhas recém-instaladas, em obra de implantação.",
-    h1: "Obras e implantações em todo o estado de Minas Gerais",
+    h1: "Obras, laudos e adequações em todo o estado de Minas Gerais",
     lead: "Do projeto à execução, com a mesma equipe de engenharia.",
     mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre uma obra.",
     botao: "Fale conosco",
     botaoObras: "Ver obras realizadas",
+    destaque: {
+      texto: "Recebeu um apontamento ou notificação de vistoria? Fale com a gente.",
+      botao: "Fale conosco",
+      mensagem: "Olá! Vim pelo site da CONTÍNUA e recebi um apontamento de vistoria.",
+    },
     atalhosLabel: "Frentes de obra",
     fazemosTitulo: "O que fazemos",
     quandoTitulo: "Quando você precisa",
@@ -1182,6 +1100,26 @@ export const content = {
         chamada: "Conte o que o terreno precisa. Nossa equipe avalia o local e envia a proposta.",
         mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre terraplanagem.",
         botao: "Falar sobre terraplanagem",
+      },
+      {
+        id: "laudos-adequacoes",
+        nome: "Laudos e adequações",
+        fotoAlt: "Técnico mede com ponteira de teste as conexões de um quadro elétrico, em serviço de laudo e adequação.",
+        fazemos: [
+          "Laudo SPDA",
+          "Laudo de instalações elétricas",
+          "Laudo de instalações civis",
+          "Adequação elétrica, hidráulica e civil",
+          "Adequação a normas técnicas",
+          "Correção de pendências de laudos, vistorias e notificações",
+        ],
+        quando: [
+          "Recebeu um apontamento ou notificação de vistoria.",
+          "Quer se antecipar antes da próxima vistoria.",
+          "Instalações antigas que precisam ser atualizadas e regularizadas.",
+        ],
+        mensagem: "Olá! Vim pelo site da CONTÍNUA e quero saber mais sobre laudos e adequações.",
+        botao: "Falar sobre laudos e adequações",
       },
     ],
     projetos: {
@@ -1532,8 +1470,7 @@ export const content = {
       motivo: "Motivo do contato",
       motivos: [
         { value: "facilities", label: "Facilities (manutenção por assinatura)" },
-        { value: "adequacoes", label: "Adequações e laudos" },
-        { value: "novas-implantacoes", label: "Novas implantações" },
+        { value: "obras", label: "Obras, laudos e adequações" },
         { value: "projetos", label: "Projetos de engenharia" },
         { value: "outro", label: "Outro assunto" },
       ],
@@ -1663,8 +1600,7 @@ export const content = {
       to: "/planos",
       sub: [
         { label: "Facilities", to: "/planos" },
-        { label: "Adequações", to: "/adequacoes" },
-        { label: "Novas implantações", to: "/novas-implantacoes" },
+        { label: "Obras e adequações", to: "/obras" },
         { label: "Projetos", to: "/projetos" },
       ],
     },
@@ -1675,8 +1611,7 @@ export const content = {
   footerLinks: [
     { label: "Como funciona", to: "/como-funciona" },
     { label: "Soluções", to: "/planos" },
-    { label: "Adequações", to: "/adequacoes" },
-    { label: "Novas implantações", to: "/novas-implantacoes" },
+    { label: "Obras e adequações", to: "/obras" },
     { label: "Projetos", to: "/projetos" },
     { label: "Quem somos", to: "/quem-somos" },
     { label: "Perguntas", to: "/perguntas-frequentes" },
@@ -1744,8 +1679,7 @@ const BREADCRUMB_NOMES: Record<string, string> = {
   "/como-funciona": "Como funciona",
   "/check-up": "Check-up",
   "/planos": "Soluções",
-  "/adequacoes": "Adequações",
-  "/novas-implantacoes": "Novas implantações",
+  "/obras": "Obras e adequações",
   "/projetos": "Projetos",
   "/compromissos": "Compromissos",
   "/quem-somos": "Quem somos",

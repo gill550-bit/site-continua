@@ -20,6 +20,7 @@ import { Route as EmpresasRouteImport } from './routes/empresas'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NovasImplantacoesRouteImport } from './routes/novas-implantacoes'
+import { Route as ObrasRouteImport } from './routes/obras'
 import { Route as PerguntasFrequentesRouteImport } from './routes/perguntas-frequentes'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
@@ -86,6 +87,11 @@ const NovasImplantacoesRoute = NovasImplantacoesRouteImport.update({
   path: '/novas-implantacoes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ObrasRoute = ObrasRouteImport.update({
+  id: '/obras',
+  path: '/obras',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PerguntasFrequentesRoute = PerguntasFrequentesRouteImport.update({
   id: '/perguntas-frequentes',
   path: '/perguntas-frequentes',
@@ -150,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/novas-implantacoes': typeof NovasImplantacoesRoute
+  '/obras': typeof ObrasRoute
   '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -173,6 +180,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/novas-implantacoes': typeof NovasImplantacoesRoute
+  '/obras': typeof ObrasRoute
   '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/novas-implantacoes': typeof NovasImplantacoesRoute
+  '/obras': typeof ObrasRoute
   '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -222,6 +231,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mcp'
     | '/novas-implantacoes'
+    | '/obras'
     | '/perguntas-frequentes'
     | '/planos'
     | '/privacidade'
@@ -245,6 +255,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mcp'
     | '/novas-implantacoes'
+    | '/obras'
     | '/perguntas-frequentes'
     | '/planos'
     | '/privacidade'
@@ -268,6 +279,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mcp'
     | '/novas-implantacoes'
+    | '/obras'
     | '/perguntas-frequentes'
     | '/planos'
     | '/privacidade'
@@ -292,6 +304,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
   NovasImplantacoesRoute: typeof NovasImplantacoesRoute
+  ObrasRoute: typeof ObrasRoute
   PerguntasFrequentesRoute: typeof PerguntasFrequentesRoute
   PlanosRoute: typeof PlanosRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
@@ -383,6 +396,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NovasImplantacoesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/obras': {
+      id: '/obras'
+      path: '/obras'
+      fullPath: '/obras'
+      preLoaderRoute: typeof ObrasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/perguntas-frequentes': {
       id: '/perguntas-frequentes'
       path: '/perguntas-frequentes'
@@ -468,6 +488,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
   NovasImplantacoesRoute: NovasImplantacoesRoute,
+  ObrasRoute: ObrasRoute,
   PerguntasFrequentesRoute: PerguntasFrequentesRoute,
   PlanosRoute: PlanosRoute,
   PrivacidadeRoute: PrivacidadeRoute,

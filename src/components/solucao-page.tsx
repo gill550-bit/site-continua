@@ -19,13 +19,11 @@ import {
 import { content } from "@/content";
 import { CheckList, CtaFinal, Section, SectionHead } from "@/components/sections";
 import { DirectButton } from "@/components/direct";
-import topoAdequacoes from "@/assets/topo-adequacoes.webp";
 import topoProjetos from "@/assets/topo-projetos.webp";
 
-type Chave = "adequacoes" | "projetos";
+type Chave = "projetos";
 
 const fotos: Record<Chave, { src: string; w: number; h: number }> = {
-  adequacoes: { src: topoAdequacoes, w: 1600, h: 900 },
   projetos: { src: topoProjetos, w: 1376, h: 768 },
 };
 
@@ -44,7 +42,7 @@ const icones = {
   capacete: HardHat,
 } as const;
 
-/** Página de solução (Adequações, Projetos): mesmo layout, textos no content.ts. */
+/** Página de solução (Projetos): mesmo layout, textos no content.ts. */
 export function SolucaoPagina({ chave }: { chave: Chave }) {
   const s = content.solucoes;
   const t = s[chave];
