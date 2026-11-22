@@ -1012,7 +1012,7 @@ export const content = {
   obras: {
     fotoAlt: "Engenheiro com tablet conversa com dois técnicos em um galpão com mezanino metálico e eletrocalhas recém-instaladas, em obra de implantação.",
     h1: "Obras, laudos e adequações em todo o estado de Minas Gerais",
-    lead: "Do projeto à execução, com a mesma equipe de engenharia.",
+    lead: "Obras executadas pela nossa própria equipe de engenharia.",
     mensagem: "Olá! Vim pelo site da CONTÍNUA e quero falar sobre uma obra.",
     botao: "Fale conosco",
     botaoObras: "Ver obras realizadas",
@@ -1030,11 +1030,10 @@ export const content = {
         nome: "Elétrica",
         fotoAlt: "Eletricista organiza os cabos de um painel elétrico novo, com cadeado de bloqueio, ao lado de cubículos de média tensão, em obra elétrica.",
         fazemos: [
-          "Projeto elétrico de baixa e média tensão",
           "Instalações em baixa e média tensão",
           "Ampliação de carga",
           "Subestação",
-          "Projeto, laudo e instalação de SPDA (proteção contra descargas atmosféricas)",
+          "Laudo e instalação de SPDA (proteção contra descargas atmosféricas)",
         ],
         quando: [
           "Novos equipamentos e a carga elétrica atual não comporta.",
@@ -1122,15 +1121,8 @@ export const content = {
         botao: "Falar sobre laudos e adequações",
       },
     ],
-    projetos: {
-      id: "projetos",
-      nome: "Projetos",
-      texto:
-        "Projeto elétrico, hidrossanitário e civil, feito pela nossa equipe de engenharia. Você contrata só o projeto ou o projeto junto com a obra.",
-      link: "Ver projetos de engenharia",
-    },
-    faixa: "Do projeto à execução, com a mesma equipe.",
-    faixaAlt: "Engenheiro confere o projeto impresso diante de eletrocalhas e tubulações instaladas no teto, em obra de implantação.",
+    faixa: "Da visita técnica à entrega, com a mesma equipe.",
+    faixaAlt: "Engenheiro confere a planta impressa diante de eletrocalhas e tubulações instaladas no teto, em obra de implantação.",
     realizadas: {
       titulo: "Obras realizadas",
       texto: "Antes e depois de obras da CONTÍNUA, sem identificação do cliente.",
@@ -1145,9 +1137,8 @@ export const content = {
       titulo: "Como funciona a obra",
       passos: [
         { title: "Visita técnica", text: "Nossa equipe vai ao imóvel e entende o que precisa ser feito." },
-        { title: "Projeto, se necessário", text: "Quando a obra pede projeto, a nossa engenharia desenvolve." },
         { title: "Orçamento aprovado", text: "Você recebe escopo e preço. A obra só começa com a sua aprovação." },
-        { title: "Execução", text: "A mesma equipe do projeto executa a obra." },
+        { title: "Execução", text: "Nossa própria equipe executa a obra." },
         { title: "Entrega", text: "Obra concluída e entregue a você." },
       ],
     },
@@ -1155,14 +1146,9 @@ export const content = {
       titulo: "Por que fazer a obra com a CONTÍNUA",
       itens: [
         {
-          icone: "capacete",
-          title: "Mesma equipe no projeto e na obra",
-          text: "Quem faz o projeto é a mesma equipe que executa a obra.",
-        },
-        {
           icone: "prancheta",
           title: "Engenharia própria",
-          text: "Projetos elétricos, hidrossanitários e civis feitos pela nossa equipe de engenharia.",
+          text: "A obra é conduzida pela nossa própria equipe de engenharia.",
         },
         {
           icone: "aprovado",

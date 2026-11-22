@@ -2,7 +2,6 @@ import { useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
-  ArrowUpRight,
   BadgeCheck,
   Check,
   ClipboardCheck,
@@ -144,10 +143,7 @@ export function ObrasPagina() {
   const o = content.obras;
   const fale = content.solucoes.fale;
   const temCasos = o.realizadas.casos.length > 0;
-  const atalhos = [
-    ...o.frentes.map((f) => ({ id: f.id, nome: f.nome })),
-    { id: o.projetos.id, nome: o.projetos.nome },
-  ];
+  const atalhos = o.frentes.map((f) => ({ id: f.id, nome: f.nome }));
   return (
     <div className="sol-page obr-page">
       <header className="sol-topo">
@@ -245,17 +241,6 @@ export function ObrasPagina() {
           </div>
         </section>
       ))}
-
-      <section id={o.projetos.id} className="obr-frente obr-projetos">
-        <div className="obr-frente-inner obr-projetos-inner">
-          <h2>{o.projetos.nome}</h2>
-          <p>{o.projetos.texto}</p>
-          <Link to="/projetos" className="obr-link">
-            {o.projetos.link}
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
 
       <div className="sol-faixa-foto obr-faixa">
         <img
