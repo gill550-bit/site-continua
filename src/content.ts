@@ -962,7 +962,6 @@ export const content = {
     checkupLink: "Ou comece pelo check-up do seu imóvel",
   },
   // ── Projetos de engenharia (/projetos) ───────────────────────────────────
-  // Rascunho: itens marcados [CONFIRMAR] precisam de resposta antes de publicar.
   projetosPagina: {
     fotoAlt: "Mesa com projetos impressos, notebook, capacete de obra e trena em um escritório de engenharia.",
     h1: "Projetos de engenharia em todo o estado de Minas Gerais",
@@ -1081,26 +1080,9 @@ export const content = {
       projeto: "Projeto",
       obra: "Obra pronta",
       rotulos: { tipo: "Imóvel", regiao: "Região", disciplina: "Disciplina", problema: "Problema resolvido" },
-      casos: [
-        {
-          tipo: "[CONFIRMAR tipo de imóvel]",
-          regiao: "[CONFIRMAR região]",
-          disciplina: "[CONFIRMAR disciplina]",
-          problema: "[CONFIRMAR problema resolvido]",
-        },
-        {
-          tipo: "[CONFIRMAR tipo de imóvel]",
-          regiao: "[CONFIRMAR região]",
-          disciplina: "[CONFIRMAR disciplina]",
-          problema: "[CONFIRMAR problema resolvido]",
-        },
-        {
-          tipo: "[CONFIRMAR tipo de imóvel]",
-          regiao: "[CONFIRMAR região]",
-          disciplina: "[CONFIRMAR disciplina]",
-          problema: "[CONFIRMAR problema resolvido]",
-        },
-      ] as { tipo: string; regiao: string; disciplina: string; problema: string }[],
+      // Projeto x obra pronta reais, com dados borrados. Vazio = a seção e o botão "Ver projetos realizados" não aparecem.
+      // [CONFIRMAR] também a resposta de "Preciso do projeto antes de pedir o orçamento da obra?" para o FAQ.
+      casos: [] as { tipo: string; regiao: string; disciplina: string; problema: string }[],
     },
     paraQuem: {
       titulo: "Para quem",
@@ -1135,7 +1117,6 @@ export const content = {
         a: "Sim. O projeto é a base para regularizar o imóvel e corrigir pendências apontadas em vistorias.",
       },
       { q: "Vocês atendem fora de Belo Horizonte?", a: "Sim. Atendemos todo o estado de Minas Gerais." },
-      { q: "Preciso do projeto antes de pedir o orçamento da obra?", a: "[CONFIRMAR]" },
     ],
     fecho: {
       title: "Conte o que você precisa projetar",

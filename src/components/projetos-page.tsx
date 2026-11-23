@@ -31,7 +31,7 @@ import estrutura960 from "@/assets/projeto-estrutura-metalica-960w.webp";
 type Foto = { src: string; srcSet?: string; w: number; h: number };
 
 /** Foto de topo: provisória até chegar a foto real da equipe ou de um projeto da CONTÍNUA. */
-const TOPO_PROVISORIO = true;
+const TOPO_PROVISORIO = false;
 
 /** Imagens de cada disciplina (4:3, 640 e 960 px). null = ainda não enviada. */
 const foto = (p: string, g: string): Foto => ({ src: g, srcSet: `${p} 640w, ${g} 960w`, w: 960, h: 720 });
@@ -43,7 +43,7 @@ const fotosDisciplinas: Record<string, Foto | null> = {
 };
 
 /** Projeto x obra pronta de cada caso (imagens reais, dados borrados). null = ainda não enviadas. */
-const fotosCasos: ReadonlyArray<{ projeto: Foto; obra: Foto } | null> = [null, null, null];
+const fotosCasos: ReadonlyArray<{ projeto: Foto; obra: Foto } | null> = [];
 
 const iconesPorque = { regularizar: ShieldCheck, vistoria: ClipboardCheck, retrabalho: Wrench } as const;
 const iconesRecebe = {
