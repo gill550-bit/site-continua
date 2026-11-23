@@ -977,7 +977,7 @@ export const content = {
       {
         id: "eletrico",
         nome: "Elétrico",
-        fotoAlt: "Projeto elétrico: engenheiro analisa o diagrama de um quadro elétrico.",
+        fotoAlt: "Projeto elétrico: engenheiro analisa no monitor o diagrama de um quadro elétrico, com a planta impressa e um multímetro sobre a mesa.",
         inclui: [
           "Projetos em baixa e média tensão",
           "Instalações elétricas",
@@ -997,7 +997,7 @@ export const content = {
       {
         id: "hidrossanitario",
         nome: "Hidrossanitário",
-        fotoAlt: "Projeto hidrossanitário: planta com redes de água fria e esgoto.",
+        fotoAlt: "Projeto hidrossanitário: engenheira revisa uma planta com o traçado das tubulações de água e esgoto.",
         inclui: ["Água fria", "Esgoto", "Drenagem"],
         quando: [
           "Precisa de um novo ponto de água ou esgoto.",
@@ -1011,7 +1011,7 @@ export const content = {
       {
         id: "civil",
         nome: "Civil",
-        fotoAlt: "Projeto civil: planta de adaptação de layout de um espaço comercial.",
+        fotoAlt: "Projeto civil: dois engenheiros marcam a mudança de layout na planta baixa de um espaço comercial.",
         inclui: ["Adaptação de espaços", "Adequações"],
         quando: [
           "Vai mudar o layout do espaço.",
@@ -1025,7 +1025,7 @@ export const content = {
       {
         id: "estrutura-metalica",
         nome: "Estrutura metálica",
-        fotoAlt: "Projeto de estrutura metálica: desenho de um mezanino com escada e guarda-corpo.",
+        fotoAlt: "Projeto de estrutura metálica: engenheiro analisa no computador o modelo 3D de um mezanino com escada e guarda-corpo.",
         inclui: ["Coberturas", "Mezaninos", "Escadas", "Passarelas", "Guarda-corpos"],
         quando: [
           "Vai cobrir uma área.",

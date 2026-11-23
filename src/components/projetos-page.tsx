@@ -19,18 +19,27 @@ import { FaqList } from "@/components/faq-list";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/tracking";
 import topoProjetos from "@/assets/topo-projetos.webp";
+import eletrico640 from "@/assets/projeto-eletrico-640w.webp";
+import eletrico960 from "@/assets/projeto-eletrico-960w.webp";
+import hidro640 from "@/assets/projeto-hidrossanitario-640w.webp";
+import hidro960 from "@/assets/projeto-hidrossanitario-960w.webp";
+import civil640 from "@/assets/projeto-civil-640w.webp";
+import civil960 from "@/assets/projeto-civil-960w.webp";
+import estrutura640 from "@/assets/projeto-estrutura-metalica-640w.webp";
+import estrutura960 from "@/assets/projeto-estrutura-metalica-960w.webp";
 
 type Foto = { src: string; srcSet?: string; w: number; h: number };
 
 /** Foto de topo: provisória até chegar a foto real da equipe ou de um projeto da CONTÍNUA. */
 const TOPO_PROVISORIO = true;
 
-/** Imagens de cada disciplina (4:3). null = ainda não enviada. */
+/** Imagens de cada disciplina (4:3, 640 e 960 px). null = ainda não enviada. */
+const foto = (p: string, g: string): Foto => ({ src: g, srcSet: `${p} 640w, ${g} 960w`, w: 960, h: 720 });
 const fotosDisciplinas: Record<string, Foto | null> = {
-  eletrico: null,
-  hidrossanitario: null,
-  civil: null,
-  "estrutura-metalica": null,
+  eletrico: foto(eletrico640, eletrico960),
+  hidrossanitario: foto(hidro640, hidro960),
+  civil: foto(civil640, civil960),
+  "estrutura-metalica": foto(estrutura640, estrutura960),
 };
 
 /** Projeto x obra pronta de cada caso (imagens reais, dados borrados). null = ainda não enviadas. */
