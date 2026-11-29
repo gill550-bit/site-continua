@@ -118,9 +118,9 @@ export const content = {
   home: {
     slogan: "Seu imóvel em dia. Todos os dias.",
     headingLines: ["Manutenção predial", "por assinatura para", "condomínios e", "empresas"],
-    title: "CONTÍNUA | Manutenção predial em Belo Horizonte",
+    title: "CONTÍNUA | Manutenção predial em Belo Horizonte e Grande BH",
     description:
-      "Manutenção predial por assinatura em Belo Horizonte: check-up mensal feito por técnico, um canal único e relatório todo mês do seu imóvel.",
+      "Manutenção predial por assinatura em BH e Grande BH: check-up mensal, técnico especializado, um canal único e relatório do imóvel.",
     subtitle:
       "Check-up mensal feito por técnico especializado, um canal único de contato e um relatório que mostra, todo mês, o que mudou no seu imóvel.",
     primary: "Fale conosco",
@@ -1847,13 +1847,13 @@ export function pageHead(path: PagePath | "/", jsonLd: readonly object[] = []) {
   };
 }
 
-/** Home: Organization + LocalBusiness e WebSite. Sem endereço, avaliações, horário nem faixa de preço. */
+/** Home: Organization e WebSite. Sem LocalBusiness: esse tipo exige endereço, e o site não publica endereço. */
 export function organizationJsonLd() {
   const url = siteUrl("/");
   const base = DOMINIO.replace(/\/$/, "");
   const sameAs = REDES_SOCIAIS.map((r) => r.url);
   const organizacao = {
-    "@type": ["Organization", "LocalBusiness"],
+    "@type": "Organization",
     ...(url ? { "@id": `${url}#organizacao` } : {}),
     name: "CONTÍNUA",
     alternateName: ["Continua", "Continua Corp", "ContinuaCorp"],

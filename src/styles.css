@@ -792,6 +792,8 @@ textarea.control { min-height: 110px; resize: vertical; }
 
 .service-image { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+.service-chip-icon { display: block; width: 22px; height: 22px; background: center / contain no-repeat; }
+
 .service-chip {
   position: absolute;
   top: 12px;
@@ -833,7 +835,7 @@ textarea.control { min-height: 110px; resize: vertical; }
   .service-overlay { padding: 28px 12px 12px; }
   .service-overlay h3 { font-size: 13px; }
   .service-chip { width: 32px; height: 32px; top: 8px; left: 8px; }
-  .service-chip img { width: 18px; height: 18px; }
+  .service-chip-icon { width: 18px; height: 18px; }
 }
 
 /* Trust Banner */

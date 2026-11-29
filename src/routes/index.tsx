@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, CircleCheck } from "lucide-react";
-import { content, faqJsonLd, organizationJsonLd, pageHead } from "@/content";
+import { content, organizationJsonLd, pageHead } from "@/content";
 import { DirectButton } from "@/components/direct";
 import { CtaFinal, Section, SectionHead } from "@/components/sections";
 import { FaqList } from "@/components/faq-list";
@@ -17,7 +17,8 @@ import { useWebMCP } from "use-webmcp-tool";
 import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("/", [organizationJsonLd(), faqJsonLd(content.faq.slice(0, 3))]),
+  // FAQPage fica só em /perguntas-frequentes: o Google pede a marcação em uma página só.
+  head: () => pageHead("/", [organizationJsonLd()]),
   component: Index,
 });
 

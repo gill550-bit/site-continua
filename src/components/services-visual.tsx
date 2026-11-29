@@ -52,16 +52,8 @@ export function ServicesVisual({ items }: { items: readonly Service[] }) {
               decoding="async"
               className="service-image"
             />
-            <span className="service-chip">
-              <img
-                src={m.icon}
-                alt=""
-                aria-hidden="true"
-                width={22}
-                height={22}
-                loading="lazy"
-                decoding="async"
-              />
+            <span className="service-chip" aria-hidden="true">
+              <span className="service-chip-icon" style={{ backgroundImage: `url("${m.icon}")` }} />
             </span>
             <div className="service-overlay">
               <h3>{i.label}</h3>
