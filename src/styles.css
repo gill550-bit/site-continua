@@ -521,6 +521,7 @@ textarea.control { min-height: 110px; resize: vertical; }
 .prose-block { max-width: 70ch; } .prose-block p { margin: 0 0 18px; font-size: 18px; line-height: 1.7; color: var(--foreground); }
 .mobile-nav-cta { padding: 14px 0 4px; }
 .mobile-nav-cta > * { width: 100%; justify-content: center; }
+.mobile-nav .mobile-nav-cta > a { justify-content: center; gap: 8px; border-bottom: 0; padding: 12px 20px; color: var(--primary-foreground); font-weight: 700; }
 @media (min-width: 481px) { .mobile-nav-cta { display: none; } }
 @media (max-width: 480px) { .header-cta { display: none !important; } }
 .report { max-width: 1040px; padding: 32px; }

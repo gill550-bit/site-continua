@@ -13,11 +13,12 @@ export function WhatsappIcon() {
   );
 }
 
-/** Página atual (para a mensagem do WhatsApp dizer de onde o visitante veio). */
+/** Página atual (para a mensagem do WhatsApp dizer de onde o visitante veio), sem o "CONTÍNUA |" do título. */
 function usePageTitle(): string | undefined {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   if (pathname === "/") return undefined;
-  return (content.pages as Record<string, { title: string }>)[pathname]?.title;
+  const title = (content.pages as Record<string, { title: string }>)[pathname]?.title;
+  return title?.split("|").pop()?.trim() || undefined;
 }
 
 type WhatsappButtonProps = {
@@ -60,7 +61,12 @@ export function WhatsappButton({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={accessible}
-          onClick={() => track("clique_whatsapp", { posicao: floating ? "flutuante" : "botao" })}
+          onClick={() =>
+            track("clique_whatsapp", {
+              posicao: floating ? "flutuante" : "botao",
+              botao: floating ? "WhatsApp flutuante" : text,
+            })
+          }
         >
           {inner}
         </a>

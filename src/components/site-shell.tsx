@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from "react";
 import { MotionRoot } from "@/components/motion-root";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronDown, Instagram, Linkedin, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Instagram, Linkedin, Menu, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AREA_CLIENTE, CNPJ, content, REDES_SOCIAIS, WHATSAPP_NUMERO } from "@/content";
 import { SafetyNotice } from "@/components/sections";
-import { DirectButton } from "@/components/direct";
 import { CookieBanner } from "@/components/cookie-banner";
+import { WhatsappButton } from "@/components/whatsapp";
 import logoHorizontal from "@/assets/logo-horizontal.png";
 import logoHorizontalBranco from "@/assets/logo-horizontal-branco.png";
 
@@ -62,15 +62,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
             )}
           </nav>
           <div className="header-actions">
-            <a
-              className="client-link"
-              href={AREA_CLIENTE.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {AREA_CLIENTE.label}
-            </a>
-            <DirectButton className="header-cta" />
+            {/* Destaque do cabeçalho: Área do cliente. O WhatsApp fica no botão flutuante. */}
+            <Button asChild size="cta" className="header-cta">
+              <a href={AREA_CLIENTE.url} target="_blank" rel="noopener noreferrer">
+                {AREA_CLIENTE.label}
+                <UserRound aria-hidden="true" />
+              </a>
+            </Button>
             <Button
               variant="ghost"
               size="icon"
@@ -111,17 +109,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 ))}
               </div>
             ))}
-            <a
-              href={AREA_CLIENTE.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenu}
-            >
-              {AREA_CLIENTE.label}
-              <ArrowUpRight size={16} />
-            </a>
             <div className="mobile-nav-cta">
-              <DirectButton onDone={closeMenu} />
+              <Button asChild size="cta">
+                <a href={AREA_CLIENTE.url} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+                  {AREA_CLIENTE.label}
+                  <UserRound aria-hidden="true" />
+                </a>
+              </Button>
             </div>
           </nav>
         )}
@@ -190,6 +184,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
+      {/* Botão flutuante de WhatsApp, em todas as páginas. */}
+      <WhatsappButton floating />
       <CookieBanner />
     </>
   );
