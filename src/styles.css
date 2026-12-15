@@ -1441,3 +1441,15 @@ textarea.control { min-height: 110px; resize: vertical; }
 .obr-frente-inner { grid-template-columns: minmax(0, 1fr); }
 .obr-frente-texto > a { white-space: normal; text-align: center; height: auto; min-height: 48px; }
 @media (min-width: 900px) { .obr-frente-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* ── FAQ com <details> nativo (respostas sempre no HTML) ─────────────────── */
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-item > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 20px 0; font-size: 17px; font-weight: 700; color: var(--foreground); cursor: pointer; }
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item > summary:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.faq-item > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 6px; }
+.faq-item > summary svg { flex: none; width: 18px; height: 18px; color: var(--muted-foreground); transition: transform 200ms; }
+.faq-item[open] > summary svg { transform: rotate(180deg); }
+.faq-resposta { padding-bottom: 22px; max-width: 70ch; font-size: 16px; line-height: 1.65; color: var(--muted-foreground); }
+.faq-resposta p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .faq-item > summary svg { transition: none; } }

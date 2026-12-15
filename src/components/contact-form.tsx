@@ -1,6 +1,6 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { content } from "@/content";
+import { content, FORM_ACCESS_KEY, WEBHOOK_LEADS } from "@/content";
 import { Button } from "@/components/ui/button";
 import { WhatsappButton } from "@/components/whatsapp";
 import { leadSchema, maskWhatsapp, submitLead } from "@/lib/leads";
@@ -28,6 +28,10 @@ export function ContactForm() {
   const [erros, setErros] = useState<Partial<Record<Campo, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
+  // Sem JavaScript, o navegador valida os campos obrigatórios e envia por POST direto ao Web3Forms.
+  // Com JavaScript, a validação e as mensagens de erro são as do próprio formulário.
+  const [hidratado, setHidratado] = useState(false);
+  useEffect(() => setHidratado(true), []);
 
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) =>
     setV({ ...v, [k]: e.target.value });
@@ -82,7 +86,18 @@ export function ContactForm() {
     ) : null;
 
   return (
-    <form ref={formRef} onSubmit={enviar} noValidate className="form-grid" aria-label={t.h1}>
+    <form
+      ref={formRef}
+      onSubmit={enviar}
+      method="post"
+      action={WEBHOOK_LEADS}
+      noValidate={hidratado}
+      className="form-grid"
+      aria-label={t.h1}
+    >
+      <input type="hidden" name="access_key" value={FORM_ACCESS_KEY} />
+      <input type="hidden" name="subject" value="Novo contato pelo site da CONTÍNUA" />
+      <input type="hidden" name="from_name" value="Site CONTÍNUA" />
       <div className="field">
         <label htmlFor="f-nome">{f.nome} *</label>
         <input
@@ -90,6 +105,8 @@ export function ContactForm() {
           name="nome"
           className="control"
           autoComplete="name"
+          required
+          aria-required="true"
           value={v.nome}
           onChange={set("nome")}
           {...erro("nome")}
@@ -105,6 +122,8 @@ export function ContactForm() {
           type="tel"
           inputMode="tel"
           autoComplete="tel-national"
+          required
+          aria-required="true"
           placeholder="(31) 99999-9999"
           value={v.whatsapp}
           onChange={(e) => setV({ ...v, whatsapp: maskWhatsapp(e.target.value) })}
@@ -119,6 +138,8 @@ export function ContactForm() {
           name="voceE"
           className="control"
           value={v.voceE}
+          required
+          aria-required="true"
           onChange={set("voceE")}
           {...erro("voceE")}
         >
@@ -138,6 +159,8 @@ export function ContactForm() {
           name="motivo"
           className="control"
           value={v.motivo}
+          required
+          aria-required="true"
           onChange={set("motivo")}
           {...erro("motivo")}
         >
@@ -193,6 +216,8 @@ export function ContactForm() {
             id="f-consent"
             name="consentimento"
             type="checkbox"
+            required
+            aria-required="true"
             checked={aceito}
             onChange={(e) => setAceito(e.target.checked)}
             {...erro("consentimento")}
